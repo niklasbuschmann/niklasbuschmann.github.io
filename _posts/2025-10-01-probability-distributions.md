@@ -49,18 +49,18 @@ $$
 For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The logarithm of this expression is up to second order in \\( k \\):
 
 $$
-  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \frac{\ln \hat{\textrm{p}}(k)^n}{n} = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)
+  \frac{\ln  \hat{\mathbb{P}}(k)}{n} = \frac{\ln \hat{\textrm{p}}(k)^n}{n} = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)
   = -ik \overline{x}+ \frac{i^2k^2\overline{x^2}-i^2k^2 \overline{x}^2}{2}+\mathcal{O}(k^3)
 $$
 
-Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( s \equiv n\overline{x} \\), the probability density \\( \mathbb{P}(\overline{x}) \\) can be derived from the inverse Fourier transformation:
+Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( \tilde{s} \equiv s/n \\), the probability density \\( \mathbb{P}(\overline{x}) \\) can be derived from the inverse Fourier transformation:
 
 $$
-  \mathbb{P}(\overline{x}) \approx \frac{n}{2\pi} \int e^{ikn\overline{x}}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
-  = \frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(\overline{x}-\mu)^2}{2\sigma^2/n}}
+  \mathbb{P}(\tilde{s}) \approx \frac{n}{2\pi} \int e^{ikn\tilde{s}}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
+  = \frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(\tilde{s}-\mu)^2}{2\sigma^2/n}}
 $$
 
-Comparing to the original \\( \mathbb{P}(\overline{x}) = \frac{1}{2\pi} \int e^{i\tilde{k}\overline{x}}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\).
+Comparing to the original \\( \mathbb{P}(\tilde{s}) = \frac{1}{2\pi} \int e^{i\tilde{k}\tilde{s}}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\).
 
 ### \\( \chi \\) distribution
 
