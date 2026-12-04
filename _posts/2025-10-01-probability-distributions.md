@@ -18,37 +18,34 @@ layout: post
 
 ### Probability of finding a sum of random variables
  
-The probability density \\( \textrm{P}(\overline{x}) \\) of finding the average \\( \overline{x} = \frac{\sum_i x_i}{n} \\) of \\( n \\) random variables can be written using the [Delta function](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
+The probability density \\( \mathbb{P}(\overline{x}) \\) of finding the average \\( \overline{x} = \frac{\sum_i x_i}{n} \\) of \\( n \\) random variables distributed by \\( \textrm{p}_i(x) \\) can be written using the [Delta function](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
 
 $$
-  \textrm{P}(\overline{x}) = \int \delta\left(\overline{x}-\sum_i \frac{x_i}{n}\right)\textrm{p}_1(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(\overline{x}-\sum_i\frac{x_i}{n}\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
+  \mathbb{P}(\overline{x}) = \int \delta\left(\overline{x}-\sum_i \frac{x_i}{n}\right)\textrm{p}_i(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(\overline{x}-\sum_i\frac{x_i}{n}\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
 $$
 
-Calculating the Fourier transform \\( \hat{\textrm{p}}(k) \\) yields:
+Calculating the Fourier transform \\( \hat{\mathbb{P}}(k) \\) yields:
 
 $$
-  \hat{\textrm{P}}(k) = \int e^{-ik\overline{x}}\textrm{p}(x)\mathrm{d}\overline{x} = \int e^{-ik \sum_i x_i/n}\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \int  e^{-ikx_i/n} \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \hat{\textrm{p}}_i(k/n)
+  \hat{\textrm{P}}(k) = \int e^{-ik\overline{x}}\mathbb{P}(x)\mathrm{d}\overline{x} = \int e^{-ik \sum_i x_i/n}\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \hat{\textrm{p}_i}(k/n)
 $$
 
-The original \\( \textrm{P}(\overline{x}) \\) can now be recovered using the inverse Fourier transform:
+The original \\( \textrm{P}(\overline{x}) \\) can now be recovered from the inverse Fourier transform:
 
 $$
-  \textrm{P}(\overline{x}) = \frac{1}{2\pi} \int e^{ik\overline{x}}\hat{\textrm{P}}(k)\mathrm{d}k
+  \textrm{P}(\overline{x})
   = \frac{1}{2\pi} \int e^{ik\overline{x}}\prod_i \hat{\textrm{p}}_i(k/n)\mathrm{d}k
-  = \frac{1}{2\pi} \int e^{ik\overline{x}} \left({\hat{\textrm{p}}}(k/n)\right)^n \mathrm{d}k
 $$
-
-Where the last equality holds for identically distributed random variables.
 
 ### Normal distribution
 
-Taylor expanding any Fourier transformed function \\( \hat{\textrm{p}}(k/n) \\) around \\( k = 0 \\) yields:
+Taylor expanding any Fourier transformed \\( \hat{\textrm{p}}(k/n) \\) around \\( k = 0 \\) yields:
 
 $$
   \hat{\textrm{p}}(k/n) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)}{m!}\left(\frac{k}{n}\right)^m = \sum_m\frac{\mathbb{E}[x^m]}{m!}\left(-\frac{ik}{n}\right)^m = 1 - \frac{ik \mathbb{E}[x]}{n} + \frac{i^2k^2\mathbb{E}[x^2]}{2n^2} + \dots
 $$
 
-Taking the logarithm of \\( \hat{\textrm{p}}(k/n)^n \\) yields up to first order in \\( 1/n \\):
+For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}_i}(k/n) = [\hat{\textrm{p}_i}(k/n)]^n \\). The logarithm of this expression is to first order in \\( 1/n \\):
 
 $$
 \begin{aligned}
@@ -57,14 +54,12 @@ $$
 \end{aligned}
 $$
 
-Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\( \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), the original \\( \textrm{P}(\overline{x}) \\) can now be recovered using the inverse Fourier transform:
+Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\( \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), \\( \mathbb{P}(\overline{x}) \\) is then normally distributed for large \\( n \\) with the same mean \\( \mu \\) and lower variance \\( \sigma^2/n \\) compared to the original distribution:
 
 $$
   \textrm{P}(\overline{x}) \overset{n\rightarrow\infty}{\rightarrow} \frac{1}{2\pi} \int e^{ik\overline{x}}e^{-ik \mu-k^2\sigma^2/2n}\mathrm{d}k
   = \frac{1}{\sqrt{2\pi\sigma^2/n}}e^{-\frac{(\overline{x}-\mu)^2}{2\sigma^2/n}}
 $$
-
-The average of \\( n \\) identically distributed random variables will for large \\( n \\) become normally distributed with the same mean \\( \mu \\) and lower variance \\( \sigma^2/n \\) compared to the original distribution.
 
 ### \\( \chi \\) distribution
 
