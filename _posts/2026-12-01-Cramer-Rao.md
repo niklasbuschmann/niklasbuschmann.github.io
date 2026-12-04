@@ -35,10 +35,10 @@ $$
   \mathbf I(\boldsymbol\theta) \succeq \partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle^\intercal\boldsymbol{\Sigma}^{-1}\partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle
 $$
 
-> The Schur-complement criterion establishes the equivalence for a symmetric matrix \\( \mathbf M \\):
+> The Schur-complement criterion establishes the equivalence for a symmetric matrix:
 > 
 > $$
->   \mathbf M \equiv \begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix} \succeq 0 \iff \mathbf C\succ 0\ \land\ \mathbf A\succeq \mathbf B \mathbf C^{-1} \mathbf B^\intercal
+>   \begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix} \succeq 0 \iff \mathbf C\succ 0\ \land\ \mathbf A\succeq \mathbf B \mathbf C^{-1} \mathbf B^\intercal
 > $$
 > 
 > This can be seen by using the following transformation:
