@@ -1,12 +1,12 @@
 ---
 title: "Proof of the multivariate Cramér-Rao bound"
-date: 2021-12-01
+date: 2026-12-01
 description: Proof of the multivariate Cramér-Rao bound
 mathjax: true
 layout: post
 ---
 
-From \\( \langle\partial_{\boldsymbol{\theta}} \ln \mathbb{P}\rangle=0 \\) and the positive semi-definiteness \\( \Sigma \succeq 0\\) of any covariance matrix \\( \boldsymbol\Sigma = \mathrm{Cov}(\delta \mathbf X \delta \mathbf X^\intercal)\\) one has:
+The [Cramér-Rao bound](https://en.wikipedia.org/wiki/Cram%C3%A9r%E2%80%93Rao_bound) can be proven by the fact that the mean \\( \langle\partial_{\boldsymbol{\theta}} \ln \mathbb{P}\rangle=\partial_{\boldsymbol{\theta}} 1 \\) vanishes and that any covariance matrix is positive semi-definite \\( \Sigma \equiv \mathrm{Cov}(\delta \mathbf X \delta \mathbf X^\intercal) \succeq 0\\). From this follows the positive semi-definiteness of the following matrix:
 
 $$
   \begin{pmatrix}
