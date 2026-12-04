@@ -21,16 +21,16 @@ layout: post
 The probability density \\( \mathbb{P}(\overline{x}) \\) of finding the average \\( \overline{x} = \frac{\sum_i x_i}{n} \\) of \\( n \\) random variables distributed by \\( \textrm{p}_i(x) \\) can be written using the [Delta function](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
 
 $$
-  \mathbb{P}(\overline{x}) = \int \delta\left(\overline{x}-\sum_i \frac{x_i}{n}\right)\textrm{p}_i(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(\overline{x}-\sum_i\frac{x_i}{n}\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
+  \mathbb{P}(\overline{x}) = \int \delta\left(\overline{x}-\sum_i \frac{x_i}{n}\right)\textrm{p}_1(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(\overline{x}-\sum_i\frac{x_i}{n}\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
 $$
 
 Calculating the Fourier transform \\( \hat{\mathbb{P}}(k) \\) yields:
 
 $$
-  \hat{\textrm{P}}(k) = \int e^{-ik\overline{x}}\mathbb{P}(x)\mathrm{d}\overline{x} = \int e^{-ik \sum_i x_i/n}\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \hat{\textrm{p}_i}(k/n)
+  \hat{\textrm{P}}(k) = \int e^{-ik\overline{x}}\mathbb{P}(x)\mathrm{d}\overline{x} = \int e^{-ik \sum_i x_i/n}\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \hat{\textrm{p}}_i(k/n)
 $$
 
-The original \\( \textrm{P}(\overline{x}) \\) can now be recovered from the inverse Fourier transform:
+The original \\( \mathbb{P}(\overline{x}) \\) can now be recovered from the inverse Fourier transform:
 
 $$
   \textrm{P}(\overline{x})
@@ -45,7 +45,7 @@ $$
   \hat{\textrm{p}}(k/n) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)}{m!}\left(\frac{k}{n}\right)^m = \sum_m\frac{\mathbb{E}[x^m]}{m!}\left(-\frac{ik}{n}\right)^m = 1 - \frac{ik \mathbb{E}[x]}{n} + \frac{i^2k^2\mathbb{E}[x^2]}{2n^2} + \dots
 $$
 
-For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}_i}(k/n) = [\hat{\textrm{p}_i}(k/n)]^n \\). The logarithm of this expression is to first order in \\( 1/n \\):
+For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k/n) = [\hat{\textrm{p}_i}(k/n)]^n \\). The logarithm of this expression is to first order in \\( 1/n \\):
 
 $$
 \begin{aligned}
