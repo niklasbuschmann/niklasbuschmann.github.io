@@ -42,16 +42,19 @@ Where the last equality holds for identically distributed random variables.
 
 ### Normal distribution
 
-Taylor expanding any probability density \\( \hat{\textrm{p}}\_i(k/n) \\) around \\( k = 0 \\) yields:
+Taylor expanding any Fourier transformed function \\( \hat{\textrm{p}}\_i(k/n) \\) around \\( k = 0 \\) yields:
 
 $$
   \hat{\textrm{p}}_i(k/n) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}_i(0)}{m!}\left(\frac{k}{n}\right)^m = \sum_m\frac{\mathbb{E}[x_i^m]}{m!}\left(-\frac{ik}{n}\right)^m = 1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots
 $$
 
-Comparing up to first order in \\( \frac{1}{n} \\) one gets:
+Comparing up to first order in \\( \frac{1}{n} \\) one gets by the (binomial theorem)[https://en.wikipedia.org/wiki/Binomial_theorem]:
 
 $$
-  (\hat{\textrm{p}}(k/n))^n = \left(1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)^n = e^{ik \mathbb{E}[x_i]}e^{i^2k^2(\mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2)/2n} + O(n^{-2})
+\begin{aligned}
+  (\hat{\textrm{p}}(k/n))^n &= \left(1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)^n = 1-ik \mathbb{E}[x_i]}+\frac{i^2k^2(\mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2)}{2n} + \dots \\
+  &= e^{-ik \mathbb{E}[x_i]}-k^2(\mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2)/2n}+\mathcal{O}(n^{-2})
+\end{aligned}
 $$
 
 Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\( \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), the original \\( \textrm{p}(\overline{x}) \\) can now be recovered using the inverse Fourier transform:
