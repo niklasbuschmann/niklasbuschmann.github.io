@@ -52,8 +52,8 @@ Comparing up to first order in \\( \frac{1}{n} \\) one gets by the (binomial the
 
 $$
 \begin{aligned}
-  (\hat{\textrm{p}}(k/n))^n &= \left(1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)^n = 1-ik \mathbb{E}[x_i]}+\frac{i^2k^2(\mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2)}{2n} + \dots \\
-  &= e^{-ik \mathbb{E}[x_i]}-k^2(\mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2)/2n}+\mathcal{O}(n^{-2})
+  (\hat{\textrm{p}}(k/n))^n &= \left(1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)^n = 1-ik \mathbb{E}[x_i]+\frac{i^2k^2(\mathbb{E}[x_i^2]+\mathbb{E}[x_i]^2)}{2n} + \dots \\
+  &= e^{-ik \mathbb{E}[x_i]-k^2(\mathbb{E}[x_i^2]+\mathbb{E}[x_i]^2)/2n}+\mathcal{O}(n^{-2})
 \end{aligned}
 $$
 
