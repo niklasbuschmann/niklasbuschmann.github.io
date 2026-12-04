@@ -53,7 +53,7 @@ $$
   = -ik \overline{x}+ \frac{i^2k^2\overline{x^2}-i^2k^2 \overline{x}^2}{2}+\mathcal{O}(k^3)
 $$
 
-Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( \tilde{s} \equiv s/n \\), the probability density \\( \mathbb{P}(\overline{x}) \\) can be derived from the inverse Fourier transformation:
+Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( \tilde{s} \equiv s/n \\), the probability density \\( \mathbb{P}(\tilde{s}) \\) of finding the mean \\( \tilde{s} \\) can be derived from the inverse Fourier transformation:
 
 $$
   \mathbb{P}(\tilde{s}) \approx \frac{n}{2\pi} \int e^{ikn\tilde{s}}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
