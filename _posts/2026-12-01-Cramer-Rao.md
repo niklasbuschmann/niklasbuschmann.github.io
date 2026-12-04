@@ -6,7 +6,9 @@ mathjax: true
 layout: post
 ---
 
-The [Cramér-Rao bound](https://en.wikipedia.org/wiki/Cram%C3%A9r%E2%80%93Rao_bound) can be proven by the fact that the mean \\( \langle\partial_{\boldsymbol{\theta}} \ln \mathbb{P}\rangle=\partial_{\boldsymbol{\theta}} 1 \\) vanishes and that any covariance matrix is positive semi-definite \\( \Sigma \equiv \mathrm{Cov}(\delta \mathbf X \delta \mathbf X^\intercal) \succeq 0\\). From this follows the positive semi-definiteness of the following matrix:
+The multivariate [Cramér-Rao bound](https://en.wikipedia.org/wiki/Cram%C3%A9r%E2%80%93Rao_bound) can be proven by the fact that the mean \\( \langle\partial_{\boldsymbol{\theta}} \ln \mathbb{P}\rangle=\partial_{\boldsymbol{\theta}} (1) \\) vanishes and that any covariance matrix is positive semi-definite \\( \Sigma \equiv \mathrm{Cov}(\delta \mathbf X \delta \mathbf X^\intercal) \succeq 0\\).
+
+From this follows the positive semi-definiteness of the following matrix:
 
 $$
   \begin{pmatrix}
@@ -27,7 +29,7 @@ $$
     =\langle(\mathbf X-\langle\mathbf X\rangle)\, \partial_{\boldsymbol{\theta}}\ln \mathbb{P}\rangle
 $$
 
-Using the [Schur-complement](https://en.wikipedia.org/wiki/Schur_complement#Conditions_for_positive_definiteness_and_semi-definiteness) of the first equation yields the Cramér-Rao bound:
+Applying the [Schur-complement](https://en.wikipedia.org/wiki/Schur_complement#Conditions_for_positive_definiteness_and_semi-definiteness) criterion to the first equation yields the Cramér-Rao bound:
 
 $$
   \mathbf I(\boldsymbol\theta) \succeq \partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle^\intercal\boldsymbol{\Sigma}^{-1}\partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle
