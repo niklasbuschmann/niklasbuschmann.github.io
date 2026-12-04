@@ -19,7 +19,7 @@ layout: post
 
 ### Probability of finding a sum of random variables
  
-The probability density \\( \mathbb{P}( s) \\) of finding the average \\( \overline{x} = \frac{\sum_i x_i}{n} \\) of \\( n \\) random variables distributed by \\( \textrm{p}_i(x) \\) can be written using the [Delta distribution](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
+The probability density \\( \mathbb{P}( s) \\) of finding the sum \\( s = \sum_i x_i \\) of \\( n \\) random variables distributed by \\( \textrm{p}_i(x_i) \\) can be written using the [Delta distribution](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
 
 $$
   \mathbb{P}( s) = \int \delta\left(s-\sum_i x_i\right)\textrm{p}_1(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(s-\sum_i x_i\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
@@ -46,23 +46,23 @@ $$
   \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)k^m}{m!}  = 1 - ik \mathbb{E}[x] + \frac{i^2k^2\mathbb{E}[x^2]}{2} + \dots
 $$
 
-For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}_i}(k)^n \\). The logarithm of this expression is to second order in \\( k \\):
+For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The logarithm of this expression is up to second order in \\( k \\):
 
 $$
 \begin{aligned}
-  \ln  \hat{\mathbb{P}}(k) &= n\ln\left(1 - ik \mathbb{E}[x] + \frac{i^2k^2\mathbb{E}[x^2]}{2} + \dots \right)  \\
-  &= -ink \mathbb{E}[x]+ n\frac{i^2k^2\mathbb{E}[x^2]-i^2k^2 \mathbb{E}[x]^2}{2}+\mathcal{O}(nk^3)
+  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \ln \hat{\textrm{p}}(k) = \ln\left(1 - ik \mathbb{E}[x] + \frac{i^2k^2\mathbb{E}[x^2]}{2} + \dots \right)  \\
+  &= -ik \mathbb{E}[x]+ \frac{i^2k^2\mathbb{E}[x^2]-i^2k^2 \mathbb{E}[x]^2}{2}+\mathcal{O}(k^3)
 \end{aligned}
 $$
 
-Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\(  \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), \\( \mathbb{P}(s) \\) is then approximately normal distributed:
+Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\(  \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), we get the normal distribution:
 
 $$
   \mathbb{P}(s) \approx \frac{1}{2\pi} \int e^{iks}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
   = \frac{1}{\sqrt{2\pi n\sigma^2}}e^{-\frac{(s-n\mu)^2}{2n \sigma^2}}
 $$
 
-The probability density of finding the average \\( \overline{x} \equiv \frac{s}{n} \\) is then:
+The probability density of finding the average \\( \overline{x} = \frac{s}{n} \\) is thus:
 
 $$
   \mathbb{P}(\overline{x}) \approx \frac{1}{\sqrt{2\pi n\sigma^2}}e^{-\frac{(n\overline{x}-n\mu)^2}{2n \sigma^2}}\frac{\mathrm{d}s}{\mathrm{d}\overline{x}}=\frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(\overline{x}-\mu)^2}{2\sigma^2/n}}
