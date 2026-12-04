@@ -36,10 +36,19 @@ $$
 $$
 
 > The Schur-complement criterion establishes the equivalence:
+> 
 > $$
 >   \mathbf M \equiv \begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix} \succeq 0 \iff \mathbf A\succ 0\ \mathrm{and}\ \mathbf C\succeq \mathbf B^\intercal \mathbf C^{-1} \mathbf B
 > $$
-> This can be seen by using \\( S = \begin{pmatrix}I & -\mathbf C^{-1}\mathbf B \\ 0 & I\end{pmatrix} \\) to get the equivalent condition \\( \begin{pmatrix}\mathbf C & 0 \\ 0 & -\mathbf B^\intercal \mathbf C^{-1}\mathbf B \end{pmatrix} \succeq 0 \\)
+> 
+> This can be seen by using the following transformation:
+>
+> $$
+>    \begin{pmatrix}I & -\mathbf C^{-1}\mathbf B \\ 0 & I\end{pmatrix}
+>    =\begin{pmatrix}\mathbf C & 0 \\ 0 & -\mathbf B^\intercal \mathbf C^{-1}\mathbf B \end{pmatrix}
+>    \succeq 0
+> $$
+> 
 
 
 Proof by [Dave Zachariah and Petre Stoica](https://arxiv.org/abs/1611.07712).
