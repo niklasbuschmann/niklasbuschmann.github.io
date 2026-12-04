@@ -43,26 +43,26 @@ $$
 Taylor expanding any Fourier transformed \\( \hat{\textrm{p}}(k) \\) around \\( k = 0 \\) yields:
 
 $$
-  \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)k^m}{m!}  = 1 - ik \langle x \rangle + \frac{i^2k^2\langle x^2 \rangle}{2} + \dots
+  \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)k^m}{m!}  = 1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots
 $$
 
 For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The logarithm of this expression is up to second order in \\( k \\):
 
 $$
 \begin{aligned}
-  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \ln \hat{\textrm{p}}(k) = \ln\left(1 - ik \langle x \rangle + \frac{i^2k^2\langle x^2 \rangle}{2} + \dots \right)  \\
-  &= -ik \langle x \rangle+ \frac{i^2k^2\langle x^2 \rangle-i^2k^2 \langle x \rangle^2}{2}+\mathcal{O}(k^3)
+  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \ln \hat{\textrm{p}}(k) = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)  \\
+  &= -ik \overline{x}+ \frac{i^2k^2\overline{x^2}-i^2k^2 \overline{x}^2}{2}+\mathcal{O}(k^3)
 \end{aligned}
 $$
 
-Defining \\( \mu \equiv \langle x \rangle \\), \\(  \sigma^2 \equiv \langle x^2 \rangle-\langle x \rangle^2 \\) and \\( s \equiv n\langle x \rangle \\), the probability density \\( \mathbb{P}(\langle x \rangle) \\) can be derived from the inverse Fourier transformation:
+Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( s \equiv n\overline{x} \\), the probability density \\( \mathbb{P}(\overline{x}) \\) can be derived from the inverse Fourier transformation:
 
 $$
-  \mathbb{P}(\langle x \rangle) \approx \frac{n}{2\pi} \int e^{ikn\langle x \rangle}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
-  = \frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(\langle x \rangle-\mu)^2}{2\sigma^2/n}}
+  \mathbb{P}(\overline{x}) \approx \frac{n}{2\pi} \int e^{ikn\overline{x}}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
+  = \frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(\overline{x}-\mu)^2}{2\sigma^2/n}}
 $$
 
-Comparing to the original \\( \mathbb{P}(\langle x \rangle) = \frac{n}{2\pi} \int e^{i\tilde{k}\langle x \rangle}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\).
+Comparing to the original \\( \mathbb{P}(\overline{x}) = \frac{n}{2\pi} \int e^{i\tilde{k}\overline{x}}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\).
 
 ### \\( \chi \\) distribution
 
@@ -91,7 +91,7 @@ $$
 
 ### Student-t distribution
 
-When estimating the true mean \\( \mu \\) of a normally-distributed random variable \\( x \\) by the sample mean \\( \langle x \rangle \equiv \frac{\sum_i x_i}{n} \\), the deviation \\( \langle x \rangle-\mu \\) is again normally-distributed with a standard deviation of \\( \frac{\sigma}{\sqrt{n}} \\), making \\(\delta \equiv \frac{\langle x \rangle-\mu}{\sigma/\sqrt{n}} \\) standard-normal distributed. By [Cochran's theorem](https://en.wikipedia.org/wiki/Cochran%27s_theorem) the ratio \\( \chi^2 \equiv \frac{(n-1)s^2}{\sigma^2} \\) between sample variance \\( s^2 \equiv \frac{\sum_i (x_i-\langle x \rangle)^2}{n-1}\\) and true variance \\( \sigma^2 \\) follows a \\( \chi^2 \\)-distribution of degree \\( n-1 \\). The deviation \\( t \equiv \frac{\langle x \rangle-\mu}{s/\sqrt{n}} = \frac{\delta}{\chi/\sqrt{n-1}} \\) will then depend only on the measurable quantities \\( \langle x \rangle\\) and \\( s^2 \\), following a so-called [Student-t distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution) of degree \\( n-1 \\):
+When estimating the true mean \\( \mu \\) of a normally-distributed random variable \\( x \\) by the sample mean \\( \overline{x} \equiv \frac{\sum_i x_i}{n} \\), the deviation \\( \overline{x}-\mu \\) is again normally-distributed with a standard deviation of \\( \frac{\sigma}{\sqrt{n}} \\), making \\(\delta \equiv \frac{\overline{x}-\mu}{\sigma/\sqrt{n}} \\) standard-normal distributed. By [Cochran's theorem](https://en.wikipedia.org/wiki/Cochran%27s_theorem) the ratio \\( \chi^2 \equiv \frac{(n-1)s^2}{\sigma^2} \\) between sample variance \\( s^2 \equiv \frac{\sum_i (x_i-\overline{x})^2}{n-1}\\) and true variance \\( \sigma^2 \\) follows a \\( \chi^2 \\)-distribution of degree \\( n-1 \\). The deviation \\( t \equiv \frac{\overline{x}-\mu}{s/\sqrt{n}} = \frac{\delta}{\chi/\sqrt{n-1}} \\) will then depend only on the measurable quantities \\( \overline{x}\\) and \\( s^2 \\), following a so-called [Student-t distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution) of degree \\( n-1 \\):
 
 $$
 \begin{aligned}
