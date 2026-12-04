@@ -48,11 +48,11 @@ $$
   \hat{\textrm{p}}_i(k/n) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}_i(0)}{m!}\left(\frac{k}{n}\right)^m = \sum_m\frac{\mathbb{E}[x_i^m]}{m!}\left(-\frac{ik}{n}\right)^m = 1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots
 $$
 
-Comparing up to first order in \\( \frac{1}{n} \\) one gets by the (binomial theorem)[https://en.wikipedia.org/wiki/Binomial_theorem]:
+Comparing up to first order in \\( \frac{1}{n} \\) one gets by the [binomial theorem](https://en.wikipedia.org/wiki/Binomial_theorem):
 
 $$
 \begin{aligned}
-  (\hat{\textrm{p}}(k/n))^n &= \left(1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)^n = 1-ik \mathbb{E}[x_i]+\frac{i^2k^2(\mathbb{E}[x_i^2]+\mathbb{E}[x_i]^2)}{2n} + \dots \\
+  (\hat{\textrm{p}}(k/n))^n &= \left(1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)^n = e^{-ik \mathbb{E}[x_i]}\left(1+\frac{i^2k^2(\mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2)}{2n} + \dots\right) \\
   &= e^{-ik \mathbb{E}[x_i]-k^2(\mathbb{E}[x_i^2]+\mathbb{E}[x_i]^2)/2n}+\mathcal{O}(n^{-2})
 \end{aligned}
 $$
@@ -60,7 +60,7 @@ $$
 Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\( \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), the original \\( \textrm{p}(\overline{x}) \\) can now be recovered using the inverse Fourier transform:
 
 $$
-  \textrm{p}(\overline{x}) \overset{n\rightarrow\infty}{\rightarrow} \frac{1}{2\pi} \int e^{ik\overline{x}}e^{ik \mu}e^{i^2k^2\sigma^2/2n}\mathrm{d}k
+  \textrm{p}(\overline{x}) \overset{n\rightarrow\infty}{\rightarrow} \frac{1}{2\pi} \int e^{ik\overline{x}}e^{-ik \mu-k^2\sigma^2/2n}\mathrm{d}k
   = \frac{1}{\sqrt{2\pi\sigma^2/n}}e^{-\frac{(\overline{x}-\mu)^2}{2\sigma^2/n}}
 $$
 
