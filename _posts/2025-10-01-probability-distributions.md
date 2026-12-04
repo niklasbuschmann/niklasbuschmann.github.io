@@ -62,7 +62,7 @@ $$
   = \frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(\overline{x}-\mu)^2}{2\sigma^2/n}}
 $$
 
-Comparing to the original \\( \mathbb{P}(\overline{x}) = \frac{n}{2\pi} \int e^{i\tilde{k}\overline{x}}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\) where \\( \tilde{k}/n \to 0\\).
+Comparing to the original \\( \mathbb{P}(\overline{x}) = \frac{n}{2\pi} \int e^{i\tilde{k}\overline{x}}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\).
 
 ### \\( \chi \\) distribution
 
