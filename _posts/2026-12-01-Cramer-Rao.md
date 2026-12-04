@@ -38,14 +38,14 @@ $$
 > The Schur-complement criterion establishes the equivalence:
 > 
 > $$
->   \mathbf M \equiv \begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix} \succeq 0 \iff \mathbf A\succ 0\ \land\ \mathbf C\succeq \mathbf B^\intercal \mathbf C^{-1} \mathbf B
+>   \mathbf M \equiv \begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix} \succeq 0 \iff \mathbf C\succ 0\ \land\ \mathbf A\succeq \mathbf B^\intercal \mathbf C^{-1} \mathbf B
 > $$
 > 
 > This can be seen by using the following transformation:
 >
 > $$
->    \begin{pmatrix}I & -\mathbf B\mathbf C^{-1}\\ 0 & I\end{pmatrix}\begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix}\begin{pmatrix}I & 0 \\ -\mathbf C^{-1}\mathbf B^\intercal & I\end{pmatrix}
->    =\begin{pmatrix}\mathbf A & 0 \\ 0 & -\mathbf B^\intercal \mathbf C^{-1}\mathbf B \end{pmatrix}
+>    \begin{pmatrix}\mathbb{1} & -\mathbf B\mathbf C^{-1}\\ 0 & \mathbb{1}\end{pmatrix}\begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix}\begin{pmatrix}\mathbb{1} & 0 \\ -\mathbf C^{-1}\mathbf B^\intercal & \mathbb{1}\end{pmatrix}
+>    =\begin{pmatrix}\mathbf C & 0 \\ 0 & \mathbf A-\mathbf B^\intercal \mathbf C^{-1}\mathbf B \end{pmatrix}
 >    \succeq 0
 > $$
 > 
