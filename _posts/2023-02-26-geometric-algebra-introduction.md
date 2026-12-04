@@ -192,7 +192,7 @@ Expanding the product shows that the expression above is in fact equal to Maxwel
 $$
   \underbrace{\left(\mathbf{\nabla}\cdot\mathbf{E}\right)}_\mathrm{Gauss} + 
   c\underbrace{\left(\frac{1}{c^2}\frac{\partial \mathbf{E}}{\partial t}-\mathbf{\nabla}\times\mathbf{B}\right)}_\mathrm{Ampere-Maxwell} + 
-  \underbrace{\left(\mathbf{\nabla}\times\mathbf{E}+\frac{\partial \mathbf{B}}{\partial t}\right)}_\mathrm{Faraday} \bm{I} - 
+  \underbrace{\left(\mathbf{\nabla}\times\mathbf{E}+\frac{\partial \mathbf{B}}{\partial t}\right)}_\mathrm{Faraday} \bm{I} + 
   c\underbrace{\left(\mathbf{\nabla}\cdot\mathbf{B}\right)}_\mathrm{Gauss} \bm{I}
   = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
 $$
