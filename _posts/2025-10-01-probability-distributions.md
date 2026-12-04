@@ -16,49 +16,56 @@ layout: post
 - [Poisson distribution](#poisson-distribution)
 - [Erlang distribution](#erlang-distribution)
 
+
 ### Probability of finding a sum of random variables
  
-The probability density \\( \mathbb{P}(\overline{x}) \\) of finding the average \\( \overline{x} = \frac{\sum_i x_i}{n} \\) of \\( n \\) random variables distributed by \\( \textrm{p}_i(x) \\) can be written using the [Delta function](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
+The probability density \\( \mathbb{P}( s) \\) of finding the average \\( \overline{x} = \frac{\sum_i x_i}{n} \\) of \\( n \\) random variables distributed by \\( \textrm{p}_i(x) \\) can be written using the [Delta distribution](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
 
 $$
-  \mathbb{P}(\overline{x}) = \int \delta\left(\overline{x}-\sum_i \frac{x_i}{n}\right)\textrm{p}_1(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(\overline{x}-\sum_i\frac{x_i}{n}\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
+  \mathbb{P}( s) = \int \delta\left(s-\sum_i x_i\right)\textrm{p}_1(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(s-\sum_i x_i\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
 $$
 
 Calculating the Fourier transform \\( \hat{\mathbb{P}}(k) \\) yields:
 
 $$
-  \hat{\textrm{P}}(k) = \int e^{-ik\overline{x}}\mathbb{P}(x)\mathrm{d}\overline{x} = \int e^{-ik \sum_i x_i/n}\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \hat{\textrm{p}}_i(k/n)
+  \hat{\mathbb{P}}(k) = \int e^{-ik s}\mathbb{P}( s)\mathrm{d} s = \int e^{-ik \sum_i x_i}\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \hat{\textrm{p}}_i(k)
 $$
 
-The original \\( \mathbb{P}(\overline{x}) \\) can now be recovered from the inverse Fourier transform:
+The original \\( \mathbb{P}( s) \\) can now be recovered from the inverse Fourier transform:
 
 $$
-  \textrm{P}(\overline{x})
-  = \frac{1}{2\pi} \int e^{ik\overline{x}}\prod_i \hat{\textrm{p}}_i(k/n)\mathrm{d}k
+  \mathbb{P}( s)
+  = \frac{1}{2\pi} \int e^{ik s}\prod_i \hat{\textrm{p}}_i(k)\mathrm{d}k
 $$
 
 ### Normal distribution
 
-Taylor expanding any Fourier transformed \\( \hat{\textrm{p}}(k/n) \\) around \\( k = 0 \\) yields:
+Taylor expanding any Fourier transformed \\( \hat{\textrm{p}}(k) \\) around \\( k = 0 \\) yields:
 
 $$
-  \hat{\textrm{p}}(k/n) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)}{m!}\left(\frac{k}{n}\right)^m = \sum_m\frac{\mathbb{E}[x^m]}{m!}\left(-\frac{ik}{n}\right)^m = 1 - \frac{ik \mathbb{E}[x]}{n} + \frac{i^2k^2\mathbb{E}[x^2]}{2n^2} + \dots
+  \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)k^m}{m!}  = 1 - ik \mathbb{E}[x] + \frac{i^2k^2\mathbb{E}[x^2]}{2} + \dots
 $$
 
-For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k/n) = [\hat{\textrm{p}_i}(k/n)]^n \\). The logarithm of this expression is to first order in \\( 1/n \\):
+For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}_i}(k)^n \\). The logarithm of this expression is to second order in \\( k \\):
 
 $$
 \begin{aligned}
-  \ln[\hat{\textrm{p}}(k/n)]^n &= n\ln\left(1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)  \\
-  &= -ik \mathbb{E}[x_i]+ \frac{i^2k^2\mathbb{E}[x_i^2]-i^2k^2 \mathbb{E}[x_i]^2}{2n}+\mathcal{O}(n^{-2})
+  \ln  \hat{\mathbb{P}}(k) &= n\ln\left(1 - ik \mathbb{E}[x] + \frac{i^2k^2\mathbb{E}[x^2]}{2} + \dots \right)  \\
+  &= -ink \mathbb{E}[x]+ n\frac{i^2k^2\mathbb{E}[x^2]-i^2k^2 \mathbb{E}[x]^2}{2}+\mathcal{O}(nk^3)
 \end{aligned}
 $$
 
-Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\( \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), \\( \mathbb{P}(\overline{x}) \\) is then normally distributed for large \\( n \\) with the same mean \\( \mu \\) and lower variance \\( \sigma^2/n \\) compared to the original distribution:
+Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\(  \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), \\( \mathbb{P}(s) \\) is then approximately normal distributed:
 
 $$
-  \textrm{P}(\overline{x}) \overset{n\rightarrow\infty}{\rightarrow} \frac{1}{2\pi} \int e^{ik\overline{x}}e^{-ik \mu-k^2\sigma^2/2n}\mathrm{d}k
-  = \frac{1}{\sqrt{2\pi\sigma^2/n}}e^{-\frac{(\overline{x}-\mu)^2}{2\sigma^2/n}}
+  \mathbb{P}(s) \approx \frac{1}{2\pi} \int e^{iks}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
+  = \frac{1}{\sqrt{2\pi n\sigma^2}}e^{-\frac{(s-n\mu)^2}{2n \sigma^2}}
+$$
+
+The probability density of finding the average \\( \overline{x} \equiv \frac{s}{n} \\) is then:
+
+$$
+  \mathbb{P}(\overline{x}) \approx \frac{1}{\sqrt{2\pi n\sigma^2}}e^{-\frac{(n\overline{x}-n\mu)^2}{2n \sigma^2}}\frac{\mathrm{d}s}{\mathrm{d}\overline{x}}=\frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(\overline{x}-\mu)^2}{2\sigma^2/n}}
 $$
 
 ### \\( \chi \\) distribution
@@ -66,7 +73,7 @@ $$
 The probability of finding the root of the sum of squares of \\( n \\) standard-normal distributed random variables is proportional to the surface area of a [\\( n \\) dimensional sphere](https://en.wikipedia.org/wiki/N-sphere#Volume_and_area):
 
 $$
-  \textrm{p}(\chi) = \int\delta\left(\chi-\sqrt{\sum_ix_i^2}\right)\prod_i \frac{e^{-x_i^2/2}}{\sqrt{2\pi}}\mathrm{d}x_i
+  \mathbb{P}(\chi) = \int\delta\left(\chi-\sqrt{\sum_ix_i^2}\right)\prod_i \frac{e^{-x_i^2/2}}{\sqrt{2\pi}}\mathrm{d}x_i
   = \int\mathrm{d}A\int\delta(\chi-r)\frac{e^{-r^2/2}}{\sqrt{2\pi}^n}r^{n-1}\mathrm{d}r
   = \frac{e^{-\chi^2/2}\chi^{n-1}}{\sqrt{2^{n-2}}\Gamma\left(\frac{n}{2}\right)}
 $$
@@ -83,7 +90,7 @@ $$
 A change of variables yields the distribution for the sum of squares, called the [\\( \chi^2 \\) distribution](https://en.wikipedia.org/wiki/Chi-squared_distribution):
 
 $$
-  \textrm{p}(\chi^2) = \textrm{p}(\chi)\frac{\mathrm{d} \chi}{\mathrm{d} \chi^2} = \frac{e^{-\chi^2/2}\chi^{n-2}}{\sqrt{2^n}\Gamma\left(\frac{n}{2}\right)}
+  \mathbb{P}(\chi^2) = \textrm{p}(\chi)\frac{\mathrm{d} \chi}{\mathrm{d} \chi^2} = \frac{e^{-\chi^2/2}\chi^{n-2}}{\sqrt{2^n}\Gamma\left(\frac{n}{2}\right)}
 $$
 
 ### Student-t distribution
@@ -92,7 +99,7 @@ When estimating the true mean \\( \mu \\) of a normally-distributed random varia
 
 $$
 \begin{aligned}
-  p(t)
+  \mathbb{P}(t)
   &= \iint\delta\left(t-\frac{\delta}{\chi/\sqrt{n-1}}\right)\underbrace{\frac{e^{-\delta^2/2}}{\sqrt{2\pi}}}_{p(\delta)}\underbrace{\frac{e^{-\chi^2/2}\chi^{n-3}}{\sqrt{2^{n-1}}\Gamma\left(\frac{n-1}{2}\right)}}_{p(\chi^2)}\mathrm{d}\delta\mathrm{d}\chi^2 \\
   &= \int\frac{e^{-(t\chi)^2/2(n-1)}}{\sqrt{2\pi}}\frac{e^{-\chi^2/2}\chi^{n-3}}{\sqrt{2^{n-1}}\Gamma\left(\frac{n-1}{2}\right)}\frac{\chi}{\sqrt{n-1}}\mathrm{d}\chi^2 \\
   &= \int\frac{e^{-\chi^2(t^2/(n-1)+1)/2}}{\sqrt{2^n\pi(n-1)}}\frac{(\chi^2)^{\frac{n-2}{2}}}{\Gamma\left(\frac{n-1}{2}\right)}\mathrm{d}\chi^2 \\
@@ -158,7 +165,7 @@ $$
 Writing \\( x = \frac{k}{n} \\), \\( p = \frac{\lambda}{n} \\), \\( \frac{1}{n} = \mathrm{d}x \\) and taking the limit \\( n \rightarrow \infty \\) yields the waiting time distribution in a Poisson process:
 
 $$
-  \textrm{P}(x) = \left(1-\frac{\lambda}{n}\right)^{xn} \frac{\lambda}{n} \overset{n\rightarrow\infty}{\rightarrow} e^{-\lambda x}\lambda\mathrm{d}x
+  \mathbb{P}(x) = \left(1-\frac{\lambda}{n}\right)^{xn} \frac{\lambda}{n} \overset{n\rightarrow\infty}{\rightarrow} e^{-\lambda x}\lambda\mathrm{d}x
 $$
 
 ### Erlang distribution
@@ -166,5 +173,5 @@ $$
 The cumulative waiting time for \\( n \\) events is the sum of \\( n \\) exponential distributions. Since the exponential distribution is a special case of a \\( \chi^2 \\) distribution with \\( k=2 \\) we can get the sum of \\( n \\) exponential distributions simply as \\( \chi^2 \\) distribution with \\( k=2n \\):
 
 $$
-  \textrm{p}(\chi^2=2\lambda x, k=2n) = \frac{(2\lambda x)^{n-1}}{2^n\Gamma(n)}e^{-\lambda x}\frac{\mathrm{d}\chi^2}{\mathrm{d}x} = \frac{\lambda^n x^{n-1}}{(n-1)!}e^{-\lambda x}
+  \mathbb{P}(\chi^2=2\lambda x, k=2n) = \frac{(2\lambda x)^{n-1}}{2^n\Gamma(n)}e^{-\lambda x}\frac{\mathrm{d}\chi^2}{\mathrm{d}x} = \frac{\lambda^n x^{n-1}}{(n-1)!}e^{-\lambda x}
 $$
