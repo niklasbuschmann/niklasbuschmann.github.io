@@ -49,10 +49,8 @@ $$
 For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The logarithm of this expression is up to second order in \\( k \\):
 
 $$
-\begin{aligned}
-  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \frac{\ln \hat{\textrm{p}}(k)^n}{n} = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)  \\
-  &= -ik \overline{x}+ \frac{i^2k^2\overline{x^2}-i^2k^2 \overline{x}^2}{2}+\mathcal{O}(k^3)
-\end{aligned}
+  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \frac{\ln \hat{\textrm{p}}(k)^n}{n} = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)
+  = -ik \overline{x}+ \frac{i^2k^2\overline{x^2}-i^2k^2 \overline{x}^2}{2}+\mathcal{O}(k^3)
 $$
 
 Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( s \equiv n\overline{x} \\), the probability density \\( \mathbb{P}(\overline{x}) \\) can be derived from the inverse Fourier transformation:
