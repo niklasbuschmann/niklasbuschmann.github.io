@@ -192,12 +192,12 @@ Expanding the product shows that the expression above is in fact equal to Maxwel
 $$
   \underbrace{\left(\mathbf{\nabla}\cdot\mathbf{E}\right)}_\mathrm{Gauss} + 
   c\underbrace{\left(\mathbf{\nabla}\times\mathbf{B} - \frac{1}{c^2}\frac{\partial \mathbf{E}}{\partial t}\right)}_\mathrm{Ampere-Maxwell} + 
-  \underbrace{\left(\mathbf{\nabla}\times\mathbf{E}+\frac{\partial \mathbf{B}}{\partial t}\right)}_\mathrm{Faraday} \bm{I} + 
+  \underbrace{\left(\mathbf{\nabla}\times\mathbf{E}+\frac{\partial \mathbf{B}}{\partial t}\right)}_\mathrm{Faraday} \bm{I} - 
   c\underbrace{\left(\mathbf{\nabla}\cdot\mathbf{B}\right)}_\mathrm{Gauss} \bm{I}
   = \frac{\rho}{\epsilon_0} + \mu_0c\mathbf{j}
 $$
 
-Using the [electric potential](https://en.wikipedia.org/wiki/Electric_potential) \\( \phi \\) and [magnetic potential](https://en.wikipedia.org/wiki/Magnetic_vector_potential) \\( \mathbf{A} \\) - and using the [Lorenz gauge](https://en.wikipedia.org/wiki/Lorenz_gauge_condition) - we can write:
+Using the [electric potential](https://en.wikipedia.org/wiki/Electric_potential) \\( \phi \\) and [magnetic potential](https://en.wikipedia.org/wiki/Magnetic_vector_potential) \\( \mathbf{A} \\) - and the [Lorenz gauge](https://en.wikipedia.org/wiki/Lorenz_gauge_condition) - we can write:
 
 $$
   \left(\frac{1}{c}\frac{\partial}{\partial t} + \mathbf{\nabla}\right)\left(\phi + c\mathbf{A}\right)
