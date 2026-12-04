@@ -50,7 +50,7 @@ For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(
 
 $$
 \begin{aligned}
-  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \ln \hat{\textrm{p}}(k) = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)  \\
+  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \frac{\ln \hat{\textrm{p}}(k)^n}{n} = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)  \\
   &= -ik \overline{x}+ \frac{i^2k^2\overline{x^2}-i^2k^2 \overline{x}^2}{2}+\mathcal{O}(k^3)
 \end{aligned}
 $$
