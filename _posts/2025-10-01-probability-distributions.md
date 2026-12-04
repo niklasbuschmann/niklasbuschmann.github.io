@@ -53,14 +53,14 @@ $$
   = -ik \overline{x}+ \frac{i^2k^2\overline{x^2}-i^2k^2 \overline{x}^2}{2}+\mathcal{O}(k^3)
 $$
 
-Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( \tilde{s} \equiv s/n \\), the probability density \\( \mathbb{P}(\tilde{s}) \\) of finding the mean \\( \tilde{s} \\) can be derived from the inverse Fourier transformation:
+Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( y \equiv s/n \\), the probability density \\( \mathbb{P}(y) \\) of finding the mean \\( y \\) can be derived from the inverse Fourier transformation:
 
 $$
-  \mathbb{P}(\tilde{s}) \approx \frac{n}{2\pi} \int e^{ikn\tilde{s}}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
-  = \frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(\tilde{s}-\mu)^2}{2\sigma^2/n}}
+  \mathbb{P}(y) \approx \frac{n}{2\pi} \int e^{ikny}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
+  = \frac{1}{\sqrt{2\pi \sigma^2/n}}e^{-\frac{(y-\mu)^2}{2\sigma^2/n}}
 $$
 
-Comparing to the original \\( \mathbb{P}(\tilde{s}) = \frac{1}{2\pi} \int e^{i\tilde{k}\tilde{s}}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\).
+Comparing to the original \\( \mathbb{P}(y) = \frac{1}{2\pi} \int e^{i\tilde{k}y}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\).
 
 ### \\( \chi \\) distribution
 
