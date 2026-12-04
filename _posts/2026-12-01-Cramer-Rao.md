@@ -23,10 +23,10 @@ $$
 The diagonal entries are equal by definition and the off-diagonal entries hold since:
 
 $$
-    \partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle = \sum_i\mathbf  X_i\partial_{\boldsymbol{\theta}}\mathbb{P}_i 
-    =\sum_i\mathbf X_i\mathbb{P}_i\partial_{\boldsymbol{\theta}}\ln \mathbb{P}_i\\
-    =\langle\mathbf X\, \partial_{\boldsymbol{\theta}}\ln \mathbb{P}\rangle
-    =\langle(\mathbf X-\langle\mathbf X\rangle)\, \partial_{\boldsymbol{\theta}}\ln \mathbb{P}\rangle
+  \partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle = \sum_i\mathbf  X_i\partial_{\boldsymbol{\theta}}\mathbb{P}_i 
+  =\sum_i\mathbf X_i\mathbb{P}_i\partial_{\boldsymbol{\theta}}\ln \mathbb{P}_i\\
+  =\langle\mathbf X\, \partial_{\boldsymbol{\theta}}\ln \mathbb{P}\rangle
+  =\langle(\mathbf X-\langle\mathbf X\rangle)\, \partial_{\boldsymbol{\theta}}\ln \mathbb{P}\rangle
 $$
 
 Applying the [Schur-complement](https://en.wikipedia.org/wiki/Schur_complement#Conditions_for_positive_definiteness_and_semi-definiteness) criterion to the first equation yields the Cramér-Rao bound:
@@ -34,5 +34,12 @@ Applying the [Schur-complement](https://en.wikipedia.org/wiki/Schur_complement#C
 $$
   \mathbf I(\boldsymbol\theta) \succeq \partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle^\intercal\boldsymbol{\Sigma}^{-1}\partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle
 $$
+
+> The Schur-complement criterion establishes the equivalence:
+> $$
+>   \mathbf M \equiv \begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix} \succeq 0 \iff \mathbf A\succ 0\ \mathrm{and}\ \mathbf C\succeq \mathbf B^\intercal \mathbf C^{-1} \mathbf B
+> $$
+> This can be seen by using \\( S = \begin{pmatrix}I & -\mathbf C^{-1}\mathbf B \\ 0 & I\end{pmatrix} \\) to get the equivalent condition \\( \begin{pmatrix}\mathbf C & 0 \\ 0 & -\mathbf B^\intercal \mathbf C^{-1}\mathbf B \end{pmatrix} \succeq 0 \\)
+
 
 Proof by [Dave Zachariah and Petre Stoica](https://arxiv.org/abs/1611.07712).
