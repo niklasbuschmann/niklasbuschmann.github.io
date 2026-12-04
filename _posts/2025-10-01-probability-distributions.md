@@ -43,19 +43,19 @@ $$
 Taylor expanding any Fourier transformed \\( \hat{\textrm{p}}(k) \\) around \\( k = 0 \\) yields:
 
 $$
-  \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)k^m}{m!}  = 1 - ik \mathbb{E}[x] + \frac{i^2k^2\mathbb{E}[x^2]}{2} + \dots
+  \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)k^m}{m!}  = 1 - ik \langle x \rangle + \frac{i^2k^2\langle x^2 \rangle}{2} + \dots
 $$
 
 For the sum of identically distributed variables \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The logarithm of this expression is up to second order in \\( k \\):
 
 $$
 \begin{aligned}
-  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \ln \hat{\textrm{p}}(k) = \ln\left(1 - ik \mathbb{E}[x] + \frac{i^2k^2\mathbb{E}[x^2]}{2} + \dots \right)  \\
-  &= -ik \mathbb{E}[x]+ \frac{i^2k^2\mathbb{E}[x^2]-i^2k^2 \mathbb{E}[x]^2}{2}+\mathcal{O}(k^3)
+  \frac{\ln  \hat{\mathbb{P}}(k)}{n} &= \ln \hat{\textrm{p}}(k) = \ln\left(1 - ik \langle x \rangle + \frac{i^2k^2\langle x^2 \rangle}{2} + \dots \right)  \\
+  &= -ik \langle x \rangle+ \frac{i^2k^2\langle x^2 \rangle-i^2k^2 \langle x \rangle^2}{2}+\mathcal{O}(k^3)
 \end{aligned}
 $$
 
-Defining \\( \mu \equiv \mathbb{E}[x_i] \\), \\(  \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\) and \\( s \equiv n\overline{x} \\), the probability density \\( \mathbb{P}(\overline{x}) \\) can be derived from the inverse Fourier transformation:
+Defining \\( \mu \equiv \langle x \rangle \\), \\(  \sigma^2 \equiv \langle x^2 \rangle-\langle x \rangle^2 \\) and \\( s \equiv n\overline{x} \\), the probability density \\( \mathbb{P}(\overline{x}) \\) can be derived from the inverse Fourier transformation:
 
 $$
   \mathbb{P}(\overline{x}) \approx \frac{n}{2\pi} \int e^{ikn\overline{x}}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k
