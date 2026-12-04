@@ -35,7 +35,7 @@ The original \\( \textrm{p}(\overline{x}) \\) can now be recovered using the inv
 $$
   \textrm{p}(\overline{x}) = \frac{1}{2\pi} \int e^{ik\overline{x}}\hat{\textrm{p}}(k)\mathrm{d}k
   = \frac{1}{2\pi} \int e^{ik\overline{x}}\prod_i \hat{\textrm{p}}_i(k/n)\mathrm{d}k
-  = \frac{1}{2\pi} \int e^{ik\overline{x}} \left({\textrm{p}}_i(k/n)\right)^n \mathrm{d}k
+  = \frac{1}{2\pi} \int e^{ik\overline{x}} \left({\hat{\textrm{p}}}_i(k/n)\right)^n \mathrm{d}k
 $$
 
 Where the last equality holds for identically distributed random variables.
@@ -45,13 +45,13 @@ Where the last equality holds for identically distributed random variables.
 Taylor expanding any probability density \\( \hat{\textrm{p}}\_i(k/n) \\) around \\( k = 0 \\) yields:
 
 $$
-  \hat{\textrm{p}}_i(k/n) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}_i(0)}{m!}\left(\frac{k}{n}\right)^m = \frac{\mathbb{E}[x_i^m]}{m!}\left(\frac{ik}{n}\right)^m = 1 + \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots
+  \hat{\textrm{p}}_i(k/n) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}_i(0)}{m!}\left(\frac{k}{n}\right)^m = \sum_m\frac{\mathbb{E}[x_i^m]}{m!}\left(-\frac{ik}{n}\right)^m = 1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots
 $$
 
 Comparing up to first order in \\( \frac{1}{n} \\) one gets:
 
 $$
-  (\hat{\textrm{p}}(k/n))^n = \left(1 + \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)^n = e^{ik \mathbb{E}[x_i]}e^{i^2k^2(\mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2)/2n} + O\left(\frac{1}{n^2}\right)
+  (\hat{\textrm{p}}(k/n))^n = \left(1 - \frac{ik \mathbb{E}[x_i]}{n} + \frac{i^2k^2\mathbb{E}[x_i^2]}{2n^2} + \dots \right)^n = e^{ik \mathbb{E}[x_i]}e^{i^2k^2(\mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2)/2n} + O(n^{-2})
 $$
 
 Writing \\( \mu \equiv \mathbb{E}[x_i] \\) and \\( \sigma^2 \equiv \mathbb{E}[x_i^2]-\mathbb{E}[x_i]^2 \\), the original \\( \textrm{p}(\overline{x}) \\) can now be recovered using the inverse Fourier transform:
