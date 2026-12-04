@@ -6,7 +6,7 @@ mathjax: true
 layout: post
 ---
 
-The multivariate [Cramér-Rao bound](https://en.wikipedia.org/wiki/Cram%C3%A9r%E2%80%93Rao_bound) can be proven by the fact that the mean \\( \langle\partial_{\boldsymbol{\theta}} \ln \mathbb{P}\rangle=\partial_{\boldsymbol{\theta}} (1) \\) vanishes and that any covariance matrix is positive semi-definite \\( \Sigma \equiv \mathrm{Cov}(\delta \mathbf X \delta \mathbf X^\intercal) \succeq 0\\).
+The multivariate [Cramér-Rao bound](https://en.wikipedia.org/wiki/Cram%C3%A9r%E2%80%93Rao_bound) can be proven by the fact that the mean \\( \langle\partial_{\boldsymbol{\theta}} \ln \mathbb{P}\rangle=\partial_{\boldsymbol{\theta}} (1) \\) vanishes and that any covariance matrix is positive semi-definite \\( \Sigma \equiv \mathrm{Cov}(\delta \mathbf X \delta \mathbf X^\intercal) \succeq 0\\), where \\( \delta \mathbf X \equiv \mathbf X - \langle \mathbf X \rangle \\).
 
 From this follows the positive semi-definiteness of the following matrix:
 
@@ -35,17 +35,17 @@ $$
   \mathbf I(\boldsymbol\theta) \succeq \partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle^\intercal\boldsymbol{\Sigma}^{-1}\partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle
 $$
 
-> The Schur-complement criterion establishes the equivalence:
+> The Schur-complement criterion establishes the equivalence for a symmetric matrix \\( \mathbf M \\):
 > 
 > $$
->   \mathbf M \equiv \begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix} \succeq 0 \iff \mathbf C\succ 0\ \land\ \mathbf A\succeq \mathbf B^\intercal \mathbf C^{-1} \mathbf B
+>   \mathbf M \equiv \begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix} \succeq 0 \iff \mathbf C\succ 0\ \land\ \mathbf A\succeq \mathbf B \mathbf C^{-1} \mathbf B^\intercal
 > $$
 > 
 > This can be seen by using the following transformation:
 >
 > $$
->    \begin{pmatrix}\mathbb{1} & -\mathbf B\mathbf C^{-1}\\ 0 & \mathbb{1}\end{pmatrix}\begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix}\begin{pmatrix}\mathbb{1} & 0 \\ -\mathbf C^{-1}\mathbf B^\intercal & \mathbb{1}\end{pmatrix}
->    =\begin{pmatrix}\mathbf C & 0 \\ 0 & \mathbf A-\mathbf B^\intercal \mathbf C^{-1}\mathbf B \end{pmatrix}
+>    \begin{pmatrix}\mathbb{I} & -\mathbf B\mathbf C^{-1}\\ 0 & \mathbb{I}\end{pmatrix}\begin{pmatrix}\mathbf A & \mathbf B \\ \mathbf B^\intercal & \mathbf C\end{pmatrix}\begin{pmatrix}\mathbb{I} & 0 \\ -\mathbf C^{-1}\mathbf B^\intercal & \mathbb{I}\end{pmatrix}
+>    =\begin{pmatrix}\mathbf A-\mathbf B \mathbf C^{-1}\mathbf B^\intercal & 0 \\ 0 & \mathbf C \end{pmatrix}
 >    \succeq 0
 > $$
 > 
