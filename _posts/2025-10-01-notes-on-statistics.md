@@ -225,7 +225,7 @@ $$
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
 
 $$
-   \theta_0-\hat{\theta}(\mathbf{x}) = \frac{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}}{\frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}} = \frac{\sum_i\frac{1}{N} \frac{\partial \ln\to\mathbb{P}(\mathbf{x}_i|\theta_0)}{\partial \theta}}{\sum_i \frac{1}{N} \frac{\partial^2 \ln\to\mathbb{P}(\mathbf{x}_i|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\frac{\partial \ln\to\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}\right)^2\right]/n\right)}{\mathbb{E}[\frac{\partial^2 \ln\to\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}]}
+   \theta_0-\hat{\theta}(\mathbf{x}) = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))} = \frac{\sum_i\frac{1}{N} \partial_\theta \ln\to\mathbb{P}(\mathbf{x}_i|\theta_0)}{\sum_i \frac{1}{N} \partial_\theta^2 \ln\to\mathbb{P}(\mathbf{x}_i|\hat{\theta}(\mathbf{x}))} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\partial_\theta \ln\to\mathbb{P}(\mathbf{x}|\theta_0)\right)^2\right]/n\right)}{\mathbb{E}[\partial_\theta^2 \ln\to\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))]}
 $$
 
 Where was used that the derivative of the logarithm vanishes in expectation:
