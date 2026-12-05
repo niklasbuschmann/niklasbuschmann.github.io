@@ -212,7 +212,7 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 
 ### Maximum Likelihood
 
-A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta} \\) is given by the condition that \\( \hat{\theta} \\) maximizes the likelihood, implying \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}) \overset{!}{=} 0 \\). The Taylor expansion of the likelihood around the true parameter \\( \theta \\) is thus:
+A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta} \\) is given by the condition that \\( \hat{\theta} \\) maximizes the likelihood, where \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}) = 0 \\). The Taylor expansion of the likelihood around the true parameter \\( \theta \\) is thus:
 
 $$
    \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{0} + \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) (\theta-\hat{\theta})
