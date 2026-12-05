@@ -10,97 +10,17 @@ Some notes and theorems about the estimation of parameters with Bayesian and Fre
 
 ### Table of contents
 
-- [Frequentist](#frequentist)
-   - [Maximum Likelihood](#maximum-likelihood)
-   - [Confidence Intervals](#confidence-intervals)
-   - [Mean squared error](#mean-squared-error-1)
-   - [Cramer Rao bound](#cramer-rao-bound)
 - [Bayesian](#bayesian)
    - [Bayes' Theorem](#bayes-theorem)
    - [Asymptotic behaviour](#asymptotic-behaviour-of-the-likelihood)
    - [Choice of Prior](#choice-of-prior)
    - [Credible intervals](#credible-intervals)
    - [Loss functions](#loss-functions)
-
-## Frequentist
-
-An alternative to the Bayesian method is to not assume a prior/posterior distribution for \\( \theta \\), instead relying on the mode of the likelihood function and looking at the distribution of the possible measurements \\( x \\) instead of \\( \theta \\).
-
-### Maximum Likelihood
-
-A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta} \\) is given by the condition that \\( \hat{\theta} \\) maximizes the likelihood, where \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}) = 0 \\). The Taylor expansion of the likelihood around the true parameter \\( \theta \\) is thus:
-
-$$
-   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{0} + \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) (\theta-\hat{\theta})
-$$
-
-This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
-
-$$
-   \theta-\hat{\theta} = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})} \overset{N\to\infty}{\to} \frac{\mathcal{N}\left(0,N\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]\right)}{N\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})]}
-$$
-
-Where was used that the derivative of the logarithm vanishes in expectation:
-
-$$
-  \mathbb{E}\left[\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right] = \int \mathbb{P}(\mathbf{x}|\theta)\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\mathrm{d}x = \partial_\theta \mathbb{E}[1] = 0
-$$
-
-Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
-
-$$
-  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right)^2\right]}_{I(\hat{\theta})}
-$$
-
-If the estimator converges to the true value \\( \hat{\theta} \to \theta \\), then by scaling \\( \hat{\theta} \\) is normally distributed:
-
-$$
-   \hat{\theta} \to  \mathcal{N}\left(\theta, \frac{1}{N I(\theta)}\right)
-$$
-
-
-### Confidence Intervals
-
-The confidence interval \\( [\hat{\theta}\_\textrm{min},\hat{\theta}\_\textrm{max}] \\) is the analog of the credible interval, where after repeated measurements the true parameter \\( \theta \\) is included \\( 1-\alpha \\) of the time. For a given \\( x \\) the confidence interval can be found from:
-
-$$
-  P(X\leq x|\hat{\theta}_{\textrm{min}})=\int_{-\infty}^x \mathbb{P}(\mathbf{x}'|\hat{\theta}_{\textrm{min}})\mathrm{d}x' \overset{!}{=} 1-\alpha/2 \overset{!}{=} \int_x^{\infty} \mathbb{P}(\mathbf{x}'|\hat{\theta}_{\textrm{max}})\mathrm{d}x' = P(X\geq x|\hat{\theta}_{\textrm{max}})
-$$
-
-### Mean squared error
-
-The mean squared error is taken as the squared difference between estimated parameter \\( \hat{\theta} \\) and the true parameter \\( \theta \\) over all possible \\( x \\):
-
-$$
-  \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right] = \underbrace{\left(\mathbb{E}\left[\hat{\theta}\right]-\theta\right)^2}_{\textrm{bias}^2} + \underbrace{\mathbb{E}\left[\hat{\theta}^2\right] - \mathbb{E}\left[\hat{\theta}\right]^2}_{\textrm{variance}}
-$$
-
-For unbiased estimators the mean squared error equals the variance of the estimator.
-
-> Estimating for example the parameter \\( p \\) of a binomial trial with the maximum likelihood estimator yields:
->
-> $$ \hat{p}(x) = \frac{x}{n} $$
->
-> $$ (\Delta \hat{p})^2 = \sum_x\binom{n}{x}p^x(1-p)^{n-x}\left(\frac{x}{n}-p\right)^2 = \frac{p-p^2}{n} $$
-
-### Cramér-Rao bound
-
-Defining the scalar product \\( \langle f(x)g(x) \rangle \equiv \mathbb{E}\left[f(x)g(x)\right]\\) one gets from the [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality) that the variance of an estimator \\( \hat{\theta} \\) is bounded by the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information):
-
-$$
-  \left(\partial_\theta\mathbb{E}\left[\hat{\theta}\right]\right)^2 = \mathbb{E}\left[(\hat{\theta}-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta)\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
-$$
-
-For unbiased estimators \\( \left(\mathbb{E}[\hat{\theta}] = \theta \right) \\) this gives a lower bound on the mean squared error as the inverse of the fisher information \\( I(\theta) \\):
-
-$$
-  \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right] \geq \frac{1}{I(\theta)} 
-$$
-
-> The Cauchy-Schwarz inequality follows from:
->
-> $$ \mathbb{E}\left[\left(\frac{\mathbf{x}}{\sqrt{\mathbb{E}[\mathbf{x}^2]}} - \frac{\mathbf{y}}{\sqrt{\mathbb{E}[\mathbf{y}^2]}}\right)^2\right] = 2 - \frac{2\mathbb{E}[\mathbf{x}\mathbf{y}]}{\sqrt{\mathbb{E}[\mathbf{x}^2]\mathbb{E}[\mathbf{y}^2]}} \geq 0 $$
->
+- [Frequentist](#frequentist)
+   - [Maximum Likelihood](#maximum-likelihood)
+   - [Confidence Intervals](#confidence-intervals)
+   - [Mean squared error](#mean-squared-error-1)
+   - [Cramer Rao bound](#cramer-rao-bound)
 
 ## Bayesian
 
@@ -284,4 +204,84 @@ Luckily for unimodal and symmetric distributions (e.g. the normal distribution) 
 > And a mean squared error of:
 >
 > $$ (\Delta \hat{p})^2 = \frac{\int p^2 p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p - \left(\int p p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p\right)^2}{\int p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p} = \frac{(n-x+\frac{1}{2})(x+\frac{1}{2})}{(n+2)(n+1)^2} $$
+>
+
+## Frequentist
+
+An alternative to the Bayesian method is to not assume a prior/posterior distribution for \\( \theta \\), instead relying on the mode of the likelihood function and looking at the distribution of the possible measurements \\( x \\) instead of \\( \theta \\).
+
+### Maximum Likelihood
+
+A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta} \\) is given by the condition that \\( \hat{\theta} \\) maximizes the likelihood, where \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}) = 0 \\). The Taylor expansion of the likelihood around the true parameter \\( \theta \\) is thus:
+
+$$
+   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{0} + \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) (\theta-\hat{\theta})
+$$
+
+This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
+
+$$
+   \theta-\hat{\theta} = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})} \overset{N\to\infty}{\to} \frac{\mathcal{N}\left(0,N\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]\right)}{N\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})]}
+$$
+
+Where was used that the derivative of the logarithm vanishes in expectation:
+
+$$
+  \mathbb{E}\left[\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right] = \int \mathbb{P}(\mathbf{x}|\theta)\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\mathrm{d}x = \partial_\theta \mathbb{E}[1] = 0
+$$
+
+Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
+
+$$
+  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right)^2\right]}_{I(\hat{\theta})}
+$$
+
+If the estimator converges to the true value \\( \hat{\theta} \to \theta \\), then by scaling \\( \hat{\theta} \\) is normally distributed:
+
+$$
+   \hat{\theta} \to  \mathcal{N}\left(\theta, \frac{1}{N I(\theta)}\right)
+$$
+
+
+### Confidence Intervals
+
+The confidence interval \\( [\hat{\theta}\_\textrm{min},\hat{\theta}\_\textrm{max}] \\) is the analog of the credible interval, where after repeated measurements the true parameter \\( \theta \\) is included \\( 1-\alpha \\) of the time. For a given \\( x \\) the confidence interval can be found from:
+
+$$
+  P(X\leq x|\hat{\theta}_{\textrm{min}})=\int_{-\infty}^x \mathbb{P}(\mathbf{x}'|\hat{\theta}_{\textrm{min}})\mathrm{d}x' \overset{!}{=} 1-\alpha/2 \overset{!}{=} \int_x^{\infty} \mathbb{P}(\mathbf{x}'|\hat{\theta}_{\textrm{max}})\mathrm{d}x' = P(X\geq x|\hat{\theta}_{\textrm{max}})
+$$
+
+### Mean squared error
+
+The mean squared error is taken as the squared difference between estimated parameter \\( \hat{\theta} \\) and the true parameter \\( \theta \\) over all possible \\( x \\):
+
+$$
+  \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right] = \underbrace{\left(\mathbb{E}\left[\hat{\theta}\right]-\theta\right)^2}_{\textrm{bias}^2} + \underbrace{\mathbb{E}\left[\hat{\theta}^2\right] - \mathbb{E}\left[\hat{\theta}\right]^2}_{\textrm{variance}}
+$$
+
+For unbiased estimators the mean squared error equals the variance of the estimator.
+
+> Estimating for example the parameter \\( p \\) of a binomial trial with the maximum likelihood estimator yields:
+>
+> $$ \hat{p}(x) = \frac{x}{n} $$
+>
+> $$ (\Delta \hat{p})^2 = \sum_x\binom{n}{x}p^x(1-p)^{n-x}\left(\frac{x}{n}-p\right)^2 = \frac{p-p^2}{n} $$
+
+### Cramér-Rao bound
+
+Defining the scalar product \\( \langle f(x)g(x) \rangle \equiv \mathbb{E}\left[f(x)g(x)\right]\\) one gets from the [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality) that the variance of an estimator \\( \hat{\theta} \\) is bounded by the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information):
+
+$$
+  \left(\partial_\theta\mathbb{E}\left[\hat{\theta}\right]\right)^2 = \mathbb{E}\left[(\hat{\theta}-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta)\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
+$$
+
+For unbiased estimators \\( \left(\mathbb{E}[\hat{\theta}] = \theta \right) \\) this gives a lower bound on the mean squared error as the inverse of the fisher information \\( I(\theta) \\):
+
+$$
+  \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right] \geq \frac{1}{I(\theta)} 
+$$
+
+> The Cauchy-Schwarz inequality follows from:
+>
+> $$ \mathbb{E}\left[\left(\frac{\mathbf{x}}{\sqrt{\mathbb{E}[\mathbf{x}^2]}} - \frac{\mathbf{y}}{\sqrt{\mathbb{E}[\mathbf{y}^2]}}\right)^2\right] = 2 - \frac{2\mathbb{E}[\mathbf{x}\mathbf{y}]}{\sqrt{\mathbb{E}[\mathbf{x}^2]\mathbb{E}[\mathbf{y}^2]}} \geq 0 $$
 >
