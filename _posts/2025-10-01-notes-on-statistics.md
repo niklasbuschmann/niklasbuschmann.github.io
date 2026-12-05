@@ -114,11 +114,11 @@ $$
 
 ### Loss functions
 
-Instead of stating the full posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\), one can characterise the distribution by a value \\( \hat{\theta}(\mathbf{x}) \\) that minimizes on average a loss function \\( \mathbb{E}[L] \equiv \int L(\hat{\theta}(\mathbf{x}),\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) over the posterior \\( \mathbb{P}(\theta|\mathbf{x}) \\). Possible loss functions include:
+Instead of stating the full posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\), one can characterise the distribution by a value \\( \hat{\theta}(\mathbf{x}) \\) that minimizes on average a loss function \\( \mathbb{E}[L] \equiv \int L(\hat{\theta}(\mathbf{x}),\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) over the posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\). Possible loss functions include:
 
 #### Mean squared error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^2 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{mean}[\mathbb{P}(\theta|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^2 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{mean}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
 
 $$
   \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}(\mathbf{x})-\theta\right|^2 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta = 2\left(\hat{\theta}(\mathbf{x})-\int \theta\,\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right) \overset{!}{=} 0
@@ -133,7 +133,7 @@ Where was used that \\( \hat{\theta}(\mathbf{x}) \\) must be independent of \\( 
 
 #### Mean absolute error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^1 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{median}[\mathbb{P}(\theta|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^1 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{median}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
 
 $$
 \begin{aligned}
