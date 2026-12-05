@@ -36,20 +36,20 @@ $$
 This theorem - called Bayes' Theorem - can be used to estimate the probability \\( \mathbb{P}(\theta\|x) \\) of a parameter being \\( \theta \\) after measuring a value \\( x \\) drawn from a probability distribution \\( p_{\theta}(x) \equiv \mathbb{P}(x\|\theta) \\):
 
 $$
-  \mathbb{P}(\theta|x) = \frac{\mathbb{P}(x|\theta)\mathbb{P}(\theta)}{\mathbb{P}(x)} = \frac{\mathbb{P}(x|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(x|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
+  \mathbb{P}(\theta|x) = \frac{\mathbb{P}(x|\theta)\mathbb{P}(\theta)}{\to\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(x|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(x|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
 $$
 
 Where the fact that conditional probabilities sum up to one was used, implying that:
 
 $$
-  \mathbb{P}(x) = \mathbb{P}(x)\int \mathbb{P}(\theta|x)\mathrm{d}\theta = \int \mathbb{P}(x|\theta)\mathbb{P}(\theta)\mathrm{d}\theta
+  \to\mathbb{P}(\mathbf{x}) = \to\mathbb{P}(\mathbf{x})\int \mathbb{P}(\theta|x)\mathrm{d}\theta = \int \mathbb{P}(x|\theta)\mathbb{P}(\theta)\mathrm{d}\theta
 $$
 
 The four probability densities are then:
  - the **posterior** \\( \mathbb{P}(\theta\|x) \\) which is the probability of the parameter being \\( \theta \\) considering that \\( x \\) was measured
  - the **likelihood** \\( \mathbb{P}(x\|\theta) \\) which is the probability of measuring \\( x \\) for a given parameter \\( \theta \\)
  - the **prior** \\( \mathbb{P}(\theta) \\) which is the assumed distribution of the parameter \\( \theta \\) for many repeated experiments
- - the **marginal probability** \\( \mathbb{P}(x) \\) of measuring \\( x \\) averaged over all possible parameters \\( \theta \\)
+ - the **marginal probability** \\( \to\mathbb{P}(\mathbf{x}) \\) of measuring \\( x \\) averaged over all possible parameters \\( \theta \\)
 
 After the posterior has been found, the new probability \\( \mathbb{P}(x\|\mathbf{x}) = \int \mathbb{P}(x\|\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) is called **posterior predictive distribution**.
 
@@ -93,7 +93,7 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
 \begin{aligned}
-  \iint \mathbb{P}(x)\mathbb{P}(\theta|x)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(x|\theta)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
+  \iint \to\mathbb{P}(\mathbf{x})\mathbb{P}(\theta|x)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(x|\theta)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
   &\to \int \mathbb{P}(\theta)\ln\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\mathrm{d}\theta
 \end{aligned}
 $$
@@ -183,7 +183,7 @@ The posterior of the mean is a [Student's t distribution](https://en.wikipedia.o
 
 $$
 \begin{aligned}
-  \mathbb{P}(\mu|\mathbf{x}) &= \frac{1}{\mathbb{P}(x)}\int \mathbb{P}(\mathbf{x}|\mu,\sigma)\mathbb{P}(\mu)\mathbb{P}(\sigma)\mathrm{d}\sigma
+  \mathbb{P}(\mu|\mathbf{x}) &= \frac{1}{\to\mathbb{P}(\mathbf{x})}\int \mathbb{P}(\mathbf{x}|\mu,\sigma)\mathbb{P}(\mu)\mathbb{P}(\sigma)\mathrm{d}\sigma
   = \frac{1}{\mathbb{P}(\mathbf{x})}\int\frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^{n+1}}\mathrm{d}\sigma \\
   &= \frac{1}{\mathbb{P}(\mathbf{x})}\frac{\Gamma\left(\frac{n}{2}\right)}{\sqrt{2\pi^{n+1}}}\sqrt{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}^{-n} \\
   &= \frac{\Gamma\left(\frac{n}{2}\right)\sqrt{n}}{\sqrt{\pi}\Gamma\left(\frac{n-1}{2}\right)\sqrt{\sum_i(x_i-\overline{x})^2}}\sqrt{1 + \frac{n(\overline{x}-\mu)^2}{\sum_i(x_i-\overline{x})^2}}^{-n}
