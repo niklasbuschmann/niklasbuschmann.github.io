@@ -46,7 +46,7 @@ $$
 $$
 
 The four probability densities are then:
- - the **posterior** \\( \mathbb{P}(\theta|\mathbf{x}) \\) which is the probability of the parameter being \\( \theta \\) considering that \\( x \\) was measured
+ - the **posterior** \\( \mathbb{P}(\theta\|\mathbf{x}) \\) which is the probability of the parameter being \\( \theta \\) considering that \\( \mathbf{x} \\) was measured
  - the **likelihood** \\( \mathbb{P}(\mathbf{x}\|\theta) \\) which is the probability of measuring \\( x \\) for a given parameter \\( \theta \\)
  - the **prior** \\( \mathbb{P}(\theta) \\) which is the assumed distribution of the parameter \\( \theta \\) for many repeated experiments
  - the **marginal probability** \\( \mathbb{P}(\mathbf{x}) \\) of measuring \\( x \\) averaged over all possible parameters \\( \theta \\)
@@ -61,28 +61,28 @@ That the likelihood becomes narrower with more measurements can be seen by rewri
 
 $$
   \mathbb{P}(\mathbf{x}|\theta) = \prod_i \mathbb{P}(\mathbf{x}_i|\theta) 
-  = \exp\left[\ln(\prod_i \mathbb{P}(\mathbf{x}_i|\theta))\right]
+  = \exp\left[\ln\left(\prod_i \mathbb{P}(\mathbf{x}_i|\theta)\right)\right]
   = \exp\left[\sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta)\right]
 $$
 
-Taylor expanding the exponent around the maximum of the likelihood (where \\( \theta_{\textrm{ML}} \\) maximizes the (log) likelihood, which - by definition - is the maximum likelihood estimate of \\( \theta\\)):
+Taylor expanding the exponent around the maximum of the likelihood (where \\( \hat{\theta} \\) maximizes the (log) likelihood, which - by definition - is the maximum likelihood estimate of \\( \theta\\)):
 
 $$
-  \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) \approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\theta_{\textrm{ML}}) + \left(\theta-\theta_{\textrm{ML}}\right)^2\frac{\partial^2}{\partial \theta^2}\sum_i \ln\mathbb{P}(\mathbf{x}_i|\theta_{\textrm{ML}})/2
+  \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) \approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \left(\theta-\hat{\theta}\right)^2\frac{\partial^2}{\partial \theta^2}\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})/2
 $$
 
 The first term is just a multiplicative constant that is removed by the normalisation of the posterior. By the [law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers) the second term will converge to the expectation value of the second derivative:
 
 $$
-  \frac{1}{N}\sum_i \frac{\partial^2}{\partial \theta^2} \ln\mathbb{P}(\mathbf{x}_i|\theta_{\textrm{ML}}) \quad\overset{N\to\infty}{\to}\quad \mathbb{E}\left[\frac{\partial^2}{\partial \theta^2} \ln\mathbb{P}(\mathbf{x}|\theta_{\textrm{ML}})\right] \equiv -I(\theta)
+  \frac{1}{N}\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) \quad\overset{N\to\infty}{\to}\quad \mathbb{E}\left[\partial_\theta^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] \equiv -I(\theta)
 $$
 
 > The expectation value of the second derivative of the log likelihood is also known as the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information).
 
-The likelihood function thus asymptotically becomes a normal distribution with mean \\( \mu = \theta_{\textrm{ML}} \\) and variance  \\( \sigma^2 = \frac{1}{NI(\theta)} \\):
+The likelihood function thus asymptotically becomes a normal distribution with mean \\( \mu = \hat{\theta} \\) and variance  \\( \sigma^2 = \frac{1}{NI(\theta)} \\):
 
 $$
-  \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\theta_{\textrm{ML}}) e^{-\left(\theta-\theta_{\textrm{ML}}\right)^2 N I(\theta)/2}
+  \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 N I(\theta)/2}
 $$
 
 A more rigerous proof of this is known as the [Bernstein–von Mises theorem](https://en.wikipedia.org/wiki/Bernstein–von_Mises_theorem).
