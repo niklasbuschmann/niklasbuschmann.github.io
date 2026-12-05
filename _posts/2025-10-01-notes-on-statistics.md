@@ -36,13 +36,13 @@ $$
 This theorem - called Bayes' Theorem - can be used to estimate the probability \\( \mathbb{P}(\theta\|x) \\) of a parameter being \\( \theta \\) after measuring a value \\( x \\) drawn from a probability distribution \\( p_{\theta}(x) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
 
 $$
-  \mathbb{P}(\theta|x) = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
+  \mathbb{P}(\theta|\mathbf{x}) = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
 $$
 
 Where the fact that conditional probabilities sum up to one was used, implying that:
 
 $$
-  \mathbb{P}(\mathbf{x}) = \mathbb{P}(\mathbf{x})\int \mathbb{P}(\theta|x)\mathrm{d}\theta = \int \mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)\mathrm{d}\theta
+  \mathbb{P}(\mathbf{x}) = \mathbb{P}(\mathbf{x})\int \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta = \int \mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)\mathrm{d}\theta
 $$
 
 The four probability densities are then:
@@ -93,7 +93,7 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
 \begin{aligned}
-  \iint \mathbb{P}(\mathbf{x})\mathbb{P}(\theta|x)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
+  \iint \mathbb{P}(\mathbf{x})\mathbb{P}(\theta|\mathbf{x})\ln \frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
   &\to \int \mathbb{P}(\theta)\ln\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\mathrm{d}\theta
 \end{aligned}
 $$
@@ -216,22 +216,22 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 
 ### Maximum Likelihood
 
-A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \frac{\partial \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x}))}{\partial \theta} \overset{!}{=} 0 \\). One can Taylor expand the likelihood around the true parameter \\( \theta_0 \\):
+A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \frac{\partial \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x}))}{\partial \theta} \overset{!}{=} 0 \\). One can Taylor expand the likelihood around the true parameter \\( \theta \\):
 
 $$
-  \frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta} \approx \underbrace{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}}_{0} + \frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2} (\theta_0-\hat{\theta}(\mathbf{x}))
+  \frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial \theta} \approx \underbrace{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}}_{0} + \frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2} (\theta-\hat{\theta}(\mathbf{x}))
 $$
 
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
 
 $$
-   \theta_0-\hat{\theta}(\mathbf{x}) = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))} = \frac{\sum_i\frac{1}{N} \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta_0)}{\sum_i \frac{1}{N} \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}(\mathbf{x}))} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta_0)\right)^2\right]/n\right)}{\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))]}
+   \theta-\hat{\theta}(\mathbf{x}) = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))} = \frac{\sum_i\frac{1}{N} \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)}{\sum_i \frac{1}{N} \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}(\mathbf{x}))} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]/n\right)}{\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))]}
 $$
 
 Where was used that the derivative of the logarithm vanishes in expectation:
 
 $$
-  \mathbb{E}\left[\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta_0)\right] = \int \mathbb{P}(\mathbf{x}|\theta_0)\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta_0)\mathrm{d}x = \partial_\theta\int \mathbb{P}(\mathbf{x}|\theta_0)\mathrm{d}x = 0
+  \mathbb{E}\left[\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right] = \int \mathbb{P}(\mathbf{x}|\theta)\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\mathrm{d}x = \partial_\theta\int \mathbb{P}(\mathbf{x}|\theta)\mathrm{d}x = 0
 $$
 
 Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
@@ -240,10 +240,10 @@ $$
   \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right] = \mathbb{E}\left[\partial_\theta \left(\frac{\partial_\theta \mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}\right)\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right)^2\right]}_{I(\theta)}
 $$
 
-If the estimator converges to the true value \\( \hat{\theta}(x) \to \theta_0 \\), then:
+If the estimator converges to the true value \\( \hat{\theta}(x) \to \theta \\), then:
 
 $$
-   \theta_0-\hat{\theta}(\mathbf{x}) \ \overset{n\to\infty}{\to}\  \mathcal{N}\left(\mu = 0, \sigma^2 = \frac{1}{n I(\theta)}\right)
+   \theta-\hat{\theta}(\mathbf{x}) \ \overset{n\to\infty}{\to}\  \mathcal{N}\left(\mu = 0, \sigma^2 = \frac{1}{n I(\theta)}\right)
 $$
 
 
@@ -287,5 +287,5 @@ $$
 
 > The Cauchy-Schwarz inequality follows from:
 >
-> $$ \frac{1}{2}\ \mathbb{E}\left[\left(\frac{x}{\sqrt{\mathbb{E}[x^2]}} - \frac{y}{\sqrt{\mathbb{E}[y^2]}}\right)^2\right] = 1 - \frac{\mathbb{E}[xy]}{\sqrt{\mathbb{E}[x^2]\mathbb{E}[y^2]}} \geq 0 $$
+> $$ \mathbb{E}\left[\left(\frac{x}{\sqrt{\mathbb{E}[x^2]}} - \frac{y}{\sqrt{\mathbb{E}[y^2]}}\right)^2\right] = 2 - \frac{2\mathbb{E}[xy]}{\sqrt{\mathbb{E}[x^2]\mathbb{E}[y^2]}} \geq 0 $$
 >
