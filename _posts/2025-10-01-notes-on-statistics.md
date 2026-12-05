@@ -157,7 +157,8 @@ $$
 
 Luckily for unimodal and symmetric distributions (e.g. the normal distribution) the mean, median and mode are all the same. In the following we will concentrate on the mean squared error.
 
-> Example *Normal distribution*
+> Example: **Normal distribution**
+>
 > The likelihood function \\( \mathbb{P}(\mathbf{x}\|\mu,\sigma) \\) can be written with \\( \overline{x} = \sum_i x_i/n \\) as:
 >
 > $$
@@ -199,7 +200,8 @@ Luckily for unimodal and symmetric distributions (e.g. the normal distribution) 
 > \end{aligned}
 > $$
 
-> Example *Binomial distribution*
+> Example: **Binomial distribution**
+>
 > Estimating the parameter \\( p \\) of a binomial trial with Jeffreys prior \\( \mathbb{P}(p)=\sqrt{\mathbb{P}(1-p)}^{-1} \\) yields a mean of:
 >
 > $$ \hat{p}(x) = \frac{\int p p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p}{\int p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p} = \frac{x+\frac{1}{2}}{n+1} $$
@@ -215,10 +217,10 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 
 ### Maximum Likelihood
 
-A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x})) \overset{!}{=} 0 \\). One can Taylor expand the likelihood around the true parameter \\( \theta \\):
+A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x})) \overset{!}{=} 0 \\). The Taylor expansion of the likelihood around the true parameter \\( \theta \\) is thus:
 
 $$
-  \frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial \theta} = \underbrace{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}}_{0} + \frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2} (\theta-\hat{\theta}(\mathbf{x})) + \dots
+   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}_{0} + \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x})) (\theta-\hat{\theta}(\mathbf{x}))
 $$
 
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
