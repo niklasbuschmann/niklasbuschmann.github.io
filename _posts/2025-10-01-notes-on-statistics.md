@@ -239,7 +239,7 @@ $$
 If the estimator converges to the true value \\( \hat{\theta} \to \theta \\), then:
 
 $$
-   \hat{\theta} \ \overset{n\to\infty}{\to}\  \mathcal{N}\left(\mu = \theta, \sigma^2 = \frac{1}{N I(\theta)}\right)
+   \hat{\theta} \to  \mathcal{N}\left(\mu = \theta, \sigma^2 = \frac{1}{N I(\theta)}\right)
 $$
 
 
