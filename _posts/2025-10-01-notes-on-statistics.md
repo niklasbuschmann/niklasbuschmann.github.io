@@ -73,7 +73,7 @@ $$
 The first term is just a multiplicative constant that is removed by the normalisation of the posterior. By the [law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers) the second term will converge to the expectation value of the second derivative:
 
 $$
-  \frac{1}{N}\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) \quad\overset{N\to\infty}{\to}\quad \mathbb{E}\left[\partial_\theta^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] \equiv -I(\theta)
+  \sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) \quad\overset{N\to\infty}{\to}\quad N\mathbb{E}\left[\partial_\theta^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] \equiv -NI(\theta)
 $$
 
 > The expectation value of the second derivative of the log likelihood is also known as the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information).
