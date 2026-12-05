@@ -61,20 +61,20 @@ That the likelihood becomes narrower with more measurements can be seen by rewri
 
 $$
   \mathbb{P}(\mathbf{x}|\theta) = \prod_i \mathbb{P}(x_i|\theta) 
-  = e^{\log(\prod_i \mathbb{P}(x_i|\theta))}
-  = e^{\sum_i \log(\mathbb{P}(x_i|\theta))}
+  = e^{\ln(\prod_i \mathbb{P}(x_i|\theta))}
+  = e^{\sum_i \ln \mathbb{P}(x_i|\theta)}
 $$
 
 Taylor expanding the exponent around the maximum of the likelihood (where \\( \theta_{\textrm{ML}} \\) maximizes the (log) likelihood, which - by definition - is the maximum likelihood estimate of \\( \theta\\)):
 
 $$
-  \sum_i \log(\mathbb{P}(x_i|\theta)) \approx \sum_i \log(\mathbb{P}(x_i|\theta_{\textrm{ML}})) + \left(\theta-\theta_{\textrm{ML}}\right)^2\frac{\partial^2}{\partial \theta^2}\sum_i \log(\mathbb{P}(x_i|\theta_{\textrm{ML}}))/2
+  \sum_i \ln \mathbb{P}(x_i|\theta) \approx \sum_i \ln\mathbb{P}(x_i|\theta_{\textrm{ML}}) + \left(\theta-\theta_{\textrm{ML}}\right)^2\frac{\partial^2}{\partial \theta^2}\sum_i \ln\mathbb{P}(x_i|\theta_{\textrm{ML}})/2
 $$
 
 The first term is just a multiplicative constant that is removed by the normalisation of the posterior. By the [law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers) the second term will converge to the expectation value of the second derivative:
 
 $$
-  \frac{1}{N}\sum_i \frac{\partial^2}{\partial \theta^2} \log(\mathbb{P}(x_i|\theta_{\textrm{ML}})) \quad\overset{N\to\infty}{\to}\quad \mathbb{E}\left[\frac{\partial^2}{\partial \theta^2} \log(\mathbb{P}(x|\theta_{\textrm{ML}}))\right] \equiv -I(\theta)
+  \frac{1}{N}\sum_i \frac{\partial^2}{\partial \theta^2} \ln\mathbb{P}(x_i|\theta_{\textrm{ML}}) \quad\overset{N\to\infty}{\to}\quad \mathbb{E}\left[\frac{\partial^2}{\partial \theta^2} \ln\mathbb{P}(x|\theta_{\textrm{ML}})\right] \equiv -I(\theta)
 $$
 
 > The expectation value of the second derivative of the log likelihood is also known as the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information).
@@ -93,15 +93,15 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
 \begin{aligned}
-  \iint \mathbb{P}(x)\mathbb{P}(\theta|x)\log \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(x|\theta)\log \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
-  &\to \int \mathbb{P}(\theta)\log\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\mathrm{d}\theta
+  \iint \mathbb{P}(x)\mathbb{P}(\theta|x)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(x|\theta)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
+  &\to \int \mathbb{P}(\theta)\ln\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\mathrm{d}\theta
 \end{aligned}
 $$
 
 A prior that maximizes this difference is the Jeffreys prior, which is given by the square root of the Fisher information:
 
 $$
-  \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\frac{\partial \log(\mathbb{P}(x|\theta))}{\partial \theta}\right)^2\right]}
+  \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(x|\theta)}{\partial \theta}\right)^2\right]}
 $$
 
 ### Credible intervals
@@ -219,25 +219,25 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \frac{\partial \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x}))}{\partial \theta} \overset{!}{=} 0 \\). One can Taylor expand the likelihood around the true parameter \\( \theta_0 \\):
 
 $$
-  \frac{\partial \log(\mathbb{P}(\mathbf{x}|\theta_0))}{\partial \theta} \approx \underbrace{\frac{\partial \log(\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x})))}{\partial \theta}}_{0} + \frac{\partial^2 \log(\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x})))}{\partial \theta^2} (\theta_0-\hat{\theta}(\mathbf{x}))
+  \frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta} \approx \underbrace{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}}_{0} + \frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2} (\theta_0-\hat{\theta}(\mathbf{x}))
 $$
 
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
 
 $$
-   \theta_0-\hat{\theta}(\mathbf{x}) = \frac{\frac{\partial \log(\mathbb{P}(\mathbf{x}|\theta_0))}{\partial \theta}}{\frac{\partial^2 \log(\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x})))}{\partial \theta^2}} = \frac{\sum_i\frac{1}{N} \frac{\partial \log(\mathbb{P}(x_i|\theta_0))}{\partial \theta}}{\sum_i \frac{1}{N} \frac{\partial^2 \log(\mathbb{P}(x_i|\hat{\theta}(\mathbf{x})))}{\partial \theta^2}} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\frac{\partial \log(\mathbb{P}(x|\theta_0))}{\partial \theta}\right)^2\right]/n\right)}{\mathbb{E}[\frac{\partial^2 \log(\mathbb{P}(x|\hat{\theta}(\mathbf{x})))}{\partial \theta^2}]}
+   \theta_0-\hat{\theta}(\mathbf{x}) = \frac{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}}{\frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}} = \frac{\sum_i\frac{1}{N} \frac{\partial \ln\mathbb{P}(x_i|\theta_0)}{\partial \theta}}{\sum_i \frac{1}{N} \frac{\partial^2 \ln\mathbb{P}(x_i|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(x|\theta_0)}{\partial \theta}\right)^2\right]/n\right)}{\mathbb{E}[\frac{\partial^2 \ln\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}]}
 $$
 
 Where was used that the derivative of the logarithm vanishes in expectation:
 
 $$
-  \mathbb{E}\left[\frac{\partial \log(\mathbb{P}(x|\theta_0))}{\partial \theta}\right] = \int \mathbb{P}(x|\theta_0)\frac{\partial \log(\mathbb{P}(x|\theta_0))}{\partial \theta}\mathrm{d}x = \int \frac{\partial}{\partial \theta}\mathbb{P}(x|\theta_0)\mathrm{d}x = \frac{\partial }{\partial \theta} \mathbb{E}[1] = 0
+  \mathbb{E}\left[\frac{\partial \ln\mathbb{P}(x|\theta_0)}{\partial \theta}\right] = \int \mathbb{P}(x|\theta_0)\frac{\partial \ln\mathbb{P}(x|\theta_0)}{\partial \theta}\mathrm{d}x = \int \frac{\partial}{\partial \theta}\mathbb{P}(x|\theta_0)\mathrm{d}x = \frac{\partial }{\partial \theta} \mathbb{E}[1] = 0
 $$
 
 Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
 
 $$
-  \mathbb{E}\left[\frac{\partial^2 \log(\mathbb{P}(x|\hat{\theta}(\mathbf{x})))}{\partial \theta^2}\right] = \mathbb{E}\left[\frac{\partial}{\partial \theta} \left(\frac{\partial \mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta}\frac{1}{\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}\right)\right] = \underbrace{\frac{\partial^2 \mathbb{E}[1]}{\partial \theta^2}}_0 -\underbrace{\mathbb{E}\left[\left(\frac{\partial \log(\mathbb{P}(x|\hat{\theta}(\mathbf{x})))}{\partial \theta}\right)^2\right]}_{I(\theta)}
+  \mathbb{E}\left[\frac{\partial^2 \ln\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}\right] = \mathbb{E}\left[\frac{\partial}{\partial \theta} \left(\frac{\partial \mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta}\frac{1}{\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}\right)\right] = \underbrace{\frac{\partial^2 \mathbb{E}[1]}{\partial \theta^2}}_0 -\underbrace{\mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta}\right)^2\right]}_{I(\theta)}
 $$
 
 If the estimator converges to the true value \\( \hat{\theta}(x) \to \theta_0 \\), then:
@@ -276,7 +276,7 @@ For unbiased estimators the mean squared error equals the variance of the estima
 Defining the scalar product \\( \langle f(x)g(x) \rangle \equiv \mathbb{E}\left[f(x)g(x)\right]\\) one gets from the [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality) that the variance of an estimator \\( \hat{\theta}(\mathbf{x}) \\) is bounded by the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information):
 
 $$
-  \left(\frac{\partial}{\partial \theta}\mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]\right)^2 = \left[\frac{\partial}{\partial \theta}\int (\hat{\theta}(\mathbf{x})-\theta) \mathbb{P}(\mathbf{x}|\theta) \mathrm{d}\mathbf{x}\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right]\mathbb{E}\left[\left(\frac{\partial}{\partial \theta} \log(\mathbb{P}(\mathbf{x}|\theta))\right)^2\right]
+  \left(\frac{\partial}{\partial \theta}\mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]\right)^2 = \left[\frac{\partial}{\partial \theta}\int (\hat{\theta}(\mathbf{x})-\theta) \mathbb{P}(\mathbf{x}|\theta) \mathrm{d}\mathbf{x}\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right]\mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial \theta}\right)^2\right]
 $$
 
 For unbiased estimators \\( \left(\mathbb{E}[\hat{\theta}(\mathbf{x})] = \theta \right) \\) this gives a lower bound on the mean squared error as the inverse of the fisher information \\( I(\theta) \\):
