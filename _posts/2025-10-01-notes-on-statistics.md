@@ -33,48 +33,48 @@ $$
   P(X|Y)P(Y) = P(X \cap Y) = P(Y|X)P(X)
 $$
 
-This theorem - called Bayes' Theorem - can be used to estimate the probability \\( \mathbb{P}(\theta\|x) \\) of a parameter being \\( \theta \\) after measuring a value \\( x \\) drawn from a probability distribution \\( p_{\theta}(x) \equiv \mathbb{P}(x\|\theta) \\):
+This theorem - called Bayes' Theorem - can be used to estimate the probability \\( \mathbb{P}(\theta\|x) \\) of a parameter being \\( \theta \\) after measuring a value \\( x \\) drawn from a probability distribution \\( p_{\theta}(x) \equiv \to\mathbb{P}(\mathbf{x}\|\theta) \\):
 
 $$
-  \mathbb{P}(\theta|x) = \frac{\mathbb{P}(x|\theta)\mathbb{P}(\theta)}{\to\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(x|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(x|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
+  \mathbb{P}(\theta|x) = \frac{\to\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\to\mathbb{P}(\mathbf{x})} = \frac{\to\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \to\mathbb{P}(\mathbf{x}|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
 $$
 
 Where the fact that conditional probabilities sum up to one was used, implying that:
 
 $$
-  \to\mathbb{P}(\mathbf{x}) = \to\mathbb{P}(\mathbf{x})\int \mathbb{P}(\theta|x)\mathrm{d}\theta = \int \mathbb{P}(x|\theta)\mathbb{P}(\theta)\mathrm{d}\theta
+  \to\mathbb{P}(\mathbf{x}) = \to\mathbb{P}(\mathbf{x})\int \mathbb{P}(\theta|x)\mathrm{d}\theta = \int \to\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)\mathrm{d}\theta
 $$
 
 The four probability densities are then:
  - the **posterior** \\( \mathbb{P}(\theta\|x) \\) which is the probability of the parameter being \\( \theta \\) considering that \\( x \\) was measured
- - the **likelihood** \\( \mathbb{P}(x\|\theta) \\) which is the probability of measuring \\( x \\) for a given parameter \\( \theta \\)
+ - the **likelihood** \\( \to\mathbb{P}(\mathbf{x}\|\theta) \\) which is the probability of measuring \\( x \\) for a given parameter \\( \theta \\)
  - the **prior** \\( \mathbb{P}(\theta) \\) which is the assumed distribution of the parameter \\( \theta \\) for many repeated experiments
  - the **marginal probability** \\( \to\mathbb{P}(\mathbf{x}) \\) of measuring \\( x \\) averaged over all possible parameters \\( \theta \\)
 
-After the posterior has been found, the new probability \\( \mathbb{P}(x\|\mathbf{x}) = \int \mathbb{P}(x\|\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) is called **posterior predictive distribution**.
+After the posterior has been found, the new probability \\( \to\mathbb{P}(\mathbf{x}\|\mathbf{x}) = \int \to\mathbb{P}(\mathbf{x}\|\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) is called **posterior predictive distribution**.
 
-Since the likelihood \\( \mathbb{P}(\mathbf{x}\|\theta) = \prod_i \mathbb{P}(x_i\|\theta) \\) becomes narrower and narrower for more measurements, the posterior becomes more independent of the prior with more measurements.
+Since the likelihood \\( \mathbb{P}(\mathbf{x}\|\theta) = \prod_i \to\mathbb{P}(\mathbf{x}_i\|\theta) \\) becomes narrower and narrower for more measurements, the posterior becomes more independent of the prior with more measurements.
 
 ### Asymptotic behaviour of the likelihood
 
 That the likelihood becomes narrower with more measurements can be seen by rewriting the likelihood function:
 
 $$
-  \mathbb{P}(\mathbf{x}|\theta) = \prod_i \mathbb{P}(x_i|\theta) 
-  = e^{\ln(\prod_i \mathbb{P}(x_i|\theta))}
-  = e^{\sum_i \ln \mathbb{P}(x_i|\theta)}
+  \mathbb{P}(\mathbf{x}|\theta) = \prod_i \to\mathbb{P}(\mathbf{x}_i|\theta) 
+  = e^{\ln(\prod_i \to\mathbb{P}(\mathbf{x}_i|\theta))}
+  = e^{\sum_i \ln \to\mathbb{P}(\mathbf{x}_i|\theta)}
 $$
 
 Taylor expanding the exponent around the maximum of the likelihood (where \\( \theta_{\textrm{ML}} \\) maximizes the (log) likelihood, which - by definition - is the maximum likelihood estimate of \\( \theta\\)):
 
 $$
-  \sum_i \ln \mathbb{P}(x_i|\theta) \approx \sum_i \ln\mathbb{P}(x_i|\theta_{\textrm{ML}}) + \left(\theta-\theta_{\textrm{ML}}\right)^2\frac{\partial^2}{\partial \theta^2}\sum_i \ln\mathbb{P}(x_i|\theta_{\textrm{ML}})/2
+  \sum_i \ln \to\mathbb{P}(\mathbf{x}_i|\theta) \approx \sum_i \ln\to\mathbb{P}(\mathbf{x}_i|\theta_{\textrm{ML}}) + \left(\theta-\theta_{\textrm{ML}}\right)^2\frac{\partial^2}{\partial \theta^2}\sum_i \ln\to\mathbb{P}(\mathbf{x}_i|\theta_{\textrm{ML}})/2
 $$
 
 The first term is just a multiplicative constant that is removed by the normalisation of the posterior. By the [law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers) the second term will converge to the expectation value of the second derivative:
 
 $$
-  \frac{1}{N}\sum_i \frac{\partial^2}{\partial \theta^2} \ln\mathbb{P}(x_i|\theta_{\textrm{ML}}) \quad\overset{N\to\infty}{\to}\quad \mathbb{E}\left[\frac{\partial^2}{\partial \theta^2} \ln\mathbb{P}(x|\theta_{\textrm{ML}})\right] \equiv -I(\theta)
+  \frac{1}{N}\sum_i \frac{\partial^2}{\partial \theta^2} \ln\to\mathbb{P}(\mathbf{x}_i|\theta_{\textrm{ML}}) \quad\overset{N\to\infty}{\to}\quad \mathbb{E}\left[\frac{\partial^2}{\partial \theta^2} \ln\to\mathbb{P}(\mathbf{x}|\theta_{\textrm{ML}})\right] \equiv -I(\theta)
 $$
 
 > The expectation value of the second derivative of the log likelihood is also known as the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information).
@@ -93,7 +93,7 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
 \begin{aligned}
-  \iint \to\mathbb{P}(\mathbf{x})\mathbb{P}(\theta|x)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(x|\theta)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
+  \iint \to\mathbb{P}(\mathbf{x})\mathbb{P}(\theta|x)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\to\mathbb{P}(\mathbf{x}|\theta)\ln \frac{\mathbb{P}(\theta|x)}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
   &\to \int \mathbb{P}(\theta)\ln\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\mathrm{d}\theta
 \end{aligned}
 $$
@@ -101,7 +101,7 @@ $$
 A prior that maximizes this difference is the Jeffreys prior, which is given by the square root of the Fisher information:
 
 $$
-  \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(x|\theta)}{\partial \theta}\right)^2\right]}
+  \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\frac{\partial \ln\to\mathbb{P}(\mathbf{x}|\theta)}{\partial \theta}\right)^2\right]}
 $$
 
 ### Credible intervals
@@ -160,10 +160,10 @@ Luckily for unimodal and symmetric distributions (e.g. the normal distribution) 
 
 ## Example: Estimating the parameters of a normal distribution
 
-The likelihood function \\( \mathbb{P}(x\|\mu,\sigma) \\) can be written with \\( \overline{x} = \sum_i \frac{x_i}{n} \\) as:
+The likelihood function \\( \to\mathbb{P}(\mathbf{x}\|\mu,\sigma) \\) can be written with \\( \overline{x} = \sum_i \frac{x_i}{n} \\) as:
 
 $$
-  \mathbb{P}(\mathbf{x}|\mu,\sigma) = \prod_i \mathbb{P}(x_i|\mu,\sigma) = \prod_i \frac{e^{-\frac{(x_i-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}}
+  \mathbb{P}(\mathbf{x}|\mu,\sigma) = \prod_i \to\mathbb{P}(\mathbf{x}_i|\mu,\sigma) = \prod_i \frac{e^{-\frac{(x_i-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}}
   = \frac{e^{-\sum_i \frac{(x_i-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^n}
   = \frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^n}
 $$
@@ -225,19 +225,19 @@ $$
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
 
 $$
-   \theta_0-\hat{\theta}(\mathbf{x}) = \frac{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}}{\frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}} = \frac{\sum_i\frac{1}{N} \frac{\partial \ln\mathbb{P}(x_i|\theta_0)}{\partial \theta}}{\sum_i \frac{1}{N} \frac{\partial^2 \ln\mathbb{P}(x_i|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(x|\theta_0)}{\partial \theta}\right)^2\right]/n\right)}{\mathbb{E}[\frac{\partial^2 \ln\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}]}
+   \theta_0-\hat{\theta}(\mathbf{x}) = \frac{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}}{\frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}} = \frac{\sum_i\frac{1}{N} \frac{\partial \ln\to\mathbb{P}(\mathbf{x}_i|\theta_0)}{\partial \theta}}{\sum_i \frac{1}{N} \frac{\partial^2 \ln\to\mathbb{P}(\mathbf{x}_i|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\frac{\partial \ln\to\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}\right)^2\right]/n\right)}{\mathbb{E}[\frac{\partial^2 \ln\to\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}]}
 $$
 
 Where was used that the derivative of the logarithm vanishes in expectation:
 
 $$
-  \mathbb{E}\left[\frac{\partial \ln\mathbb{P}(x|\theta_0)}{\partial \theta}\right] = \int \mathbb{P}(x|\theta_0)\frac{\partial \ln\mathbb{P}(x|\theta_0)}{\partial \theta}\mathrm{d}x = \int \frac{\partial}{\partial \theta}\mathbb{P}(x|\theta_0)\mathrm{d}x = \frac{\partial }{\partial \theta} \mathbb{E}[1] = 0
+  \mathbb{E}\left[\frac{\partial \ln\to\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}\right] = \int \to\mathbb{P}(\mathbf{x}|\theta_0)\frac{\partial \ln\to\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}\mathrm{d}x = \int \frac{\partial}{\partial \theta}\to\mathbb{P}(\mathbf{x}|\theta_0)\mathrm{d}x = \frac{\partial }{\partial \theta} \mathbb{E}[1] = 0
 $$
 
 Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
 
 $$
-  \mathbb{E}\left[\frac{\partial^2 \ln\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}\right] = \mathbb{E}\left[\frac{\partial}{\partial \theta} \left(\frac{\partial \mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta}\frac{1}{\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}\right)\right] = \underbrace{\frac{\partial^2 \mathbb{E}[1]}{\partial \theta^2}}_0 -\underbrace{\mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(x|\hat{\theta}(\mathbf{x}))}{\partial \theta}\right)^2\right]}_{I(\theta)}
+  \mathbb{E}\left[\frac{\partial^2 \ln\to\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}\right] = \mathbb{E}\left[\frac{\partial}{\partial \theta} \left(\frac{\partial \to\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}\frac{1}{\to\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}\right)\right] = \underbrace{\frac{\partial^2 \mathbb{E}[1]}{\partial \theta^2}}_0 -\underbrace{\mathbb{E}\left[\left(\frac{\partial \ln\to\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}\right)^2\right]}_{I(\theta)}
 $$
 
 If the estimator converges to the true value \\( \hat{\theta}(x) \to \theta_0 \\), then:
@@ -252,7 +252,7 @@ $$
 The confidence interval \\( [\hat{\theta}\_\textrm{min},\hat{\theta}\_\textrm{max}] \\) is the analog of the credible interval, where after repeated measurements the true parameter \\( \theta \\) is included \\( 1-\alpha \\) of the time. For a given \\( x \\) the confidence interval can be found from:
 
 $$
-  P(X\leq x|\hat{\theta}_{\textrm{min}})=\int_{-\infty}^x \mathbb{P}(x'|\hat{\theta}_{\textrm{min}})\mathrm{d}x' \overset{!}{=} 1-\alpha/2 \overset{!}{=} \int_x^{\infty} \mathbb{P}(x'|\hat{\theta}_{\textrm{max}})\mathrm{d}x' = P(X\geq x|\hat{\theta}_{\textrm{max}})
+  P(X\leq x|\hat{\theta}_{\textrm{min}})=\int_{-\infty}^x \to\mathbb{P}(\mathbf{x}'|\hat{\theta}_{\textrm{min}})\mathrm{d}x' \overset{!}{=} 1-\alpha/2 \overset{!}{=} \int_x^{\infty} \to\mathbb{P}(\mathbf{x}'|\hat{\theta}_{\textrm{max}})\mathrm{d}x' = P(X\geq x|\hat{\theta}_{\textrm{max}})
 $$
 
 ### Mean squared error
