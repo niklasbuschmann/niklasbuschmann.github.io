@@ -67,13 +67,10 @@ $$
 Taylor expanding the exponent around the maximum of the likelihood (where \\( \hat{\theta} \\) maximizes the (log) likelihood, which - by definition - is the maximum likelihood estimate of \\( \theta\\)):
 
 $$
-  \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) \approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\partial_{\hat{\theta}}^2\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})
-$$
-
-The first term is just a multiplicative constant that is removed by the normalisation of the posterior. By the [law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers) the second term will converge to the expectation value of the second derivative:
-
-$$
-  \sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) \quad\overset{N\to\infty}{\to}\quad N\mathbb{E}\left[\partial_\theta^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] \equiv -NI(\theta)
+\begin{aligned}
+  \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) &\approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\partial_{\hat{\theta}}^2\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})} \\
+  &\overset{N\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 N\mathbb{E}\left[\partial_\theta^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]
+\end{aligned}
 $$
 
 > The expectation value of the second derivative of the log likelihood is also known as the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information).
