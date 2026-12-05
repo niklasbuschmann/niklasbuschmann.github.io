@@ -68,8 +68,8 @@ Taylor expanding the exponent around the maximum of the likelihood (where \\( \h
 
 $$
 \begin{aligned}
-  \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) &\approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\partial_{\hat{\theta}}^2\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})} \\
-  &\overset{N\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 N\mathbb{E}\left[\partial_\theta^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]
+  \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) &\approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\partial_{\hat{\theta}}^2\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) \\
+  &\overset{N\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 N\mathbb{E}\left[\partial_{\hat{\theta}}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]
 \end{aligned}
 $$
 
