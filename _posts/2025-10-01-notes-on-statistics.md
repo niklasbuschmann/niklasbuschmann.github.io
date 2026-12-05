@@ -231,13 +231,13 @@ $$
 Where was used that the derivative of the logarithm vanishes in expectation:
 
 $$
-  \mathbb{E}\left[\frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}\right] = \int \mathbb{P}(\mathbf{x}|\theta_0)\frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta_0)}{\partial \theta}\mathrm{d}x = \int \frac{\partial}{\partial \theta}\mathbb{P}(\mathbf{x}|\theta_0)\mathrm{d}x = \frac{\partial }{\partial \theta} \mathbb{E}[1] = 0
+  \mathbb{E}\left[\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta_0)\right] = \int \mathbb{P}(\mathbf{x}|\theta_0)\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta_0)\mathrm{d}x = \partial_\theta\int \mathbb{P}(\mathbf{x}|\theta_0)\mathrm{d}x = 0
 $$
 
 Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
 
 $$
-  \mathbb{E}\left[\frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2}\right] = \mathbb{E}\left[\frac{\partial}{\partial \theta} \left(\frac{\partial \mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}\frac{1}{\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}\right)\right] = \underbrace{\frac{\partial^2 \mathbb{E}[1]}{\partial \theta^2}}_0 -\underbrace{\mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}\right)^2\right]}_{I(\theta)}
+  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right] = \mathbb{E}\left[\partial_\theta \left(\partial_\theta \mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\frac{1}{\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}\right)\right] = \underbrace{\partial_\theta^2 1}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right)^2\right]}_{I(\theta)}
 $$
 
 If the estimator converges to the true value \\( \hat{\theta}(x) \to \theta_0 \\), then:
