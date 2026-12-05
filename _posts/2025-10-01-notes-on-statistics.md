@@ -79,13 +79,12 @@ $$
   \mathbb{P}(\mathbf{x}|\theta) \ \overset{N\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 N I(\theta)/2}
 $$
 
-From this the **posterior** becomes independent of the **prior** in the limit \\( N\to\infty \\):
+From this the **posterior** becomes independent of the **prior** in the limit of infinitely many measurements:
 
 $$
   \mathbb{P}(\theta|\mathbf{x})
   = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\tilde{\theta})\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
-  \ \to\ \frac{\mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 N I(\theta)/2}\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\tilde{\theta}-\hat{\theta}\right)^2 N I(\theta)/2}\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
-  \approx\frac{e^{-\left(\theta-\hat{\theta}\right)^2 N I(\hat{\theta})/2}}{\sqrt{2\pi N I(\hat{\theta})} }
+  \ \overset{N\to\infty}{\to}\ \frac{e^{-\left(\theta-\hat{\theta}\right)^2 N I(\hat{\theta})/2}}{\sqrt{2\pi N I(\hat{\theta})} }
 $$
 
 ### Choice of Prior
