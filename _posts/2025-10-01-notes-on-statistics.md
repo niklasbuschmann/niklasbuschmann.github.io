@@ -32,7 +32,7 @@ $$
   P(X|Y)P(Y) = P(X \cap Y) = P(Y|X)P(X)
 $$
 
-Bayes' Theorem can be used to estimate the probability \\( \mathbb{P}(\theta|\mathbf{x}) \\) of a parameter being \\( \theta \\) after measuring a value \\( \mathbf{x} \\) drawn from a probability distribution \\( p_{\theta}(\mathbf{x}) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
+Bayes' Theorem can be used to estimate the probability \\( \mathbb{P}(\theta\|\mathbf{x}) \\) of a parameter being \\( \theta \\) after measuring a value \\( \mathbf{x} \\) drawn from a probability distribution \\( p_{\theta}(\mathbf{x}) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
 
 $$
   \mathbb{P}(\theta|\mathbf{x}) = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
