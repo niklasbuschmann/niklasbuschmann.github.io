@@ -72,6 +72,7 @@ $$
   &\overset{N\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 N\underbrace{\mathbb{E}\left[\partial_{\hat{\theta}}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]}_{\equiv -I(\theta)}
 \end{aligned}
 $$
+
 The likelihood function thus asymptotically becomes a normal distribution with mean \\( \mu = \hat{\theta} \\) and variance  \\( \sigma^2 = \frac{1}{NI(\theta)} \\):
 
 $$
