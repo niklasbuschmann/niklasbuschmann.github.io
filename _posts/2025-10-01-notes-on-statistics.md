@@ -33,7 +33,7 @@ $$
   P(X|Y)P(Y) = P(X \cap Y) = P(Y|X)P(X)
 $$
 
-This theorem - called Bayes' Theorem - can be used to estimate the probability \\( \mathbb{P}(\theta\|x) \\) of a parameter being \\( \theta \\) after measuring a value \\( x \\) drawn from a probability distribution \\( p_{\theta}(x) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
+This theorem - called Bayes' Theorem - can be used to estimate the probability \\( \mathbb{P}(\theta|\mathbf{x}) \\) of a parameter being \\( \theta \\) after measuring a value \\( x \\) drawn from a probability distribution \\( p_{\theta}(\mathbf{x}) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
 
 $$
   \mathbb{P}(\theta|\mathbf{x}) = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
@@ -46,12 +46,12 @@ $$
 $$
 
 The four probability densities are then:
- - the **posterior** \\( \mathbb{P}(\theta\|x) \\) which is the probability of the parameter being \\( \theta \\) considering that \\( x \\) was measured
+ - the **posterior** \\( \mathbb{P}(\theta|\mathbf{x}) \\) which is the probability of the parameter being \\( \theta \\) considering that \\( x \\) was measured
  - the **likelihood** \\( \mathbb{P}(\mathbf{x}\|\theta) \\) which is the probability of measuring \\( x \\) for a given parameter \\( \theta \\)
  - the **prior** \\( \mathbb{P}(\theta) \\) which is the assumed distribution of the parameter \\( \theta \\) for many repeated experiments
  - the **marginal probability** \\( \mathbb{P}(\mathbf{x}) \\) of measuring \\( x \\) averaged over all possible parameters \\( \theta \\)
 
-After the posterior has been found, the new probability \\( \mathbb{P}(\mathbf{x}\|\mathbf{x}) = \int \mathbb{P}(\mathbf{x}\|\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) is called **posterior predictive distribution**.
+After the posterior has been found, the new probability \\( \int \mathbb{P}(\mathbf{x}\|\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) is called **posterior predictive distribution**.
 
 Since the likelihood \\( \mathbb{P}(\mathbf{x}\|\theta) = \prod_i \mathbb{P}(\mathbf{x}_i\|\theta) \\) becomes narrower and narrower for more measurements, the posterior becomes more independent of the prior with more measurements.
 
@@ -114,11 +114,11 @@ $$
 
 ### Loss functions
 
-Instead of stating the full posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\), one can characterise the distribution by a value \\( \hat{\theta}(\mathbf{x}) \\) that minimizes on average a loss function \\( \mathbb{E}[L] \equiv \int L(\hat{\theta}(\mathbf{x}),\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) over the posterior \\( \mathbb{P}(\theta\|x) \\). Possible loss functions include:
+Instead of stating the full posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\), one can characterise the distribution by a value \\( \hat{\theta}(\mathbf{x}) \\) that minimizes on average a loss function \\( \mathbb{E}[L] \equiv \int L(\hat{\theta}(\mathbf{x}),\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) over the posterior \\( \mathbb{P}(\theta|\mathbf{x}) \\). Possible loss functions include:
 
 #### Mean squared error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^2 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{mean}[\mathbb{P}(\theta\|x)] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^2 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{mean}[\mathbb{P}(\theta|\mathbf{x})] \\) since one requires:
 
 $$
   \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}(\mathbf{x})-\theta\right|^2 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta = 2\left(\hat{\theta}(\mathbf{x})-\int \theta\,\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right) \overset{!}{=} 0
@@ -133,7 +133,7 @@ Where was used that \\( \hat{\theta}(\mathbf{x}) \\) must be independent of \\( 
 
 #### Mean absolute error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^1 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{median}[\mathbb{P}(\theta\|x)] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^1 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{median}[\mathbb{P}(\theta|\mathbf{x})] \\) since one requires:
 
 $$
 \begin{aligned}
@@ -147,7 +147,7 @@ Where by definition the median is the value for that the cumulative probabilitie
 
 #### Mean 0-1 error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^0 \\) with \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{mode}[\mathbb{P}(\theta\|x)] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^0 \\) with \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{mode}[\mathbb{P}(\theta|\mathbf{x})] \\) since one requires:
 
 $$
 \begin{aligned}
@@ -216,7 +216,7 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 
 ### Maximum Likelihood
 
-A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \frac{\partial \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x}))}{\partial \theta} \overset{!}{=} 0 \\). One can Taylor expand the likelihood around the true parameter \\( \theta \\):
+A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x})) \overset{!}{=} 0 \\). One can Taylor expand the likelihood around the true parameter \\( \theta \\):
 
 $$
   \frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial \theta} \approx \underbrace{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}}_{0} + \frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2} (\theta-\hat{\theta}(\mathbf{x}))
@@ -237,7 +237,7 @@ $$
 Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
 
 $$
-  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right] = \mathbb{E}\left[\partial_\theta \left(\frac{\partial_\theta \mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}\right)\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right)^2\right]}_{I(\theta)}
+  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right)^2\right]}_{I(\theta)}
 $$
 
 If the estimator converges to the true value \\( \hat{\theta}(x) \to \theta \\), then:
@@ -276,7 +276,7 @@ For unbiased estimators the mean squared error equals the variance of the estima
 Defining the scalar product \\( \langle f(x)g(x) \rangle \equiv \mathbb{E}\left[f(x)g(x)\right]\\) one gets from the [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality) that the variance of an estimator \\( \hat{\theta}(\mathbf{x}) \\) is bounded by the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information):
 
 $$
-  \left(\partial_\theta\mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]\right)^2 = \left[\int \mathbb{P}(\mathbf{x}|\theta)(\hat{\theta}(\mathbf{x})-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta) \mathrm{d}\mathbf{x}\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
+  \left(\partial_\theta\mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]\right)^2 = \mathbb{E}\left[(\hat{\theta}(\mathbf{x})-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta)\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
 $$
 
 For unbiased estimators \\( \left(\mathbb{E}[\hat{\theta}(\mathbf{x})] = \theta \right) \\) this gives a lower bound on the mean squared error as the inverse of the fisher information \\( I(\theta) \\):
@@ -287,5 +287,5 @@ $$
 
 > The Cauchy-Schwarz inequality follows from:
 >
-> $$ \mathbb{E}\left[\left(\frac{x}{\sqrt{\mathbb{E}[x^2]}} - \frac{y}{\sqrt{\mathbb{E}[y^2]}}\right)^2\right] = 2 - \frac{2\mathbb{E}[xy]}{\sqrt{\mathbb{E}[x^2]\mathbb{E}[y^2]}} \geq 0 $$
+> $$ \mathbb{E}\left[\left(\frac{\mathbf{x}}{\sqrt{\mathbb{E}[\mathbf{x}^2]}} - \frac{\mathbf{y}}{\sqrt{\mathbb{E}[\mathbf{y}^2]}}\right)^2\right] = 2 - \frac{2\mathbb{E}[\mathbf{x}\mathbf{y}]}{\sqrt{\mathbb{E}[\mathbf{x}^2]\mathbb{E}[\mathbf{y}^2]}} \geq 0 $$
 >
