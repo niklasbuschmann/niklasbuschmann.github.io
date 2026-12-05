@@ -135,14 +135,14 @@ $$
 
 ### Poisson distribution
 
-Now taking the limit \\( n \rightarrow \infty \\) and \\( p_i \rightarrow 0 \\) while keeping the expectation values \\( \lambda_i \equiv n \cdot p_i \\) constant yields the Poisson distribution. With the requirement \\( \sum_i p_i = 1 \\) we set \\( p_0 \equiv 1-\sum_i p_i = 1-\sum_i \frac{\lambda_i}{n} \\) as the probability of nothing happening during one of the \\( n \\) obervations and \\( k_0 \equiv n-\sum_i k_i \equiv n-k \\) as the number of times this happens. The probability of observing each event \\( {k_i} \\) times is then given by:
+Now taking the limit \\( n \to \infty \\) and \\( p_i \to 0 \\) while keeping the expectation values \\( \lambda_i \equiv n \cdot p_i \\) constant yields the Poisson distribution. With the requirement \\( \sum_i p_i = 1 \\) we set \\( p_0 \equiv 1-\sum_i p_i = 1-\sum_i \frac{\lambda_i}{n} \\) as the probability of nothing happening during one of the \\( n \\) obervations and \\( k_0 \equiv n-\sum_i k_i \equiv n-k \\) as the number of times this happens. The probability of observing each event \\( {k_i} \\) times is then given by:
 
 $$
 \begin{aligned}
   \textrm{P}(k_1,\dots,k_i) &= n!\frac{p_0^{k_0}}{k_0!}\prod_i \frac{p_i^{k_i}}{k_i!}  \\
   &= \frac{n!}{(n-k)!}p_0^{n-k}\frac{1}{n^k}\prod_i \frac{\lambda_i^{k_i}}{k_i!} \\
-  &= \underbrace{\frac{n!}{(n-k)!}\frac{1}{n^k}}_{\rightarrow\ 1}\underbrace{\left(1-\frac{\sum_i \lambda_i}{n}\right)^n}_{\rightarrow\ \exp\left(-\sum_i \lambda_i\right)} \bigg({\underbrace{1-\frac{\sum_i \lambda_i}{n}}_{\rightarrow\ 1}} \bigg)^{-k}\prod_i \frac{\lambda_i^{k_i}}{k_i!} \\
-  &\overset{n\rightarrow\infty}{\rightarrow} \prod_i \frac{\lambda_i^{k_i}}{k_i!}e^{-\lambda_i}
+  &= \underbrace{\frac{n!}{(n-k)!}\frac{1}{n^k}}_{\to\ 1}\underbrace{\left(1-\frac{\sum_i \lambda_i}{n}\right)^n}_{\to\ \exp\left(-\sum_i \lambda_i\right)} \bigg({\underbrace{1-\frac{\sum_i \lambda_i}{n}}_{\to\ 1}} \bigg)^{-k}\prod_i \frac{\lambda_i^{k_i}}{k_i!} \\
+  &\overset{n\to\infty}{\to} \prod_i \frac{\lambda_i^{k_i}}{k_i!}e^{-\lambda_i}
 \end{aligned}
 $$
 
@@ -156,10 +156,10 @@ $$
 
 #### Exponential distribution
 
-Writing \\( x = \frac{k}{n} \\), \\( p = \frac{\lambda}{n} \\), \\( \frac{1}{n} = \mathrm{d}x \\) and taking the limit \\( n \rightarrow \infty \\) yields the waiting time distribution in a Poisson process:
+Writing \\( x = \frac{k}{n} \\), \\( p = \frac{\lambda}{n} \\), \\( \frac{1}{n} = \mathrm{d}x \\) and taking the limit \\( n \to \infty \\) yields the waiting time distribution in a Poisson process:
 
 $$
-  \mathbb{P}(x) = \left(1-\frac{\lambda}{n}\right)^{xn} \frac{\lambda}{n} \overset{n\rightarrow\infty}{\rightarrow} e^{-\lambda x}\lambda\mathrm{d}x
+  \mathbb{P}(x) = \left(1-\frac{\lambda}{n}\right)^{xn} \frac{\lambda}{n} \overset{n\to\infty}{\to} e^{-\lambda x}\lambda\mathrm{d}x
 $$
 
 ### Erlang distribution
