@@ -16,7 +16,6 @@ Some notes and theorems about the estimation of parameters with Bayesian and Fre
    - [Choice of Prior](#choice-of-prior)
    - [Credible intervals](#credible-intervals)
    - [Loss functions](#loss-functions)
-   - [Example: Normal distribution](#example-estimating-the-parameters-of-a-normal-distribution)
 - [Part 2: Frequentist](#part-2-frequentist)
    - [Maximum Likelihood](#maximum-likelihood)
    - [Confidence Intervals](#confidence-intervals)
@@ -147,7 +146,7 @@ Where by definition the median is the value for that the cumulative probabilitie
 
 #### Mean 0-1 error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^0 \\) where \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta}(\mathbf{x}) = \mathrm{mode}[\mathbb{P}(\theta|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^0 \\) where \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta}(\mathbf{x}) = \mathrm{mode}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
 
 $$
 \begin{aligned}
@@ -158,49 +157,49 @@ $$
 
 Luckily for unimodal and symmetric distributions (e.g. the normal distribution) the mean, median and mode are all the same. In the following we will concentrate on the mean squared error.
 
-## Example: Estimating the parameters of a normal distribution
+> Example *Normal distribution*
+> The likelihood function \\( \mathbb{P}(\mathbf{x}\|\mu,\sigma) \\) can be written with \\( \overline{x} = \sum_i x_i/n \\) as:
+>
+> $$
+>   \mathbb{P}(\mathbf{x}|\mu,\sigma) = \prod_i \mathbb{P}(\mathbf{x}_i|\mu,\sigma) = \prod_i \frac{e^{-\frac{(x_i-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}}
+>   = \frac{e^{-\sum_i \frac{(x_i-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^n}
+>   = \frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^n}
+> $$
+>
+> Using the Jeffreys prior \\( \mathbb{P}(\mu) = 1 \\), \\( \mathbb{P}(\sigma) = \frac{1}{\sqrt{2\pi\sigma^2}} \\) and integrating out \\( \mu \\) and \\( \sigma \\) yields:
+>
+> $$
+> \begin{aligned}
+>   \mathbb{P}(\mathbf{x}) &= \iint \mathbb{P}(\mathbf{x}|\mu,\sigma)\mathbb{P}(\mu)\mathbb{P}(\sigma)\mathrm{d}\mu\mathrm{d}\sigma
+>   = \int\frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^{n+1}}\mathrm{d}\mu\mathrm{d}\sigma \\
+>   &= \int\frac{e^{-\frac{\sum_i(x_i-\overline{x})^2}{2\sigma^2}}}{\sqrt{n}\sqrt{2\pi \sigma^2}^n}\mathrm{d}\sigma
+>   = \sqrt{\sum_i(x_i-\overline{x})^2}^{-(n-1)}\frac{\Gamma\left(\frac{n-1}{2}\right)}{\sqrt{n}\sqrt{2\pi^n}}
+> \end{aligned}
+> $$
+>
+> The posterior of the mean is a [Student's t distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution) with \\( n-1 \\) degrees of freedom:
+> 
+> $$
+> \begin{aligned}
+>   \mathbb{P}(\mu|\mathbf{x}) &= \frac{1}{\mathbb{P}(\mathbf{x})}\int \mathbb{P}(\mathbf{x}|\mu,\sigma)\mathbb{P}(\mu)\mathbb{P}(\sigma)\mathrm{d}\sigma
+>   = \frac{1}{\mathbb{P}(\mathbf{x})}\int\frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^{n+1}}\mathrm{d}\sigma \\
+>   &= \frac{1}{\mathbb{P}(\mathbf{x})}\frac{\Gamma\left(\frac{n}{2}\right)}{\sqrt{2\pi^{n+1}}}\sqrt{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}^{-n} \\
+>   &= \frac{\Gamma\left(\frac{n}{2}\right)\sqrt{n}}{\sqrt{\pi}\Gamma\left(\frac{n-1}{2}\right)\sqrt{\sum_i(x_i-\overline{x})^2}}\sqrt{1 + \frac{n(\overline{x}-\mu)^2}{\sum_i(x_i-\overline{x})^2}}^{-n}
+> \end{aligned}
+> $$
+>
+> The posterior of the variance is an [inverse \\( \chi^2 \\) distribution](https://en.wikipedia.org/wiki/Inverse-chi-squared_distribution) with \\( n-1 \\) degrees of freedom:
+> 
+> $$
+> \begin{aligned}
+>   \mathbb{P}(\sigma|\mathbf{x}) &= \frac{1}{\mathbb{P}(\mathbf{x})}\int \mathbb{P}(\mathbf{x}|\mu,\sigma)\mathbb{P}(\mu)\mathbb{P}(\sigma)\mathrm{d}\mu
+>   = \frac{1}{\mathbb{P}(\mathbf{x})}\int \frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^{n+1}}\mathrm{d}\mu \\
+>   &= \frac{1}{\mathbb{P}(\mathbf{x})} \frac{e^{- \frac{\sum_i(x_i-\overline{x})^2}{2\sigma^2}}}{\sqrt{n}\sqrt{2\pi \sigma^2}^n}
+>   = \sqrt{\sum_i(x_i-\overline{x})^2}^n\frac{\sqrt{2}}{\Gamma\left(\frac{n-1}{2}\right)}\frac{e^{- \frac{\sum_i(x_i-\overline{x})^2}{2\sigma^2}}}{\sqrt{2\sigma^2}^n}
+> \end{aligned}
+> $$
 
-The likelihood function \\( \mathbb{P}(\mathbf{x}\|\mu,\sigma) \\) can be written with \\( \overline{x} = \sum_i x_i/n \\) as:
-
-$$
-  \mathbb{P}(\mathbf{x}|\mu,\sigma) = \prod_i \mathbb{P}(\mathbf{x}_i|\mu,\sigma) = \prod_i \frac{e^{-\frac{(x_i-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}}
-  = \frac{e^{-\sum_i \frac{(x_i-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^n}
-  = \frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^n}
-$$
-
-Using the Jeffreys prior \\( \mathbb{P}(\mu) = 1 \\), \\( \mathbb{P}(\sigma) = \frac{1}{\sqrt{2\pi\sigma^2}} \\) and integrating out \\( \mu \\) and \\( \sigma \\) yields:
-
-$$
-\begin{aligned}
-  \mathbb{P}(\mathbf{x}) &= \iint \mathbb{P}(\mathbf{x}|\mu,\sigma)\mathbb{P}(\mu)\mathbb{P}(\sigma)\mathrm{d}\mu\mathrm{d}\sigma
-  = \int\frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^{n+1}}\mathrm{d}\mu\mathrm{d}\sigma \\
-  &= \int\frac{e^{-\frac{\sum_i(x_i-\overline{x})^2}{2\sigma^2}}}{\sqrt{n}\sqrt{2\pi \sigma^2}^n}\mathrm{d}\sigma
-  = \sqrt{\sum_i(x_i-\overline{x})^2}^{-(n-1)}\frac{\Gamma\left(\frac{n-1}{2}\right)}{\sqrt{n}\sqrt{2\pi^n}}
-\end{aligned}
-$$
-
-The posterior of the mean is a [Student's t distribution](https://en.wikipedia.org/wiki/Student%27s_t-distribution) with \\( n-1 \\) degrees of freedom:
-
-$$
-\begin{aligned}
-  \mathbb{P}(\mu|\mathbf{x}) &= \frac{1}{\mathbb{P}(\mathbf{x})}\int \mathbb{P}(\mathbf{x}|\mu,\sigma)\mathbb{P}(\mu)\mathbb{P}(\sigma)\mathrm{d}\sigma
-  = \frac{1}{\mathbb{P}(\mathbf{x})}\int\frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^{n+1}}\mathrm{d}\sigma \\
-  &= \frac{1}{\mathbb{P}(\mathbf{x})}\frac{\Gamma\left(\frac{n}{2}\right)}{\sqrt{2\pi^{n+1}}}\sqrt{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}^{-n} \\
-  &= \frac{\Gamma\left(\frac{n}{2}\right)\sqrt{n}}{\sqrt{\pi}\Gamma\left(\frac{n-1}{2}\right)\sqrt{\sum_i(x_i-\overline{x})^2}}\sqrt{1 + \frac{n(\overline{x}-\mu)^2}{\sum_i(x_i-\overline{x})^2}}^{-n}
-\end{aligned}
-$$
-
-The posterior of the variance is an [inverse \\( \chi^2 \\) distribution](https://en.wikipedia.org/wiki/Inverse-chi-squared_distribution) with \\( n-1 \\) degrees of freedom:
-
-$$
-\begin{aligned}
-  \mathbb{P}(\sigma|\mathbf{x}) &= \frac{1}{\mathbb{P}(\mathbf{x})}\int \mathbb{P}(\mathbf{x}|\mu,\sigma)\mathbb{P}(\mu)\mathbb{P}(\sigma)\mathrm{d}\mu
-  = \frac{1}{\mathbb{P}(\mathbf{x})}\int \frac{e^{- \frac{\sum_i(x_i-\overline{x})^2 + n(\overline{x}-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}^{n+1}}\mathrm{d}\mu \\
-  &= \frac{1}{\mathbb{P}(\mathbf{x})} \frac{e^{- \frac{\sum_i(x_i-\overline{x})^2}{2\sigma^2}}}{\sqrt{n}\sqrt{2\pi \sigma^2}^n}
-  = \sqrt{\sum_i(x_i-\overline{x})^2}^n\frac{\sqrt{2}}{\Gamma\left(\frac{n-1}{2}\right)}\frac{e^{- \frac{\sum_i(x_i-\overline{x})^2}{2\sigma^2}}}{\sqrt{2\sigma^2}^n}
-\end{aligned}
-$$
-
+> Example *Binomial distribution*
 > Estimating the parameter \\( p \\) of a binomial trial with Jeffreys prior \\( \mathbb{P}(p)=\sqrt{\mathbb{P}(1-p)}^{-1} \\) yields a mean of:
 >
 > $$ \hat{p}(x) = \frac{\int p p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p}{\int p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p} = \frac{x+\frac{1}{2}}{n+1} $$
