@@ -89,7 +89,7 @@ A more rigerous proof of this is known as the [Bernstein–von Mises theorem](ht
 
 ### Choice of Prior
 
-A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when having no prior information, but is not invariant under reparametrizations: For example \\( \mathbb{P}(\sigma)\mathrm{d}\sigma=1 \\) implies \\( \mathbb{P}(\sigma^2)\mathrm{d}\sigma^2=\frac{1}{2\sigma}\mathrm{d}\sigma^2 \\), even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
+A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when having no prior information, but is not invariant under reparametrizations: For example \\( \mathbb{P}(\sigma)\mathrm{d}\sigma=1 \\) implies \\( \mathbb{P}(\sigma^2)\mathrm{d}\sigma^2=\frac{\mathrm{d}\sigma^2}{2\sigma} \\), even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
 
 $$
 \begin{aligned}
@@ -147,7 +147,7 @@ Where by definition the median is the value for that the cumulative probabilitie
 
 #### Mean 0-1 error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^0 \\) with \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{mode}[\mathbb{P}(\theta|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^0 \\) where \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta}(\mathbf{x}) = \mathrm{mode}[\mathbb{P}(\theta|\mathbf{x})] \\) since one requires:
 
 $$
 \begin{aligned}
@@ -160,7 +160,7 @@ Luckily for unimodal and symmetric distributions (e.g. the normal distribution) 
 
 ## Example: Estimating the parameters of a normal distribution
 
-The likelihood function \\( \mathbb{P}(\mathbf{x}\|\mu,\sigma) \\) can be written with \\( \overline{x} = \sum_i \frac{x_i}{n} \\) as:
+The likelihood function \\( \mathbb{P}(\mathbf{x}\|\mu,\sigma) \\) can be written with \\( \overline{x} = \sum_i x_i/n \\) as:
 
 $$
   \mathbb{P}(\mathbf{x}|\mu,\sigma) = \prod_i \mathbb{P}(\mathbf{x}_i|\mu,\sigma) = \prod_i \frac{e^{-\frac{(x_i-\mu)^2}{2\sigma^2}}}{\sqrt{2\pi \sigma^2}}
@@ -219,19 +219,19 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x})) \overset{!}{=} 0 \\). One can Taylor expand the likelihood around the true parameter \\( \theta \\):
 
 $$
-  \frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial \theta} \approx \underbrace{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}}_{0} + \frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2} (\theta-\hat{\theta}(\mathbf{x}))
+  \frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial \theta} = \underbrace{\frac{\partial \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta}}_{0} + \frac{\partial^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}{\partial \theta^2} (\theta-\hat{\theta}(\mathbf{x})) + \dots
 $$
 
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
 
 $$
-   \theta-\hat{\theta}(\mathbf{x}) = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))} = \frac{\sum_i\frac{1}{N} \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)}{\sum_i \frac{1}{N} \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}(\mathbf{x}))} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]/n\right)}{\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))]}
+   \theta-\hat{\theta}(\mathbf{x}) = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)/n}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}(\mathbf{x}))/n} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]/n\right)}{\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))]}
 $$
 
 Where was used that the derivative of the logarithm vanishes in expectation:
 
 $$
-  \mathbb{E}\left[\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right] = \int \mathbb{P}(\mathbf{x}|\theta)\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\mathrm{d}x = \partial_\theta\int \mathbb{P}(\mathbf{x}|\theta)\mathrm{d}x = 0
+  \mathbb{E}\left[\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right] = \int \mathbb{P}(\mathbf{x}|\theta)\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\mathrm{d}x = \partial_\theta \mathbb{E}[1] = 0
 $$
 
 Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
