@@ -35,7 +35,7 @@ $$
 Bayes' Theorem can be used to estimate the probability \\( \mathbb{P}(\theta\|\mathbf{x}) \\) of a parameter being \\( \theta \\) after measuring a value \\( \mathbf{x} \\) drawn from a probability distribution \\( p_{\theta}(\mathbf{x}) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
 
 $$
-  \mathbb{P}(\theta|\mathbf{x}) = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
+  \mathbb{P}(\theta|\mathbf{x}) = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\tilde{\theta})\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
 $$
 
 Where the fact that conditional probabilities sum up to one was used, implying that:
@@ -239,7 +239,7 @@ $$
 If the estimator converges to the true value \\( \hat{\theta} \to \theta \\), then by scaling \\( \hat{\theta} \\) is normally distributed:
 
 $$
-   \hat{\theta} \to  \mathcal{N}\left(\theta, \frac{1}{N I(\theta)}\right)
+   \theta-\hat{\theta} \to  \mathcal{N}\left(0, \frac{1}{N I(\theta)}\right)
 $$
 
 
