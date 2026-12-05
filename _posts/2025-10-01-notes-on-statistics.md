@@ -32,7 +32,7 @@ $$
   P(X|Y)P(Y) = P(X \cap Y) = P(Y|X)P(X)
 $$
 
-Bayes' Theorem can be used to estimate the probability \\( \mathbb{P}(\theta\|\mathbf{x}) \\) of a parameter being \\( \theta \\) after measuring a value \\( \mathbf{x} \\) drawn from a probability distribution \\( p_{\theta}(\mathbf{x}) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
+Bayes' Theorem can be used to estimate the probability \\( \mathbb{P}(\theta\|\mathbf{x}) \\) of a parameter being \\( \theta \\) after measuring a value \\( \mathbf{x} \\) drawn from a probability distribution \\( \mathbb{P}_{\theta}(\mathbf{x}) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
 
 $$
   \mathbb{P}(\theta|\mathbf{x}) = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\tilde{\theta})\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
@@ -46,9 +46,9 @@ $$
 
 The four probability densities are then:
  - the **posterior** \\( \mathbb{P}(\theta\|\mathbf{x}) \\) which is the probability of the parameter being \\( \theta \\) considering that \\( \mathbf{x} \\) was measured
- - the **likelihood** \\( \mathbb{P}(\mathbf{x}\|\theta) \\) which is the probability of measuring \\( x \\) for a given parameter \\( \theta \\)
+ - the **likelihood** \\( \mathbb{P}(\mathbf{x}\|\theta) \\) which is the probability of measuring \\( \mathbf{x} \\) for a given parameter \\( \theta \\)
  - the **prior** \\( \mathbb{P}(\theta) \\) which is the assumed distribution of the parameter \\( \theta \\) for many repeated experiments
- - the **marginal probability** \\( \mathbb{P}(\mathbf{x}) \\) of measuring \\( x \\) averaged over all possible parameters \\( \theta \\)
+ - the **marginal probability** \\( \mathbb{P}(\mathbf{x}) \\) of measuring \\( \mathbf{x} \\) averaged over all possible parameters \\( \theta \\)
 
 After the posterior has been found, the new probability \\( \int \mathbb{P}(\mathbf{x}\|\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) is called **posterior predictive distribution**.
 
@@ -73,13 +73,20 @@ $$
 \end{aligned}
 $$
 
-The likelihood function thus asymptotically becomes a normal distribution with mean \\( \mu = \hat{\theta} \\) and variance  \\( \sigma^2 = \frac{1}{NI(\theta)} \\):
+The **likelihood** thus becomes asymptotically:
 
 $$
-  \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 N I(\theta)/2}
+  \mathbb{P}(\mathbf{x}|\theta) \ \overset{N\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 N I(\theta)/2}
 $$
 
-A more rigerous proof of this is known as the [Bernstein–von Mises theorem](https://en.wikipedia.org/wiki/Bernstein–von_Mises_theorem).
+From this the **posterior** becomes independent of the **prior** in the limit \\( N\to\infty \\):
+
+$$
+  \mathbb{P}(\theta|\mathbf{x})
+  = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\tilde{\theta})\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
+  \ \to\ \frac{\mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 N I(\theta)/2}\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\tilde{\theta}-\hat{\theta}\right)^2 N I(\theta)/2}\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
+  \approx\frac{e^{-\left(\theta-\hat{\theta}\right)^2 N I(\hat{\theta})/2}}{\sqrt{2\pi N I(\hat{\theta})} }
+$$
 
 ### Choice of Prior
 
