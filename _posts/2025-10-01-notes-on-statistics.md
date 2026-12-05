@@ -271,22 +271,12 @@ For unbiased estimators the mean squared error equals the variance of the estima
 >
 > $$ (\Delta \hat{p})^2 = \sum_x\binom{n}{x}p^x(1-p)^{n-x}\left(\frac{x}{n}-p\right)^2 = \frac{p-p^2}{n} $$
 
-### Cramer Rao bound
+### Cramér-Rao bound
 
 Defining the scalar product \\( \langle f(x)g(x) \rangle \equiv \mathbb{E}\left[f(x)g(x)\right]\\) one gets from the [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality) that the variance of an estimator \\( \hat{\theta}(\mathbf{x}) \\) is bounded by the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information):
 
 $$
-  \left(\frac{\partial}{\partial \theta}\mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]\right)^2 = \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right) \frac{\partial}{\partial \theta} \log(\mathbb{P}(x|\theta))\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right]\mathbb{E}\left[\left(\frac{\partial}{\partial \theta} \log(\mathbb{P}(x|\theta))\right)^2\right]
-$$
-
-Where the first equality follows from the interchange of integration and differentiation:
-
-$$
-\begin{aligned}
-  \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right) \frac{\partial \log(\mathbb{P}(x|\theta))}{\partial \theta} \right]
-  &= \int \mathbb{P}(x|\theta)\left(\hat{\theta}(\mathbf{x})-\theta\right) \frac{1}{\mathbb{P}(x|\theta)} \frac{\partial \mathbb{P}(x|\theta)}{\partial \theta}\mathrm{d}x \\
-  &= \frac{\partial}{\partial \theta}\underbrace{\int \hat{\theta}(\mathbf{x}) \mathbb{P}(x|\theta) \mathrm{d}x}_{=\,\mathbb{E\left[\hat{\theta}(\mathbf{x})\right]}} - \theta\frac{\partial}{\partial \theta} \underbrace{\int \mathbb{P}(x|\theta) \mathrm{d}x}_{=\,1}
-\end{aligned}
+  \left(\frac{\partial}{\partial \theta}\mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]\right)^2 = \left[\frac{\partial}{\partial \theta}\int (\hat{\theta}(\mathbf{x})-\theta) \mathbb{P}(\mathbf{x}|\theta) \mathrm{d}\mathbf{x}\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right]\mathbb{E}\left[\left(\frac{\partial}{\partial \theta} \log(\mathbb{P}(\mathbf{x}|\theta))\right)^2\right]
 $$
 
 For unbiased estimators \\( \left(\mathbb{E}[\hat{\theta}(\mathbf{x})] = \theta \right) \\) this gives a lower bound on the mean squared error as the inverse of the fisher information \\( I(\theta) \\):
