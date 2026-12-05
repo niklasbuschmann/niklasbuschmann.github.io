@@ -108,32 +108,32 @@ $$
 
 ### Loss functions
 
-Instead of stating the full posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\), one can characterise the distribution by a value \\( \hat{\theta}(\mathbf{x}) \\) that minimizes on average a loss function \\( \mathbb{E}[L] \equiv \int L(\hat{\theta}(\mathbf{x}),\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) over the posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\). Possible loss functions include:
+Instead of stating the full posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\), one can characterise the distribution by a value \\( \hat{\theta} \\) that minimizes on average a loss function \\( \mathbb{E}[L] \equiv \int L(\hat{\theta},\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) over the posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\). Possible loss functions include:
 
 #### Mean squared error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^2 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{mean}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^2 \\)  is minimized by \\( \hat{\theta} = \textrm{mean}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
 
 $$
-  \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}(\mathbf{x})-\theta\right|^2 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta = 2\left(\hat{\theta}(\mathbf{x})-\int \theta\,\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right) \overset{!}{=} 0
+  \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}-\theta\right|^2 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta = 2\left(\hat{\theta}-\int \theta\,\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right) \overset{!}{=} 0
 $$
 
-Where was used that \\( \hat{\theta}(\mathbf{x}) \\) must be independent of \\( \theta \\). Plugging the mean back into the average squared error shows that the error is then given by the variance of the posterior.
+Where was used that \\( \hat{\theta} \\) must be independent of \\( \theta \\). Plugging the mean back into the average squared error shows that the error is then given by the variance of the posterior.
 
 > This can alternatively be seen directly from the average loss function:
 > 
-> $$ \mathbb{E}[(\hat{\theta}(\mathbf{x})-\theta)^2] = \mathbb{E}[(\hat{\theta}(\mathbf{x})-\mathbb{E}[\theta])^2 + (\theta - \mathbb{E}[\theta])^2] \geq \mathbb{E}[(\theta - \mathbb{E}[\theta])^2] = \mathbb{V}[\theta] $$
+> $$ \mathbb{E}[(\hat{\theta}-\theta)^2] = \mathbb{E}[(\hat{\theta}-\mathbb{E}[\theta])^2 + (\theta - \mathbb{E}[\theta])^2] \geq \mathbb{E}[(\theta - \mathbb{E}[\theta])^2] = \mathbb{V}[\theta] $$
 >
 
 #### Mean absolute error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^1 \\)  is minimized by \\( \hat{\theta}(\mathbf{x}) = \textrm{median}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^1 \\)  is minimized by \\( \hat{\theta} = \textrm{median}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
 
 $$
 \begin{aligned}
-  \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}(\mathbf{x})-\theta\right|^1 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta
-  &=  \frac{\partial}{\partial \hat{\theta}} \left(\int_{\hat{\theta}(\mathbf{x})}^{\infty} \left(\hat{\theta}(\mathbf{x})-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta -\int_{-\infty}^{\hat{\theta}(\mathbf{x})} \left(\hat{\theta}(\mathbf{x})-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right)\\
-  &= \int_{-\infty}^{\hat{\theta}(\mathbf{x})} \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta - \int_{\hat{\theta}(\mathbf{x})}^{\infty} \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta \overset{!}{=} 0
+  \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}-\theta\right|^1 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta
+  &=  \frac{\partial}{\partial \hat{\theta}} \left(\int_{\hat{\theta}}^{\infty} \left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta -\int_{-\infty}^{\hat{\theta}} \left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right)\\
+  &= \int_{-\infty}^{\hat{\theta}} \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta - \int_{\hat{\theta}}^{\infty} \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta \overset{!}{=} 0
 \end{aligned}
 $$
 
@@ -141,12 +141,12 @@ Where by definition the median is the value for that the cumulative probabilitie
 
 #### Mean 0-1 error
 
-The loss function \\( L=\left\|\hat{\theta}(\mathbf{x})-\theta\right\|^0 \\) where \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta}(\mathbf{x}) = \mathrm{mode}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^0 \\) where \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta} = \mathrm{mode}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
 
 $$
 \begin{aligned}
-  \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}(\mathbf{x})-\theta\right|^0 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta &= \frac{\partial}{\partial \hat{\theta}} \left(1 - \int \delta\left(\hat{\theta}(\mathbf{x})-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right) \\
-  &= -\frac{\partial}{\partial \hat{\theta}} \mathbb{P}(\hat{\theta}(\mathbf{x})|x) \overset{!}{=} 0
+  \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}-\theta\right|^0 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta &= \frac{\partial}{\partial \hat{\theta}} \left(1 - \int \delta\left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right) \\
+  &= -\frac{\partial}{\partial \hat{\theta}} \mathbb{P}(\hat{\theta}|x) \overset{!}{=} 0
 \end{aligned}
 $$
 
@@ -212,16 +212,16 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 
 ### Maximum Likelihood
 
-A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta}(\mathbf{x}) \\) is given by the condition that \\( \hat{\theta}(\mathbf{x}) \\) maximizes the likelihood, implying \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}(\mathbf{x})) \overset{!}{=} 0 \\). The Taylor expansion of the likelihood around the true parameter \\( \theta \\) is thus:
+A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta} \\) is given by the condition that \\( \hat{\theta} \\) maximizes the likelihood, implying \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}) \overset{!}{=} 0 \\). The Taylor expansion of the likelihood around the true parameter \\( \theta \\) is thus:
 
 $$
-   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))}_{0} + \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x})) (\theta-\hat{\theta}(\mathbf{x}))
+   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{0} + \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) (\theta-\hat{\theta})
 $$
 
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
 
 $$
-   \theta-\hat{\theta}(\mathbf{x}) = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)/n}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}(\mathbf{x}))/n} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]/n\right)}{\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))]}
+   \theta-\hat{\theta} = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)/n}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})/n} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0, \mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]/n\right)}{\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})]}
 $$
 
 Where was used that the derivative of the logarithm vanishes in expectation:
@@ -233,13 +233,13 @@ $$
 Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
 
 $$
-  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta}(\mathbf{x}))\right)^2\right]}_{I(\theta)}
+  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right)^2\right]}_{I(\theta)}
 $$
 
-If the estimator converges to the true value \\( \hat{\theta}(x) \to \theta \\), then:
+If the estimator converges to the true value \\( \hat{\theta} \to \theta \\), then:
 
 $$
-   \theta-\hat{\theta}(\mathbf{x}) \ \overset{n\to\infty}{\to}\  \mathcal{N}\left(\mu = 0, \sigma^2 = \frac{1}{n I(\theta)}\right)
+   \theta-\hat{\theta} \ \overset{n\to\infty}{\to}\  \mathcal{N}\left(\mu = 0, \sigma^2 = \frac{1}{n I(\theta)}\right)
 $$
 
 
@@ -253,10 +253,10 @@ $$
 
 ### Mean squared error
 
-The mean squared error is taken as the squared difference between estimated parameter \\( \hat{\theta}(\mathbf{x}) \\) and the true parameter \\( \theta \\) over all possible \\( x \\):
+The mean squared error is taken as the squared difference between estimated parameter \\( \hat{\theta} \\) and the true parameter \\( \theta \\) over all possible \\( x \\):
 
 $$
-  \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right] = \underbrace{\left(\mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]-\theta\right)^2}_{\textrm{bias}^2} + \underbrace{\mathbb{E}\left[\hat{\theta}(\mathbf{x})^2\right] - \mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]^2}_{\textrm{variance}}
+  \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right] = \underbrace{\left(\mathbb{E}\left[\hat{\theta}\right]-\theta\right)^2}_{\textrm{bias}^2} + \underbrace{\mathbb{E}\left[\hat{\theta}^2\right] - \mathbb{E}\left[\hat{\theta}\right]^2}_{\textrm{variance}}
 $$
 
 For unbiased estimators the mean squared error equals the variance of the estimator.
@@ -269,16 +269,16 @@ For unbiased estimators the mean squared error equals the variance of the estima
 
 ### Cramér-Rao bound
 
-Defining the scalar product \\( \langle f(x)g(x) \rangle \equiv \mathbb{E}\left[f(x)g(x)\right]\\) one gets from the [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality) that the variance of an estimator \\( \hat{\theta}(\mathbf{x}) \\) is bounded by the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information):
+Defining the scalar product \\( \langle f(x)g(x) \rangle \equiv \mathbb{E}\left[f(x)g(x)\right]\\) one gets from the [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality) that the variance of an estimator \\( \hat{\theta} \\) is bounded by the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information):
 
 $$
-  \left(\partial_\theta\mathbb{E}\left[\hat{\theta}(\mathbf{x})\right]\right)^2 = \mathbb{E}\left[(\hat{\theta}(\mathbf{x})-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta)\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
+  \left(\partial_\theta\mathbb{E}\left[\hat{\theta}\right]\right)^2 = \mathbb{E}\left[(\hat{\theta}-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta)\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
 $$
 
-For unbiased estimators \\( \left(\mathbb{E}[\hat{\theta}(\mathbf{x})] = \theta \right) \\) this gives a lower bound on the mean squared error as the inverse of the fisher information \\( I(\theta) \\):
+For unbiased estimators \\( \left(\mathbb{E}[\hat{\theta}] = \theta \right) \\) this gives a lower bound on the mean squared error as the inverse of the fisher information \\( I(\theta) \\):
 
 $$
-  \mathbb{E}\left[\left(\hat{\theta}(\mathbf{x})-\theta\right)^2\right] \geq \frac{1}{I(\theta)} 
+  \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right] \geq \frac{1}{I(\theta)} 
 $$
 
 > The Cauchy-Schwarz inequality follows from:
