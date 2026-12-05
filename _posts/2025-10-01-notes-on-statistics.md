@@ -27,13 +27,13 @@ Some notes and theorems about the estimation of parameters with Bayesian and Fre
 
 ### Bayes' Theorem
 
-From the definition of the [conditional probability](https://en.wikipedia.org/wiki/Conditional_probability) \\( P(X\|Y) \equiv \frac{P(X \cap Y)}{P(Y)} \\) one gets:
+From the definition of the [conditional probability](https://en.wikipedia.org/wiki/Conditional_probability) \\( P(X\|Y) \equiv \frac{P(X \cap Y)}{P(Y)} \\) one gets the Bayes' Theorem:
 
 $$
   P(X|Y)P(Y) = P(X \cap Y) = P(Y|X)P(X)
 $$
 
-This theorem - called Bayes' Theorem - can be used to estimate the probability \\( \mathbb{P}(\theta|\mathbf{x}) \\) of a parameter being \\( \theta \\) after measuring a value \\( x \\) drawn from a probability distribution \\( p_{\theta}(\mathbf{x}) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
+Bayes' Theorem can be used to estimate the probability \\( \mathbb{P}(\theta|\mathbf{x}) \\) of a parameter being \\( \theta \\) after measuring a value \\( \mathbf{x} \\) drawn from a probability distribution \\( p_{\theta}(\mathbf{x}) \equiv \mathbb{P}(\mathbf{x}\|\theta) \\):
 
 $$
   \mathbb{P}(\theta|\mathbf{x}) = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\mathbb{P}(\mathbf{x})} = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\theta')\mathbb{P}(\theta') \mathrm{d}\theta'}
@@ -61,8 +61,8 @@ That the likelihood becomes narrower with more measurements can be seen by rewri
 
 $$
   \mathbb{P}(\mathbf{x}|\theta) = \prod_i \mathbb{P}(\mathbf{x}_i|\theta) 
-  = e^{\ln(\prod_i \mathbb{P}(\mathbf{x}_i|\theta))}
-  = e^{\sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta)}
+  = \exp\left[\ln(\prod_i \mathbb{P}(\mathbf{x}_i|\theta))\right]
+  = \exp\left[\sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta)\right]
 $$
 
 Taylor expanding the exponent around the maximum of the likelihood (where \\( \theta_{\textrm{ML}} \\) maximizes the (log) likelihood, which - by definition - is the maximum likelihood estimate of \\( \theta\\)):
@@ -93,15 +93,15 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
 \begin{aligned}
-  \iint \mathbb{P}(\mathbf{x})\mathbb{P}(\theta|\mathbf{x})\ln \frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\mathrm{d}\theta\mathrm{d}x \\
-  &\to \int \mathbb{P}(\theta)\ln\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\mathrm{d}\theta
+  \iint \mathbb{P}(\mathbf{x})\mathbb{P}(\theta|\mathbf{x})\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}x &= \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}x \\
+  &\to \int \mathbb{P}(\theta)\ln\left(\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta
 \end{aligned}
 $$
 
 A prior that maximizes this difference is the Jeffreys prior, which is given by the square root of the Fisher information:
 
 $$
-  \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\frac{\partial \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial \theta}\right)^2\right]}
+  \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
 $$
 
 ### Credible intervals
