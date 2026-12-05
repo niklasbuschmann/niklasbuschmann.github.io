@@ -221,7 +221,7 @@ $$
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
 
 $$
-   \theta-\hat{\theta} = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})} \overset{N\to\infty}{\to} \frac{\mathcal{N}\left(\mu = 0, \sigma^2=N\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]/n\right)}{N\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})]}
+   \theta-\hat{\theta} = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})} \overset{N\to\infty}{\to} \frac{\mathcal{N}\left(\mu = 0, \sigma^2=N\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]\right)}{N\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})]}
 $$
 
 Where was used that the derivative of the logarithm vanishes in expectation:
