@@ -91,10 +91,11 @@ $$
 
 ### Choice of Prior
 
-A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when having no prior information, but is not invariant under reparametrizations: For example \\( \mathbb{P}(\sigma)\,\mathrm{d}\sigma=1 \\) implies \\( \mathbb{P}(\sigma^2)\,\mathrm{d}\sigma^2=\frac{\mathrm{d}\sigma^2}{2\sigma} \\), even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
+A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when having no prior information, but is not invariant under reparameterizations: For example \\( \mathbb{P}(\sigma)\,\mathrm{d}\sigma=1 \\) implies \\( \mathbb{P}(\sigma^2)\,\mathrm{d}\sigma^2=\frac{\mathrm{d}\sigma^2}{2\sigma} \\), even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
 
 $$
-  \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}\to \int \mathbb{P}(\theta)\ln\left(\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta
+  \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
+  \ \overset{n\to\infty}{\to}\ \int \mathbb{P}(\theta)\ln\left(\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta
 $$
 
 A prior that maximizes this difference is the Jeffreys prior, which is given by the square root of the Fisher information:
