@@ -63,12 +63,12 @@ $$
   = \exp\left(\sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta)\right)
 $$
 
-Taylor expanding the exponent around the maximum \\( \hat{\theta} \\) of the (log) likelihood (where \\( \partial_\theta\ln \mathbb{P}(\mathbf{x}\|\hat{\theta})=0 \\)):
+Taylor expanding the exponent around the maximum \\( \hat{\theta} \\) of the (log) likelihood yields:
 
 $$
 \begin{aligned}
-  \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) &\approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\partial_{\theta}^2\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) \\
-  &\overset{n\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n\underbrace{\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]}_{\equiv -I(\hat{\theta})}
+  \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) &\approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \left(\theta-\hat{\theta}\right)\partial_{\theta}\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \frac{\left(\theta-\hat{\theta}\right)^2}{2}\partial_{\theta}^2\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) \\
+  &\overset{n\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{\left(\theta-\hat{\theta}\right)^2}{2} n\underbrace{\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]}_{\equiv -I(\hat{\theta})}
 \end{aligned}
 $$
 
