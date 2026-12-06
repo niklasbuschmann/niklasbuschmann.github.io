@@ -136,7 +136,7 @@ Where was used that \\( \hat{\theta} \\) must be independent of \\( \theta \\). 
 
 > This can alternatively be seen directly from the average loss function:
 > 
-> $$ \mathbb{E}[(\hat{\theta}-\theta)^2] = \mathbb{E}[(\hat{\theta}-\mathbb{E}[\theta])^2 + (\theta - \mathbb{E}[\theta])^2] \geq \mathbb{E}[(\theta - \mathbb{E}[\theta])^2] = \mathbb{V}[\theta] $$
+> $$ \mathbb{E}[(\hat{\theta}-\theta)^2] = \mathbb{E}[(\hat{\theta}-\mathbb{E}[\theta])^2 + (\theta - \mathbb{E}[\theta])^2] \geq \mathbb{E}[(\theta - \mathbb{E}[\theta])^2] $$
 >
 
 #### Mean absolute error
