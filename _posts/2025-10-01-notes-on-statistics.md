@@ -72,7 +72,7 @@ $$
 > The Fisher information \\( I(\theta) \\) is defined as
 >
 > $$
->  I(\theta)\equiv -\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\theta)\right] = \mathbb{E}\left[\left(\partial_{\theta}\ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right] - \partial_\theta^2 \mathbb{E}[1]}_{=\,0}
+>  I(\theta)\equiv -\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\theta)\right] = \mathbb{E}\left[\left(\partial_{\theta}\ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right] - \underbrace{\partial_\theta^2 \mathbb{E}[1]}_{=\,0}
 > $$
 
 The **likelihood** thus becomes asymptotically:
