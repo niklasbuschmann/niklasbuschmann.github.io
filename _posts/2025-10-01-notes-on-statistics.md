@@ -158,10 +158,8 @@ Where by definition the median is the value for that the cumulative probabilitie
 The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^0 \\) where \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta} = \mathrm{mode}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
 
 $$
-\begin{aligned}
-  \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}-\theta\right|^0 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta &= \frac{\partial}{\partial \hat{\theta}} \left(1 - \int \delta\left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right) \\
-  &= -\frac{\partial}{\partial \hat{\theta}} \mathbb{P}(\hat{\theta}|x) \overset{!}{=} 0
-\end{aligned}
+  \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}-\theta\right|^0 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta = \frac{\partial}{\partial \hat{\theta}} \left(1 - \int \delta\left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right)
+  = -\frac{\partial}{\partial \hat{\theta}} \mathbb{P}(\hat{\theta}|x) \overset{!}{=} 0
 $$
 
 Luckily for **unimodal and symmetric distributions** (e.g. the normal distribution) the **mean, median and mode are the same**. In the following we will concentrate on the mean squared error.
