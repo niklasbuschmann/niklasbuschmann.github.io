@@ -241,7 +241,7 @@ $$
 Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
 
 $$
-  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_0 -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right)^2\right]}_{I(\hat{\theta})}
+  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_{=\,0} -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right)^2\right]}_{=\,I(\hat{\theta})}
 $$
 
 If the estimator converges to the true value \\( \hat{\theta} \to \theta \\), then by scaling \\( \hat{\theta} \\) is normally distributed:
