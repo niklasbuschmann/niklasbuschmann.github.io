@@ -95,7 +95,7 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
   \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}\ \int \mathbb{P}(\theta)\ln\left(\frac{\sqrt{NI(\theta)/2\pi}}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta
+  \ \overset{n\to\infty}{\to}\ \int \mathbb{P}(\theta)\left(-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})-\ln\sqrt{2\pi/nI(\theta)}-\ln\mathbb{P}(\theta)\right)\mathrm{d}\theta
 $$
 
 A prior that maximizes this difference is the Jeffreys prior, which is given by the square root of the Fisher information:
