@@ -72,13 +72,13 @@ $$
 > The Fisher information \\( I(\theta) \\) is defined as
 >
 > $$
->  I(\theta)\equiv -\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] = \mathbb{E}\left[\left(\partial_{\theta}\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right)^2\right]
+>  I(\theta)\equiv -\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\theta)\right] = \mathbb{E}\left[\left(\partial_{\theta}\ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
 > $$
 
 The **likelihood** thus becomes asymptotically:
 
 $$
-  \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 n I(\theta)/2}
+  \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\frac2}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})}
 $$
 
 From this the **posterior** becomes independent of the **prior** in the limit of infinitely many measurements:
