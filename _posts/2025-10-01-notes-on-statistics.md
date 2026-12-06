@@ -209,7 +209,7 @@ Luckily for **unimodal and symmetric distributions** (e.g. the normal distributi
 
 > Example: **Binomial distribution**
 >
-> Estimating the parameter \\( p \\) of a binomial trial with Jeffreys prior \\( \mathbb{P}(p)=(p(1-p))^{-\frac{1}{2}} \\) yields a mean of:
+> Estimating the parameter \\( p \\) of a binomial trial with Jeffreys prior \\( \mathbb{P}(p)=[p(1-p)]^{-\frac{1}{2}} \\) yields a mean of:
 >
 > $$ \hat{p}(x) = \frac{\int p p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p}{\int p^x(1-p)^{n-x} \mathbb{P}(p)\mathrm{d}p} = \frac{x+\frac{1}{2}}{n+1} $$
 >
