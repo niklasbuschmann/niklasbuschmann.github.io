@@ -95,7 +95,7 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
   \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}\iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})}\frac{nI(\hat{\theta})}{2}\left(\theta-\hat{\theta}\right)^2\ln \left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\sqrt{\frac{2\pi}{n}}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
+  \ \overset{n\to\infty}{\to}\int \mathbb{P}(\hat{\theta})\mathbb{P}(\mathbf{x}|\hat{\theta})\ln \left(\frac{\mathbb{P}(\hat{\theta}|\mathbf{x})}{\mathbb{P}(\hat{\theta})}\right)\mathrm{d}\mathbf{x}
 $$
 
 Since \\( \frac{\mathbb{P}(\hat{\theta}|\mathbf{x}) \to \sqrt{\frac{nI(\hat{\theta})}{2\pi}} \\), the expression becomes maximal for Jeffrey's prior:
