@@ -98,7 +98,7 @@ $$
   \ \overset{n\to\infty}{\to}-\int \mathbb{P}(\theta)\ln\left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\right)\mathrm{d}\theta + \ln(\sqrt{n/2\pi})- \frac{1}{2}
 $$
 
-The expression becomes maximal for \\( \mathbb{P}(\theta) = \sqrt{I(\theta)} \\), which is Jeffrey's prior:
+The expression becomes maximal when the integral vanishes, which yields Jeffrey's prior:
 
 $$
   \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
