@@ -126,7 +126,7 @@ Instead of stating the full posterior \\( \mathbb{P}(\theta\|\mathbf{x}) \\), on
 
 #### Mean squared error
 
-The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^2 \\)  is minimized by \\( \hat{\theta} = \textrm{mean}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^2 \\)  is minimized by the **mean** of \\( \mathbb{P}(\theta\|\mathbf{x}) \\) since one requires:
 
 $$
   \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}-\theta\right|^2 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta = 2\left(\hat{\theta}-\int \theta\,\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right) \overset{!}{=} 0
@@ -141,7 +141,7 @@ Where was used that \\( \hat{\theta} \\) must be independent of \\( \theta \\). 
 
 #### Mean absolute error
 
-The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^1 \\)  is minimized by \\( \hat{\theta} = \textrm{median}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^1 \\)  is minimized by the **median** of \\( \mathbb{P}(\theta\|\mathbf{x}) \\) since one requires:
 
 $$
 \begin{aligned}
@@ -155,11 +155,11 @@ Where by definition the median is the value for that the cumulative probabilitie
 
 #### Mean 0-1 error
 
-The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^0 \\) where \\( 0^0 \equiv 0 \\) is minimized by \\( \hat{\theta} = \mathrm{mode}[\mathbb{P}(\theta\|\mathbf{x})] \\) since one requires:
+The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^0 \\) where \\( 0^0 \equiv 0 \\) is minimized by the **mode** of \\( \mathbb{P}(\theta\|\mathbf{x}) \\) since one requires:
 
 $$
   \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}-\theta\right|^0 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta = \frac{\partial}{\partial \hat{\theta}} \left(1 - \int \delta\left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right)
-  = -\frac{\partial}{\partial \hat{\theta}} \mathbb{P}(\hat{\theta}|x) \overset{!}{=} 0
+  = -\frac{\partial \mathbb{P}(\hat{\theta}|x)}{\partial \hat{\theta}}  \overset{!}{=} 0
 $$
 
 Luckily for **unimodal and symmetric distributions** (e.g. the normal distribution) the **mean, median and mode are the same**. In the following we will concentrate on the mean squared error.
@@ -220,7 +220,7 @@ Luckily for **unimodal and symmetric distributions** (e.g. the normal distributi
 
 ## Frequentist
 
-An alternative to the Bayesian method is to not assume a prior/posterior distribution for \\( \theta \\), instead relying on the mode of the likelihood function and looking at the distribution of the possible measurements \\( x \\) instead of \\( \theta \\).
+An alternative to the Bayesian method is to not assume a prior/posterior distribution for \\( \theta \\), instead relying on the **mode of the likelihood function** and looking at the distribution of the possible measurements \\( x \\) instead of \\( \theta \\).
 
 ### Maximum Likelihood
 
