@@ -53,8 +53,11 @@ $$
 For the sum of identically distributed variables one has \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The Taylor series of the logarithm is up to second order in \\( k \\):
 
 $$
-  \ln  \hat{\mathbb{P}}(k/n) = \ln \hat{\textrm{p}}(k/n)^n = n\ln\left(1 - \frac{ik \langle x \rangle}{n} + \frac{i^2k^2\langle x^2 \rangle}{2n^2} + \dots \right)
-  = -ik \underbrace{\langle x \rangle}_{\equiv \,\mu} - \frac{k^2}{2n}\underbrace{(\langle x^2 \rangle-\langle x \rangle^2)}_{\equiv \, \sigma^2}+\mathcal{O}(n^{-2})
+\begin{aligned}
+  \ln  \hat{\mathbb{P}}(k/n) &= \ln \hat{\textrm{p}}(k/n)^n \\
+  &= n\ln\left(1 - \frac{ik \langle x \rangle}{n} + \frac{i^2k^2\langle x^2 \rangle}{2n^2} + \dots \right) \\
+  &= -ik \underbrace{\langle x \rangle}_{\equiv \,\mu} - \frac{k^2}{2n}\underbrace{(\langle x^2 \rangle-\langle x \rangle^2)}_{\equiv \, \sigma^2}+\mathcal{O}(n^{-2})
+\end{aligned}
 $$
 
 The probability density \\( \mathbb{P}(y) \\) can then be derived from the inverse Fourier transformation:
