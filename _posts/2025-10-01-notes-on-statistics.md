@@ -98,7 +98,7 @@ $$
   \ \overset{n\to\infty}{\to}\int \mathbb{P}(\hat{\theta})\mathbb{P}(\mathbf{x}|\hat{\theta})\ln \left(\frac{\mathbb{P}(\hat{\theta}|\mathbf{x})}{\mathbb{P}(\hat{\theta})}\right)\mathrm{d}\mathbf{x}
 $$
 
-Since \\( \mathbb{P}(\hat{\theta}\|\mathbf{x}) \to \sqrt{nI(\hat{\theta})/2\pi} \\), the expression becomes maximal for Jeffrey's prior:
+Since \\( \mathbb{P}(\hat{\theta}\|\mathbf{x}) \to \sqrt{\frac{nI(\hat{\theta})}{2\pi}} \\), the expression becomes maximal for Jeffrey's prior:
 
 $$
   \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
