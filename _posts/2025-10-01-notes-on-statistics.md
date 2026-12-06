@@ -66,8 +66,14 @@ $$
 Taylor expanding the log-likelihood around the maximum \\( \hat{\theta} \\) yields:
 
 $$
-  \ln \mathbb{P}(\mathbf{x}|\theta) \approx \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) + \left(\theta-\hat{\theta}\right)\underbrace{\partial_{\theta} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{=\, 0} + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\underbrace{\partial_{\theta}^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{\to\  \mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] \equiv -I(\hat{\theta})}
+  \ln \mathbb{P}(\mathbf{x}|\theta) \approx \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) + \left(\theta-\hat{\theta}\right)\underbrace{\partial_{\theta} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{=\, 0} + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\underbrace{\partial_{\theta}^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{\to\ -I(\hat{\theta})}
 $$
+
+> The Fisher information \\( I(\theta) \\) is defined as
+>
+> $$
+>  I(\theta)\equiv -\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] = \mathbb{E}\left[\left(\partial_{\theta}\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right)^2\right]
+> $$
 
 The **likelihood** thus becomes asymptotically:
 
