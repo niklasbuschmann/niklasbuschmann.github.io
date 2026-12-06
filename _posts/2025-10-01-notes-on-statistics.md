@@ -66,10 +66,7 @@ $$
 Taylor expanding the log-likelihood around the maximum \\( \hat{\theta} \\) yields:
 
 $$
-\begin{aligned}
-  \ln \mathbb{P}(\mathbf{x}|\theta) &\approx \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) + \left(\theta-\hat{\theta}\right)\underbrace{\partial_{\theta} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{=\, 0} + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\partial_{\theta}^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) \\
-  &\overset{n\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n\underbrace{\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]}_{\equiv -I(\hat{\theta})}
-\end{aligned}
+  \ln \mathbb{P}(\mathbf{x}|\theta) &\approx \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) + \left(\theta-\hat{\theta}\right)\underbrace{\partial_{\theta} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{=\, 0} + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\underbrace{\partial_{\theta}^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{\to \mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] \equiv -I(\hat{\theta})}
 $$
 
 The **likelihood** thus becomes asymptotically:
