@@ -146,7 +146,7 @@ The loss function \\( L=\left\|\hat{\theta}-\theta\right\|^1 \\)  is minimized b
 $$
 \begin{aligned}
   \frac{\partial}{\partial \hat{\theta}} \int \left|\hat{\theta}-\theta\right|^1 \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta
-  &=  \frac{\partial}{\partial \hat{\theta}} \left( \int_{-\infty}^{\hat{\theta}} \left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta-\int_{\hat{\theta}}^{\infty} \left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right)\\
+  &=  \frac{\partial}{\partial \hat{\theta}} \left( \int_{-\infty}^{\hat{\theta}} \left(\hat{\theta}-\theta\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta+\int_{\hat{\theta}}^{\infty} \left(\theta-\hat{\theta}\right)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta\right)\\
   &= \int_{-\infty}^{\hat{\theta}} \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta - \int_{\hat{\theta}}^{\infty} \mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta \overset{!}{=} 0
 \end{aligned}
 $$
