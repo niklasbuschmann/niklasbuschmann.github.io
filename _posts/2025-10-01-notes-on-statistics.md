@@ -72,7 +72,7 @@ $$
 > The Fisher information \\( I(\theta) \\) is defined as
 >
 > $$
->  I(\theta)\equiv -\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\theta)\right] = \mathbb{E}\left[\left(\partial_{\theta}\ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
+>  I(\theta)\equiv -\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\theta)\right] = \mathbb{E}\left[\left(\partial_{\theta}\ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right] - \partial_\theta^2 \mathbb{E}[1]}_{=\,0}
 > $$
 
 The **likelihood** thus becomes asymptotically:
@@ -81,7 +81,7 @@ $$
   \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})}
 $$
 
-From this the **posterior** becomes independent of the **prior** in the limit of infinitely many measurements:
+The **posterior** then becomes independent of the **prior** in the limit of infinitely many measurements:
 
 $$
   \mathbb{P}(\theta|\mathbf{x})
@@ -236,12 +236,6 @@ Where was used that the derivative of the logarithm vanishes in expectation:
 
 $$
   \mathbb{E}\left[\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right] = \int \mathbb{P}(\mathbf{x}|\theta)\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\mathrm{d}x = \partial_\theta \mathbb{E}[1] = 0
-$$
-
-Similarly the expecation values in the nominator and denominator are in fact both equal to the Fisher information:
-
-$$
-  \mathbb{E}\left[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right] = \underbrace{\partial_\theta^2 \mathbb{E}[1]}_{=\,0} -\underbrace{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right)^2\right]}_{=\,I(\hat{\theta})}
 $$
 
 If the estimator converges to the true value \\( \hat{\theta} \to \theta \\), then by scaling \\( \hat{\theta} \\) is normally distributed:
