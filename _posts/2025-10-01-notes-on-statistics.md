@@ -217,7 +217,7 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta} \\) is given by the condition that \\( \hat{\theta} \\) maximizes the likelihood, where \\( \partial_\theta \ln \mathbb{P}(\mathbf{x}\|\hat{\theta}) = 0 \\). The Taylor expansion of the likelihood around  \\( \hat{\theta} \\) is thus:
 
 $$
-   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{0} + \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) \left(\theta-\hat{\theta}\right)
+   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{0} + \left(\theta-\hat{\theta}\right)\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})
 $$
 
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the normal distribution:
