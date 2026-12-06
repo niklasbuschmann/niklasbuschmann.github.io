@@ -50,7 +50,7 @@ The four probability densities are then:
  - the **prior** \\( \mathbb{P}(\theta) \\) which is the assumed distribution of the parameter \\( \theta \\) for many repeated experiments
  - the **marginal probability** \\( \mathbb{P}(\mathbf{x}) \\) of measuring \\( \mathbf{x} \\) averaged over all possible parameters \\( \theta \\)
 
-After the posterior has been found, the new probability \\( \int \mathbb{P}(\mathbf{x}\|\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) is called **posterior predictive distribution**.
+After the posterior has been found, the new probability \\( \int \mathbb{P}(\tilde{x}\|\theta)\mathbb{P}(\theta\|\mathbf{x})\mathrm{d}\theta \\) is called **posterior predictive distribution**.
 
 Since the likelihood \\( \mathbb{P}(\mathbf{x}\|\theta) = \prod_i \mathbb{P}(\mathbf{x}_i\|\theta) \\) becomes narrower and narrower for more measurements, the posterior becomes more independent of the prior with more measurements.
 
