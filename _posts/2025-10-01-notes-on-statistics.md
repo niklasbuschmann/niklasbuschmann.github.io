@@ -64,7 +64,7 @@ $$
   = \exp\left[\sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta)\right]
 $$
 
-Taylor expanding the exponent around the maximum of the likelihood (where \\( \hat{\theta} \\) maximizes the (log) likelihood, which - by definition - is the maximum likelihood estimate of \\( \theta\\)):
+Taylor expanding the exponent around the maximum \\( \hat{\theta} \\) of the (log) likelihood (where \\( \partial_\theta\mathbb{P}(\mathbf{x}|\hat{\theta})=0 \\)):
 
 $$
 \begin{aligned}
