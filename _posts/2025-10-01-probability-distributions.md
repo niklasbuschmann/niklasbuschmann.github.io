@@ -50,7 +50,7 @@ For the sum of identically distributed variables one has \\( \prod_i \hat{\textr
 
 $$
   \frac{\ln  \hat{\mathbb{P}}(k)}{n} = \frac{\ln \hat{\textrm{p}}(k)^n}{n} = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)
-  = -ik \overline{x}+ \frac{i^2k^2\overline{x^2}-i^2k^2 \overline{x}^2}{2}+\mathcal{O}(k^3)
+  = -ik \overline{x}+ \frac{-k^2}{2}(\overline{x^2}-\overline{x}^2)+\mathcal{O}(k^3)
 $$
 
 Defining \\( \mu \equiv \overline{x} \\), \\(  \sigma^2 \equiv \overline{x^2}-\overline{x}^2 \\) and \\( y \equiv s/n \\), the probability density \\( \mathbb{P}(y) \\) of finding the mean \\( y \\) can be derived from the inverse Fourier transformation:
