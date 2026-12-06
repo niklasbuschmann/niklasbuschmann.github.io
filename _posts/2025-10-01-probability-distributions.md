@@ -16,10 +16,54 @@ layout: post
 - [Poisson distribution](#poisson-distribution)
 - [Erlang distribution](#erlang-distribution)
 
+The probability density \\( \mathbb{P}(s) \\) of finding the sum \\( s = \sum_i x_i \\) of \\( n \\) random variables distributed by \\( \textrm{p}_i(x_i) \\) can be written using the [Delta distribution](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
 
-### Probability of finding a sum of random variables
- 
-\frac{\mathrm{d}s}{\mathrm{d}y}
+$$
+  \mathbb{P}( s) = \int \delta\left(s-\sum_i x_i\right)\textrm{p}_1(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(s-\sum_i x_i\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
+$$
+
+Calculating the Fourier transform \\( \hat{\mathbb{P}}(k) \\) yields:
+
+$$
+  \hat{\mathbb{P}}(k) = \int e^{-ik s}\mathbb{P}(s)\mathrm{d}s = \int e^{-ik \sum_i x_i}\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \hat{\textrm{p}}_i(k)
+$$
+
+The original \\( \mathbb{P}(s) \\) can now be recovered from the inverse Fourier transform:
+
+$$
+  \mathbb{P}(s)
+  = \frac{1}{2\pi} \int e^{ik s}\prod_i \hat{\textrm{p}}_i(k)\mathrm{d}k
+$$
+
+Looking at the probability density \\( \mathbb{P}(y) \\) of finding the mean \\( y \equiv s/n \\) instead yields:
+
+$$
+  \mathbb{P}(y)
+  = \frac{n}{2\pi} \int e^{ik ny}\prod_i \hat{\textrm{p}}_i(k)\mathrm{d}k  = \frac{1}{2\pi} \int e^{i\tilde{k} y}\prod_i \hat{\textrm{p}}_i(\tilde{k}/n)\mathrm{d}\tilde{k}
+$$
+
+### Normal distribution
+
+Taylor expanding any Fourier transformed \\( \hat{\textrm{p}}(k) \\) around \\( k = 0 \\) yields:
+
+$$
+  \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)}{m!}k^m  = 1 - ik \langle x \rangle + \frac{i^2k^2\langle x^2 \rangle}{2} + \dots
+$$
+
+For the sum of identically distributed variables one has \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The Taylor series of the logarithm is up to second order in \\( k \\):
+
+$$
+  \ln  \hat{\mathbb{P}}(k/n) = \ln \hat{\textrm{p}}(k/n)^n = n\ln\left(1 - \frac{ik \langle x \rangle}{n} + \frac{i^2k^2\langle x^2 \rangle}{2n^2} + \dots \right)
+  = -ik \underbrace{\langle x \rangle}_{\equiv \,\mu} - \frac{k^2}{2n}\underbrace{(\langle x^2 \rangle-\langle x \rangle^2)}_{\equiv \, \sigma^2}+\mathcal{O}(n^{-2})
+$$
+
+The probability density \\( \mathbb{P}(y) \\) can then be derived from the inverse Fourier transformation:
+
+$$
+  \mathbb{P}(y) \approx \frac{1}{2\pi} \int e^{iky}e^{-ik \mu-k^2 \sigma^2/2n}\mathrm{d}k 
+  = \frac{e^{-\frac{(y-\mu)^2}{2\sigma^2/n}}}{\sqrt{2\pi \sigma^2/n}}
+$$
+
 
 ### \\( \chi \\) distribution
 
