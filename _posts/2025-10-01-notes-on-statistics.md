@@ -217,13 +217,13 @@ An alternative to the Bayesian method is to not assume a prior/posterior distrib
 A way of parameter estimation is the maximum likelihood method where the estimator \\( \hat{\theta} \\) is given by the condition that \\( \hat{\theta} \\) maximizes the likelihood, where \\( \partial_\theta \mathbb{P}(\mathbf{x}\|\hat{\theta}) = 0 \\). The Taylor expansion of the likelihood around  \\( \hat{\theta} \\) is thus:
 
 $$
-   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{0} + \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) (\theta-\hat{\theta})
+   \partial_\theta\ln\mathbb{P}(\mathbf{x}|\theta) \approx \underbrace{\partial_\theta\ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{0} + \partial_\theta^2 \ln\mathbb{P}\left(\mathbf{x}|\hat{\theta}\right) \left(\theta-\hat{\theta}\right)
 $$
 
 This difference converges by the central limit theorem, the law of large numbers and Slutsky's theorem to the following normal distribution:
 
 $$
-   \theta-\hat{\theta} = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})} \overset{N\to\infty}{\to} \frac{\mathcal{N}\left(0,N\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]\right)}{N\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})]}
+   \theta-\hat{\theta} = \frac{\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)}{\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})} = \frac{\sum_i \partial_\theta \ln\mathbb{P}(\mathbf{x}_i|\theta)}{\sum_i \partial_\theta^2 \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta})} \overset{n\to\infty}{\to} \frac{\mathcal{N}\left(0,n\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]\right)}{N\mathbb{E}[\partial_\theta^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta})]}
 $$
 
 Where was used that the derivative of the logarithm vanishes in expectation:
@@ -241,7 +241,7 @@ $$
 If the estimator converges to the true value \\( \hat{\theta} \to \theta \\), then by scaling \\( \hat{\theta} \\) is normally distributed:
 
 $$
-   \theta-\hat{\theta} \to  \mathcal{N}\left(0, \frac{1}{N I(\theta)}\right)
+   \theta-\hat{\theta} \to  \mathcal{N}\left(0, \frac{1}{n I(\theta)}\right)
 $$
 
 
