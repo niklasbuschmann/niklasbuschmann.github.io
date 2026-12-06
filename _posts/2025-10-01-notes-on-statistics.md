@@ -95,10 +95,10 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
   \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}\ \int \mathbb{P}(\theta)\left(-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})-\ln\sqrt{2\pi/n}+\ln\Frąc{\sqrt{I(\theta)}}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta
+  \ \overset{n\to\infty}{\to}\ \int \mathbb{P}(\theta)\left(-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})-\ln\sqrt{2\pi/n}+\ln\frac{\sqrt{I(\theta)}}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta
 $$
 
-A prior that maximizes this difference is the Jeffreys prior, which is given by the square root of the Fisher information:
+The prior that maximizes this difference is the Jeffreys prior, which is given by the square root of the Fisher information:
 
 $$
   \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
