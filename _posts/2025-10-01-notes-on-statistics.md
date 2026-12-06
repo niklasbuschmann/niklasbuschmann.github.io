@@ -83,7 +83,7 @@ From this the **posterior** becomes independent of the **prior** in the limit of
 $$
   \mathbb{P}(\theta|\mathbf{x})
   = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\tilde{\theta})\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
-  \ \overset{n\to\infty}{\to}\ \frac{e^{-\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})/2}}{\sqrt{2\pi / n I(\hat{\theta})} }
+  \ \overset{n\to\infty}{\to}\ \frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}} \qquad \sigma^2=n I(\hat{\theta})
 $$
 
 ### Choice of Prior
