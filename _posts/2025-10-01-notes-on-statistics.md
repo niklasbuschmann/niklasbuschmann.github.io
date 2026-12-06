@@ -102,8 +102,8 @@ $$
 Performing the \\( \mathbf{x} \\) integration yields:
 
 $$
-  \iint \mathbb{P}(\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \approx \ln(\sqrt{n/2\pi e})- \int \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\theta)}}\right)\mathrm{d}\theta
+  \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
+  \approx \ln(\sqrt{n/2\pi e})- \int \mathbb{P}(\theta)\ln \left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\theta)}}\right)\mathrm{d}\theta
 $$
 
 This expression becomes maximal for **Jeffrey's prior**:
