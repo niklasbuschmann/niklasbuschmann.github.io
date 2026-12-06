@@ -13,7 +13,7 @@ Some notes and theorems about the estimation of parameters with Bayesian and Fre
 - [Bayesian](#bayesian)
    - [Bayes' Theorem](#bayes-theorem)
    - [Asymptotic behaviour](#asymptotic-behaviour-of-the-likelihood)
-   - [Choice of Prior](#choice-of-prior)
+   - [Reference prior](#reference-prior)
    - [Credible intervals](#credible-intervals)
    - [Loss functions](#loss-functions)
 - [Frequentist](#frequentist)
@@ -89,7 +89,7 @@ $$
   \ \overset{n\to\infty}{\to}\ \frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}} \quad \mathrm{with}\ \sigma^2\equiv\frac{1}{n I(\hat{\theta})}
 $$
 
-### Choice of Prior
+### Reference prior
 
 A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when having no prior information, but is not invariant under reparameterizations: For example \\( \mathbb{P}(\sigma)\,\mathrm{d}\sigma=1 \\) implies \\( \mathbb{P}(\sigma^2)\,\mathrm{d}\sigma^2=\frac{\mathrm{d}\sigma^2}{2\sigma} \\), even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
 
