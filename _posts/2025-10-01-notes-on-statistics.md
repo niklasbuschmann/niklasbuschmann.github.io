@@ -278,7 +278,7 @@ For unbiased estimators the mean squared error equals the variance of the estima
 Defining the scalar product \\( \langle f(x)g(x) \rangle \equiv \mathbb{E}\left[f(x)g(x)\right]\\) one gets from the [Cauchy–Schwarz inequality](https://en.wikipedia.org/wiki/Cauchy–Schwarz_inequality) that the variance of an estimator \\( \hat{\theta} \\) is bounded by the [Fisher information](https://en.wikipedia.org/wiki/Fisher_information):
 
 $$
-  \left(\partial_\theta\mathbb{E}\left[\hat{\theta}\right]\right)^2 = \mathbb{E}\left[(\hat{\theta}-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta)\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
+  \left(\partial_\theta\mathbb{E}[\hat{\theta}]\right)^2 = \mathbb{E}\left[(\hat{\theta}-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta)\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
 $$
 
 For unbiased estimators \\( \left(\mathbb{E}[\hat{\theta}] = \theta \right) \\) this gives a lower bound on the mean squared error as the inverse of the fisher information \\( I(\theta) \\):
