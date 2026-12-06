@@ -67,8 +67,8 @@ Taylor expanding the log-likelihood around the maximum \\( \hat{\theta} \\) yiel
 
 $$
 \begin{aligned}
-  \ln \mathbb{P}(\mathbf{x}|\theta) &\approx \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) + \left(\theta-\hat{\theta}\right)\underbrace{\partial_{\theta} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{=\, 0} + \frac{\left(\theta-\hat{\theta}\right)^2}{2}\partial_{\theta}^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) \\
-  &\overset{n\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{\left(\theta-\hat{\theta}\right)^2}{2} n\underbrace{\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]}_{\equiv -I(\hat{\theta})}
+  \ln \mathbb{P}(\mathbf{x}|\theta) &\approx \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) + \left(\theta-\hat{\theta}\right)\underbrace{\partial_{\theta} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})}_{=\, 0} + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\partial_{\theta}^2 \ln\mathbb{P}(\mathbf{x}|\hat{\theta}) \\
+  &\overset{n\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n\underbrace{\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]}_{\equiv -I(\hat{\theta})}
 \end{aligned}
 $$
 
@@ -83,7 +83,7 @@ From this the **posterior** becomes independent of the **prior** in the limit of
 $$
   \mathbb{P}(\theta|\mathbf{x})
   = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\tilde{\theta})\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
-  \ \overset{n\to\infty}{\to}\ \frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}} \quad \sigma^2=\frac{1}{n I(\hat{\theta})}
+  \ \overset{n\to\infty}{\to}\ \frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}} \quad \mathrm{with}\ \sigma^2=\frac{1}{n I(\hat{\theta})}
 $$
 
 ### Choice of Prior
