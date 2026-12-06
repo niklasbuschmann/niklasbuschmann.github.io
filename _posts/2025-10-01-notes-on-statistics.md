@@ -95,13 +95,14 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
   \Delta \equiv \iint \mathbb{P}(\mathbf{x})\mathbb{P}(\theta|\mathbf{x})\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}\ \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
+  \ \overset{n\to\infty}{\to}\ \iint \mathbb{P}(\mathbf{x})\frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\ln \left(\frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\frac{1}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
 $$
 
+Using the fact that the likelihood becomes the Delta distribution yields:
 
 $$
-  \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}-\int \mathbb{P}(\theta)\ln\left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\right)\mathrm{d}\theta + \ln(\sqrt{n/2\pi})- \frac{1}{2}
+  \Delta
+  \ \overset{n\to\infty}{\to}\ \int \mathbb{P}(\mathbf{x})\ln \left(\frac{1}{\sqrt{2\pi \sigma^2}}\frac{1}{\mathbb{P}(\hat{\theta})}\right)\mathrm{d}\mathbf{x}=-\ln\left(\mathbb{P}(\hat{\theta})\sqrt{\frac{2\pi}{nI(\hat{\theta})} }\right)
 $$
 
 The expression becomes maximal when the integral vanishes, which yields Jeffrey's prior:
