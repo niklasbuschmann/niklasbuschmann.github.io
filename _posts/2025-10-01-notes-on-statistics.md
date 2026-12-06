@@ -60,7 +60,7 @@ That the likelihood becomes narrower with more measurements can be seen by rewri
 
 $$
   \mathbb{P}(\mathbf{x}|\theta) = \prod_i \mathbb{P}(\mathbf{x}_i|\theta)
-  = \exp\left[\sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta)\right]
+  = \exp\left(\sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta)\right)
 $$
 
 Taylor expanding the exponent around the maximum \\( \hat{\theta} \\) of the (log) likelihood (where \\( \partial_\theta\mathbb{P}(\mathbf{x}\|\hat{\theta})=0 \\)):
