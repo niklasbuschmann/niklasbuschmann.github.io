@@ -78,7 +78,7 @@ $$
 The **likelihood** thus becomes asymptotically:
 
 $$
-  \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\frac2}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})}
+  \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})}
 $$
 
 From this the **posterior** becomes independent of the **prior** in the limit of infinitely many measurements:
