@@ -50,7 +50,9 @@ $$
   \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)}{m!}k^m  = 1 - ik \langle x \rangle + \frac{i^2k^2\langle x^2 \rangle}{2} + \dots
 $$
 
-For the sum of identically distributed variables one has \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The Taylor series of the logarithm is up to second order in \\( k \\):
+For the sum of identically distributed variables one has \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\).
+
+The Taylor series of \\( \ln  \hat{\mathbb{P}}(k/n) \\) is up to second order:
 
 $$
 \begin{aligned}
