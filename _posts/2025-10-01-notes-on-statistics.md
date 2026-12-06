@@ -95,7 +95,7 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
   \Delta \equiv \iint \mathbb{P}(\mathbf{x})\mathbb{P}(\theta|\mathbf{x})\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}\ \iint \mathbb{P}(\mathbf{x})\frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\ln \left(\frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\frac{1}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
+  \ \overset{n\to\infty}{\to}\ \iint \mathbb{P}(\mathbf{x})\frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\frac{\left(\theta-\hat{\theta}\right)^2}{2\sigma^2}\ln \left(\sqrt{2\pi \sigma^2}\mathbb{P}(\theta)\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
 $$
 
 Using the fact that the likelihood becomes the Delta distribution yields:
