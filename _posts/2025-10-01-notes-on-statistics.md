@@ -59,8 +59,7 @@ Since the likelihood \\( \mathbb{P}(\mathbf{x}\|\theta) = \prod_i \mathbb{P}(\ma
 That the likelihood becomes narrower with more measurements can be seen by rewriting the likelihood function:
 
 $$
-  \mathbb{P}(\mathbf{x}|\theta) = \prod_i \mathbb{P}(\mathbf{x}_i|\theta) 
-  = \exp\left[\ln\left(\prod_i \mathbb{P}(\mathbf{x}_i|\theta)\right)\right]
+  \mathbb{P}(\mathbf{x}|\theta) = \prod_i \mathbb{P}(\mathbf{x}_i|\theta)
   = \exp\left[\sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta)\right]
 $$
 
