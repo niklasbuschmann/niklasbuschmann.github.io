@@ -98,11 +98,12 @@ $$
   \ \overset{n\to\infty}{\to}\ \iint \mathbb{P}(\mathbf{x})\frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\frac{\left(\theta-\hat{\theta}\right)^2}{2\sigma^2}\ln \left(\sqrt{2\pi \sigma^2}\mathbb{P}(\theta)\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
 $$
 
-Using the fact that the likelihood becomes the Delta distribution yields:
+Performing the \\( \mathbf{x} \\) integration yields:
 
 $$
   \Delta
-  \ \overset{n\to\infty}{\to}\ \int \mathbb{P}(\mathbf{x})\ln \left(\frac{1}{\sqrt{2\pi \sigma^2}}\frac{1}{\mathbb{P}(\hat{\theta})}\right)\mathrm{d}\mathbf{x}=-\ln\left(\mathbb{P}(\hat{\theta})\sqrt{\frac{2\pi}{nI(\hat{\theta})} }\right)
+  \ \overset{n\to\infty}{\to}\ \int \frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\ln \left(\sqrt{2\pi \sigma^2}\mathbb{P}(\theta)\right)\mathrm{d}\theta
+$$
 $$
 
 The expression becomes maximal when the integral vanishes, which yields Jeffrey's prior:
