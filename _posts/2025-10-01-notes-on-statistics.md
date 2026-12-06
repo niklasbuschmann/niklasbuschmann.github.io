@@ -69,14 +69,14 @@ Taylor expanding the exponent around the maximum of the likelihood (where \\( \h
 $$
 \begin{aligned}
   \sum_i \ln \mathbb{P}(\mathbf{x}_i|\theta) &\approx \sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) + \frac{1}{2}\left(\theta-\hat{\theta}\right)^2\partial_{\theta}^2\sum_i \ln\mathbb{P}(\mathbf{x}_i|\hat{\theta}) \\
-  &\overset{N\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 N\underbrace{\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]}_{\equiv -I(\hat{\theta})}
+  &\overset{n\to\infty}{\to} \ln\mathbb{P}(\mathbf{x}|\hat{\theta})+\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n\underbrace{\mathbb{E}\left[\partial_{\theta}^2\ln\mathbb{P}(\mathbf{x}|\hat{\theta})\right]}_{\equiv -I(\hat{\theta})}
 \end{aligned}
 $$
 
 The **likelihood** thus becomes asymptotically:
 
 $$
-  \mathbb{P}(\mathbf{x}|\theta) \ \overset{N\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 N I(\theta)/2}
+  \mathbb{P}(\mathbf{x}|\theta) \ \overset{n\to\infty}{\to}\  \mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\left(\theta-\hat{\theta}\right)^2 n I(\theta)/2}
 $$
 
 From this the **posterior** becomes independent of the **prior** in the limit of infinitely many measurements:
@@ -84,7 +84,7 @@ From this the **posterior** becomes independent of the **prior** in the limit of
 $$
   \mathbb{P}(\theta|\mathbf{x})
   = \frac{\mathbb{P}(\mathbf{x}|\theta)\mathbb{P}(\theta)}{\int \mathbb{P}(\mathbf{x}|\tilde{\theta})\mathbb{P}(\tilde{\theta}) \mathrm{d}\tilde{\theta}}
-  \ \overset{N\to\infty}{\to}\ \frac{e^{-\left(\theta-\hat{\theta}\right)^2 N I(\hat{\theta})/2}}{\sqrt{2\pi / N I(\hat{\theta})} }
+  \ \overset{n\to\infty}{\to}\ \frac{e^{-\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})/2}}{\sqrt{2\pi / n I(\hat{\theta})} }
 $$
 
 ### Choice of Prior
