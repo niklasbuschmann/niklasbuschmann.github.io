@@ -95,7 +95,7 @@ A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when havi
 
 $$
   \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}\ln(\sqrt{n/2\pi})-\int \mathbb{P}(\theta)\left[\ln\left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\right)+\left(\theta-\hat{\theta}\right)^2 \frac{n I(\hat{\theta})}{2}\right]\mathrm{d}\theta
+  \ \overset{n\to\infty}{\to}-\int \mathbb{P}(\theta)\ln\left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\right)\mathrm{d}\theta + \ln(\sqrt{n/2\pi})- \frac{1}{2}
 $$
 
 The expression becomes maximal for \\( \mathbb{P}(\theta) = \sqrt{I(\theta)} \\), which is Jeffrey's prior:
