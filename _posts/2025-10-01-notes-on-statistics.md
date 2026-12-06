@@ -164,7 +164,7 @@ $$
 \end{aligned}
 $$
 
-Luckily for unimodal and symmetric distributions (e.g. the normal distribution) the mean, median and mode are all the same. In the following we will concentrate on the mean squared error.
+Luckily for **unimodal and symmetric distributions** (e.g. the normal distribution) the **mean, median and mode are the same**. In the following we will concentrate on the mean squared error.
 
 > Example: **Normal distribution**
 >
