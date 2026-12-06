@@ -94,18 +94,11 @@ $$
 A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when having no prior information, but is not invariant under reparameterizations: For example \\( \mathbb{P}(\sigma)\,\mathrm{d}\sigma=1 \\) implies \\( \mathbb{P}(\sigma^2)\,\mathrm{d}\sigma^2=\frac{\mathrm{d}\sigma^2}{2\sigma} \\), even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
 
 $$
-  \Delta \equiv \iint \mathbb{P}(\mathbf{x})\mathbb{P}(\theta|\mathbf{x})\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}\ \iint \mathbb{P}(\mathbf{x})\frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\frac{\left(\theta-\hat{\theta}\right)^2}{2\sigma^2}\ln \left(\sqrt{2\pi \sigma^2}\mathbb{P}(\theta)\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
+  \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
+  \ \overset{n\to\infty}{\to}\iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\hat{\theta}) e^{-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2 n I(\hat{\theta})}\frac{nI(\hat{\theta})}{2}\left(\theta-\hat{\theta}\right)^2\ln \left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\sqrt{\frac{2\pi}{n}}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
 $$
 
-Performing the \\( \mathbf{x} \\) integration yields:
-
-$$
-  \Delta
-  \ \overset{n\to\infty}{\to}\ \int \frac{e^{-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2nI(\hat{\theta})}}{\sqrt{2\pi / nI(\hat{\theta})}}\ln \left(\sqrt{2\pi/n}\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\right)\mathrm{d}\theta
-$$
-
-The expression becomes maximal when the integral vanishes, which yields Jeffrey's prior:
+Since \\( \frac{\mathbb{P}(\hat{\theta}|\mathbf{x}) \to \sqrt{\frac{nI(\hat{\theta})}{2\pi}} \\), the expression becomes maximal for Jeffrey's prior:
 
 $$
   \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
