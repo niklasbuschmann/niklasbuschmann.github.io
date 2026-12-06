@@ -93,12 +93,20 @@ $$
 
 A flat prior \\( \mathbb{P}(\theta)=1 \\) seems like a sensible choice when having no prior information, but is not invariant under reparameterizations: For example \\( \mathbb{P}(\sigma)\,\mathrm{d}\sigma=1 \\) implies \\( \mathbb{P}(\sigma^2)\,\mathrm{d}\sigma^2=\frac{\mathrm{d}\sigma^2}{2\sigma} \\), even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
 
+
 $$
   \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
-  \ \overset{n\to\infty}{\to}\int C(\hat{\theta})\mathbb{P}(\hat{\theta})\mathbb{P}(\mathbf{x}|\hat{\theta})\ln \left(\frac{\mathbb{P}(\hat{\theta}|\mathbf{x})}{\mathbb{P}(\hat{\theta})}\right)\mathrm{d}\mathbf{x}
+  \approx -\iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta) \left[\frac{nI(\hat{\theta})}{2}\left(\theta-\hat{\theta}\right)^2+\ln \left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\right)-\ln(\sqrt{n/2\pi})\right]\mathrm{d}\theta\mathrm{d}\mathbf{x}
 $$
 
-Since the expression contains a negative Kullback-Leibler divergence and \\( \mathbb{P}(\hat{\theta}\|\mathbf{x}) \to \sqrt{\frac{nI(\hat{\theta})}{2\pi}} \\), the expression becomes maximal for Jeffrey's prior:
+Performing the \\( \mathbf{x} \\) integration yields:
+
+$$
+  \iint \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta|\mathbf{x})}{\mathbb{P}(\theta)}\right)\mathrm{d}\theta\mathrm{d}\mathbf{x}
+  \approx \ln(\sqrt{n/2\pi e})- \int \mathbb{P}(\theta)\mathbb{P}(\mathbf{x}|\theta)\ln \left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\hat{\theta})}}\right)\mathrm{d}\theta
+$$
+
+This expression becomes maximal for **Jeffrey's prior**:
 
 $$
   \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
