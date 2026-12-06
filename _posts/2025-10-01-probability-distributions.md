@@ -19,48 +19,7 @@ layout: post
 
 ### Probability of finding a sum of random variables
  
-The probability density \\( \mathbb{P}(s) \\) of finding the sum \\( s = \sum_i x_i \\) of \\( n \\) random variables distributed by \\( \textrm{p}_i(x_i) \\) can be written using the [Delta distribution](https://en.wikipedia.org/wiki/Dirac_delta_function) as:
-
-$$
-  \mathbb{P}( s) = \int \delta\left(s-\sum_i x_i\right)\textrm{p}_1(x_1) \dots \textrm{p}_n(x_n)\mathrm{d}x_1 \dots \mathrm{d}x_n  = \int \delta\left(s-\sum_i x_i\right)\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i
-$$
-
-Calculating the Fourier transform \\( \hat{\mathbb{P}}(k) \\) yields:
-
-$$
-  \hat{\mathbb{P}}(k) = \int e^{-ik s}\mathbb{P}(s)\mathrm{d}s = \int e^{-ik \sum_i x_i}\prod_i \textrm{p}_i(x_i) \mathrm{d}x_i = \prod_i \hat{\textrm{p}}_i(k)
-$$
-
-The original \\( \mathbb{P}(s) \\) can now be recovered from the inverse Fourier transform:
-
-$$
-  \mathbb{P}(s)
-  = \frac{1}{2\pi} \int e^{ik s}\prod_i \hat{\textrm{p}}_i(k)\mathrm{d}k
-$$
-
-### Normal distribution
-
-Taylor expanding any Fourier transformed \\( \hat{\textrm{p}}(k) \\) around \\( k = 0 \\) yields:
-
-$$
-  \hat{\textrm{p}}(k) = \sum_m \frac{\partial_k^m \hat{\textrm{p}}(0)}{m!}k^m  = 1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots
-$$
-
-For the sum of identically distributed variables one has \\( \prod_i \hat{\textrm{p}}_i(k) = \hat{\textrm{p}}(k)^n \\). The Taylor series of the logarithm is up to second order in \\( k \\):
-
-$$
-  \frac{\ln  \hat{\mathbb{P}}(k)}{n} = \frac{\ln \hat{\textrm{p}}(k)^n}{n} = \ln\left(1 - ik \overline{x} + \frac{i^2k^2\overline{x^2}}{2} + \dots \right)
-  = -ik \underbrace{\overline{x}}_{\equiv \mu} - \frac{k^2}{2}\underbrace{(\overline{x^2}-\overline{x}^2)}_{\equiv \sigma^2}+\mathcal{O}(k^3)
-$$
-
-The probability density \\( \mathbb{P}(y) \\) of finding the mean \\( y \equiv s/n \\) can then be derived from the inverse Fourier transformation:
-
-$$
-  \mathbb{P}(y) \approx \frac{1}{2\pi} \int e^{ikny}e^{-ik n\mu-nk^2 \sigma^2/2}\mathrm{d}k \frac{\mathrm{d}s}{\mathrm{d}y}
-  = \frac{e^{-\frac{(y-\mu)^2}{2\sigma^2/n}}}{\sqrt{2\pi \sigma^2/n}}
-$$
-
-Comparing to the original \\( \mathbb{P}(y) = \frac{1}{2\pi} \int e^{i\tilde{k}y}\hat{\textrm{p}}(\tilde{k}/n)^n\mathrm{d}\tilde{k} \\) one can see that the approximation becomes exact in the limit \\( n\to\infty \\).
+\frac{\mathrm{d}s}{\mathrm{d}y}
 
 ### \\( \chi \\) distribution
 
