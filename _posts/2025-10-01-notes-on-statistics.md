@@ -102,8 +102,7 @@ Performing the \\( \mathbf{x} \\) integration yields:
 
 $$
   \Delta
-  \ \overset{n\to\infty}{\to}\ \int \frac{e^{-\left(\theta-\hat{\theta}\right)^2/2\sigma^2}}{\sqrt{2\pi \sigma^2}}\ln \left(\sqrt{2\pi \sigma^2}\mathbb{P}(\theta)\right)\mathrm{d}\theta
-$$
+  \ \overset{n\to\infty}{\to}\ \int \frac{e^{-\frac{1}{2}\left(\theta-\hat{\theta}\right)^2nI(\hat{\theta})}}{\sqrt{2\pi / nI(\hat{\theta})}}\ln \left(\sqrt{2\pi \sigma^2}\mathbb{P}(\theta)\right)\mathrm{d}\theta
 $$
 
 The expression becomes maximal when the integral vanishes, which yields Jeffrey's prior:
