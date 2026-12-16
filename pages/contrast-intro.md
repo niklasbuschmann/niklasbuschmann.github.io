@@ -1,6 +1,6 @@
 ---
 title: "Contrast theme"
-pubDate: 2027-01-01
+layout: "contrast-astro/Page.astro"
 description: Create a markdown based blog with the Contrast theme for Jekyll, Hugo, Astro, Zola or Hexo.
 ---
 

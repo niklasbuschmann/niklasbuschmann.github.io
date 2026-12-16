@@ -1,6 +1,6 @@
 ---
 title: "Zen-Reader"
-pubDate: 2026-12-20
+layout: "contrast-astro/Page.astro"
 description: A simle self-hosted feed reader written in JavaScript.
 ---
 

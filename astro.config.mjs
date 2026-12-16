@@ -4,6 +4,7 @@ import contrast from "contrast-astro";
 
 export default defineConfig({
   site: "https://niklasbuschmann.github.io",
+  srcDir: ".",
   integrations: [contrast({
     title: "Niklas Buschmann",
     author: "Niklas Buschmann",
@@ -15,10 +16,5 @@ export default defineConfig({
       { title: "Feed", icon: "rss", url: "/feed.xml" },
       { title: "Search posts", action: "search" }
     ]
-  }), {
-    name: "global-css",
-    hooks: {
-      "astro:config:setup": ({ injectScript }) => injectScript("page-ssr", 'import "/src/global.css"')
-    }
-  }],
+  })],
 });
