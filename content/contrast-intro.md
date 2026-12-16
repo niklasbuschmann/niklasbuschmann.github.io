@@ -27,7 +27,7 @@ Install [Node.js 24](https://nodejs.org/en/download) and run:
 ```sh
 git clone https://github.com/niklasbuschmann/contrast-astro-demo.git blog
 cd blog
-npm ci
+npm install
 npm run dev
 ```
 
