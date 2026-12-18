@@ -31,8 +31,7 @@ def solve(board):
     --box: 2px solid light-dark(#30384a, #d6dbea);
     max-width: 25rem;
 
-    table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; border: var(--box) }
-    tr:hover { background: transparent }
+    table { width: 100%; table-layout: fixed; border-collapse: collapse; border: var(--box) }
     td { padding: 0; border: var(--line) }
     td:nth-child(3n) { border-right: var(--box) }
     tr:nth-child(3n) td { border-bottom: var(--box) }
@@ -44,14 +43,13 @@ def solve(board):
     }
 
     td button {
-        display: block; width: 100%; aspect-ratio: 1; line-height: 1;
+        display: block; width: 100%; aspect-ratio: 1;
         font-size: clamp(1.125rem, 5vw, 1.5rem);
     }
 
     .given { color: inherit; font-weight: bold }
 
     #buttons { display: flex; gap: .25rem; margin-top: 1rem }
-
     #buttons button {
         flex: 1; min-height: 2.75rem; font-size: 1.125rem;
         border: var(--line); border-radius: .3rem;
@@ -60,11 +58,7 @@ def solve(board):
     #buttons button:hover { border-color: var(--accent) }
     button:hover, .match { background: light-dark(#e8efff, #323f60) }
     button[aria-current] { background: light-dark(#cfdeff, #40547e) }
-
-    [aria-current], #buttons .match {
-        outline: 2px solid var(--accent);
-        outline-offset: -2px;
-    }
+    [aria-current], #buttons .match { outline: 2px solid var(--accent); outline-offset: -2px }
 }
 </style>
 
@@ -75,32 +69,25 @@ def solve(board):
 
 <script type="module">
 const puzzle = '800000000003600000070090200050007000000045700000100030001000068008500010090000400';
-const $ = s => document.querySelector(s);
 
-for (const row of puzzle.match(/.{9}/g))
-    $('#sudoku').insertRow().innerHTML = row.replace(/\d/g, n =>
-        `<td><button class="${+n ? 'given' : ''}" title="Cell">${+n || ''}</button></td>`);
+sudoku.innerHTML = puzzle.replace(/.{9}/g, r =>
+    `<tr>${r.replace(/\d/g, n => `<td><button class="${+n ? 'given' : ''}">${+n || ''}</button></td>`)}</tr>`);
 
-$('#buttons').innerHTML = '123456789'.replace(/\d/g, '<button>$&</button>');
+buttons.innerHTML = '123456789'.replace(/\d/g, '<button>$&</button>');
 
 let cell;
-
-function play({target: t, key}) {
-    if (!key && t.matches('#buttons button'))
-        key = t.textContent === cell?.textContent ? '0' : t.textContent;
-    else if (!key) cell = t.closest('#sudoku button');
+const play = ({target: t, key}) => {
+    if (!key) t.closest('#buttons') ? key = t.textContent : cell = t.closest('#sudoku button');
 
     if (cell && !cell.matches('.given') && /^(\d|Delete|Backspace)$/.test(key))
-        cell.textContent = +key || '';
+        cell.textContent = +key && key !== cell.textContent ? key : '';
 
-    const n = cell?.textContent;
     for (const b of document.querySelectorAll('.game button')) {
         b.ariaCurrent = b === cell ? 'true' : null;
-        b.classList.toggle('match', !!n && b.textContent === n);
+        b.classList.toggle('match', !!cell?.textContent && b.textContent === cell.textContent);
     }
-}
+};
 
-$('#sudoku').addEventListener('focusin', play);
-document.addEventListener('click', play);
-$('.game').onkeydown = e => { if (!e.ctrlKey && !e.metaKey && !e.altKey) play(e); };
+sudoku.onfocusin = document.onclick = play;
+document.querySelector('.game').onkeydown = e => !e.ctrlKey && !e.metaKey && !e.altKey && play(e);
 </script>
