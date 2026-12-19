@@ -1,10 +1,10 @@
 ---
 title: "Automatic CSS dark mode"
 pubDate: 2026-12-13
-description: Implement automatic dark mode using the light-dark() function.
+description: Implement automatic light and dark themes with the CSS light-dark() function.
 ---
 
-CSS supports automatic adaption to [the system's color scheme](https://developer.mozilla.org/en/docs/Web/CSS/Reference/Properties/color-scheme) using [the function](https://developer.mozilla.org/en/docs/Web/CSS/Reference/Values/color_value/light-dark) `light-dark()`. It can be enabled by applying `color-scheme` to the root. The color value `light-dark($light, $dark)` then automatically applies the corresponding color depending on the system's color scheme.
+CSS supports automatic adaptation to [the system's color scheme](https://developer.mozilla.org/en/docs/Web/CSS/Reference/Properties/color-scheme) using [the function](https://developer.mozilla.org/en/docs/Web/CSS/Reference/Values/color_value/light-dark) `light-dark()`. It can be enabled by applying `color-scheme` to the root. The color value `light-dark($light, $dark)` then automatically applies the corresponding color depending the applied mode.
 
 A minimal working example would be:
 
