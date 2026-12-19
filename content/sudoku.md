@@ -1,7 +1,7 @@
 ---
 title: "Python: Simple Sudoku solver"
 pubDate: 2020-01-01
-description: Try Arto Inkala’s 21-clue puzzle by hand, and see how a Python generator solves it by backtracking.
+description: Try the 21-clue puzzle by hand, and see how a Python generator solves it by backtracking.
 ---
 
 A Sudoku puzzle can be solved using a simple recursive algorithm called backtracking. Choose an empty cell and try a number that does not already appear in its row, column or 3×3 box. Repeat this process until the puzzle is solved. If a cell has no valid candidates, undo the previous guess and try another number.
