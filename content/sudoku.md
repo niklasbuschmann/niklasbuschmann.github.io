@@ -4,8 +4,7 @@ pubDate: 2020-01-01
 description: Try Arto Inkala’s 21-clue puzzle by hand, and see how a Python generator solves it by backtracking.
 ---
 
-Solving Sudokus with Python is surprisingly easy: One can simply start with an empty square and guess a number that doesn't appear in the corresponding row, column and square and then recursively do this again for the next empty square until either there is no square left or one hits a square with no possible candidates. In the latter case one of the previous guesses must have been wrong and the recursion should go back one step and try the next valid number for that square.
-
+A Sudoku puzzle can be solved using a simple recursive algorithm called backtracking. Choose an empty cell and try a number that does not already appear in its row, column or 3×3 box. Repeat this process until the puzzle is solved. If a cell has no valid candidates, undo the previous guess and try another number.
 
 So a simple Python implementation could look like this:
 
