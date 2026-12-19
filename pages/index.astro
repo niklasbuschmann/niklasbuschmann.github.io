@@ -51,12 +51,18 @@ const sections = [
 </Base>
 
 <style>
-.hero { margin: 1.5em 0 0; }
-.entry { display: flex; justify-content: space-between; align-items: center; gap: 1.5em; }
-.entry header { gap: .1em .75em; margin-bottom: .3em; }
+.hero { margin: 1.5em 0 -.25em; }
+.entry { display: flex; justify-content: space-between; gap: 1.5em; }
+.entry header { gap: .1em .75em; }
+.entry span { color: light-dark(#485166, #ced3e1); }
 .entry div { flex: 1; }
+.entry :global(svg) { height: 8ch; border-radius: 5px; align-self: center; }
 #projects { margin: 1.25em 0 .65em; }
-@media (max-width: 30em) {
-  .entry :global(svg) { display: none; }
+@media (max-width: 25em) {
+  .entry { flex-flow: row-reverse wrap; gap: .5em 1em; }
+  .entry div { display: contents; }
+  .entry span { flex-grow: 1; }
+  .entry header { margin: 0 0 -.4em; flex: 1; flex-direction: column-reverse; align-items: flex-start; }
+  .entry :global(svg) { font-size: .8em; }
 }
 </style>
