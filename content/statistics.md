@@ -1,7 +1,7 @@
 ---
 title: "Notes on Statistics"
 pubDate: 2025-10-01
-description: Notes and theorems about the estimation of parameters with Bayesian and Frequentist methods and their convergence in the limit of many observations.
+description: Bayesian and frequentist parameter estimation, confidence intervals and asymptotic behavior.
 ---
 
 Some notes and theorems about the estimation of parameters with Bayesian and Frequentist methods and their convergence in the limit of many observations.
