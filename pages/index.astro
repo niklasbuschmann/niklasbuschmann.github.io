@@ -5,7 +5,7 @@ import Artwork from "../components/Artwork.astro";
 
 const frontmatter = {
   title: "Posts",
-  description: "Writing on mathematics, physics, and finance.",
+  description: "Writing on mathematics, physics, and finance",
   hero: "/surface.svg",
 };
 const dates = new Intl.DateTimeFormat("en-US", {
@@ -32,36 +32,28 @@ const sections = [
     <nav class="archive" aria-label={label}>
       {entries.map(({ id, href, title, description, date }, i) => <>
         {i > 0 && <hr/>}
-        <article class="entry">
+        <div class="entry">
           <Artwork {id}/>
-          <div style="flex: 1">
+          <div>
             <header>
               <h2><a {href}>{title}</a></h2>
               {date && <time datetime={date.toISOString()}>{dates.format(date)}</time>}
             </header>
-            {description && <span>{description}</span>}
+            <span>{description || ''}</span>
           </div>
-        </article>
+        </div>
       </>)}
     </nav>
   </>))}
 </Page>
 
 <style>
-.entry {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.25em;
-}
+.entry { display: flex; justify-content: space-between; align-items: center; gap: 1.5em; }
 .entry header { gap: .1em .75em; margin-bottom: .3em; }
+.entry div { flex: 1; }
 .entry header h2 { font-size: 1.3em; line-height: 1.25; margin: 0; }
-#projects {
-  font: 500 2em/1.1 Georgia, serif;
-  letter-spacing: -.02em;
-  margin: 1.25em 0 .65em;
-}
-@media (max-width: 40em) {
-  .entry { flex-direction: column; align-items: start; }
+#projects { margin: 1.25em 0 .65em; }
+@media (max-width: 30em) {
+  .entry :global(svg) { display: none; }
 }
 </style>
