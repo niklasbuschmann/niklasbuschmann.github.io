@@ -35,7 +35,7 @@ def solve(board):
     td:nth-child(3n) { border-right: var(--box) }
     tr:nth-child(3n) td { border-bottom: var(--box) }
     button { padding: 0; border: 0; background: transparent; color: var(--accent); cursor: pointer; font: inherit; font-variant-numeric: tabular-nums }
-    td button { width: 100%; aspect-ratio: 1; font-size: clamp(1.125rem, 5vw, 1.5rem) }
+    td button { display: block; width: 100%; aspect-ratio: 1; font-size: clamp(1.125rem, 5vw, 1.5rem) }
     .given { color: inherit; font-weight: bold }
     .pad { display: flex; gap: .25rem; margin-top: 1rem }
     .pad button { flex: 1; min-height: 2.75rem; font-size: 1.125rem; border: var(--line); border-radius: .3rem }
