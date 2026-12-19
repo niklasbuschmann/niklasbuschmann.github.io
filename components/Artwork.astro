@@ -14,7 +14,7 @@ const colors = {
 };
 const [bg,ink]=colors[id] || ['#e1ebff','#244bc3'];
 ---
-<svg viewBox="0 0 160 100" class="art" style={`background:${bg};color:${ink}`} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+<svg viewBox="0 0 160 100" style={`background:${bg};color:${ink};width: 7em; border-radius: 5px`} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
 {id==='contrast' ?
   <g stroke="none">
     <rect x="17" y="6" width="126" height="88" rx="3" fill="white"/>

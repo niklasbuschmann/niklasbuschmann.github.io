@@ -1,7 +1,7 @@
 ---
 title: "Valuing assets with different volatilities"
 pubDate: 2021-06-07
-description: Discounted cash flows and the relationship between arithmetic and geometric mean of a lognormal distribution. Construction of optimal portfolios from returns, volatility and correlations.
+description: Discounted cash flows and the relationship between arithmetic and geometric mean of a lognormal distribution.
 ---
 
 Assuming someone approached you and offered to sell you his business: How much should you be willing to pay for it?

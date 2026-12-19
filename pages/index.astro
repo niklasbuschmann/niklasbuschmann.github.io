@@ -22,68 +22,43 @@ const projects = [
   },
 ];
 const sections = [
-  { label: "Posts", entries: await postIndex(), Heading: "h2" },
-  { label: "Projects", entries: projects, Heading: "h3" },
+  { label: "Posts", entries: await postIndex() },
+  { label: "Projects", entries: projects },
 ];
 ---
 <Page {frontmatter}>
-  {sections.map(({ label, entries, Heading }) => (
-    <section aria-label={label}>
-      {label === "Projects" && <h2 id="projects">Projects</h2>}
-      <nav class="archive" aria-label={label}>
-        {entries.map(({ id, href, title, description, date }, i) => <>
-          {i > 0 && <hr/>}
-          <article class="entry">
-            <Artwork {id}/>
-            <div>
-              <header>
-                <Heading><a {href}>{title}</a></Heading>
-                {date && <time datetime={date.toISOString()}>{dates.format(date)}</time>}
-              </header>
-              {description && <span>{description}</span>}
-            </div>
-          </article>
-        </>)}
-      </nav>
-    </section>
-  ))}
+  {sections.map(({ label, entries }) => (<>
+    {label === "Projects" && <h1 id="projects" class="hero">Projects</h1><hr/>}
+    <nav class="archive" aria-label={label}>
+      {entries.map(({ id, href, title, description, date }, i) => <>
+        {i > 0 && <hr/>}
+        <article class="entry">
+          <Artwork {id}/>
+          <div style="flex: 1">
+            <header>
+              <h2><a {href}>{title}</a></h2>
+              {date && <time datetime={date.toISOString()}>{dates.format(date)}</time>}
+            </header>
+            {description && <span>{description}</span>}
+          </div>
+        </article>
+      </>)}
+    </nav>
+  </>))}
 </Page>
 
 <style>
   .entry {
-    position: relative;
-    display: grid;
-    grid-template-columns: clamp(6em, 15%, 8em) minmax(0, 1fr);
-    gap: 1.25em;
+    display: flex;
+    justify-content: space-between;
     align-items: center;
+    gap: 1.25em;
   }
-  .entry :global(.art) { display: block; width: 100%; aspect-ratio: 8/5; border-radius: 5px; }
   .entry header { gap: .1em .75em; margin-bottom: .3em; }
-  .entry header :is(h2,h3) { font-size: 1.3em; line-height: 1.25; margin: 0; }
-  .entry a::after { content: ""; position: absolute; inset: 0; }
-  .entry time { white-space: nowrap; }
+  .entry header h2 { font-size: 1.3em; line-height: 1.25; margin: 0; }
   #projects {
     font: 500 2em/1.1 Georgia, serif;
     letter-spacing: -.02em;
-    padding-bottom: .6em;
     margin: 1.25em 0 .65em;
-    border-bottom: var(--line);
-    position: relative;
-  }
-  #projects::after {
-    content: "";
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 1.5em;
-    height: 3px;
-    background: #46f;
-  }
-  @media (max-width: 40em) {
-    :global(header.hero:has(~ section #projects)) { flex-wrap: nowrap; gap: .75em; }
-    :global(header.hero:has(~ section #projects) p) { text-align: left; }
-    .entry { grid-template-columns: clamp(5em, 21vw, 6em) minmax(0, 1fr); gap: 1em; align-items: start; }
-    .entry :global(.art) { margin-top: .18em; }
-    .entry header { flex-direction: column; align-items: flex-start; }
   }
 </style>
