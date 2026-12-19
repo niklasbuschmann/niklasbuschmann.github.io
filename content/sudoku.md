@@ -26,7 +26,7 @@ def solve(board):
 
 <style>
 .game {
-    --accent: light-dark(#284ec7, #a4c4ff);
+    --accent: light-dark(#46f,#38f);
     --line: 1px solid color-mix(in srgb, currentColor 25%, transparent);
     --box: 2px solid currentColor;
     max-width: 25rem;
