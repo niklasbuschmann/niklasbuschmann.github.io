@@ -9,6 +9,7 @@ export default defineConfig({
     title: "Niklas Buschmann",
     author: "Niklas Buschmann",
     description: "Writing on mathematics, statistics, physics, and finance.",
+    style: "frame",
     navigation: [],
     external: [
       { title: "Toggle color scheme", action: "toggle" },
