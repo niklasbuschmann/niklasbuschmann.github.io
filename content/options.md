@@ -43,6 +43,8 @@ $$
 
 Since the first-order price-swings of the portfolio have been eliminated and only the (small) second-order changes remain, one can require the portfolio to grow at the risk-free interest rate $r$. Further, one can maintain a portfolio of many different delta-hedged options where the remaining second-order changes (hopefully) cancel each other, making the combined portfolio resemble a risk-free portfolio even more.
 
+![Delta and gamma of a call option.](/delta.svg)
+
 ### Bachelier model
 
 The only remaining part is the expression for $(\Delta S)^2$. Assuming the stock price itself is a Wiener process, then $\mathbb{E}[(\Delta S)^2] = \sigma^2\Delta t$ and $\mathbb{V}[(\Delta S)^2] = 2\sigma^4(\Delta t)^2$, up to leading order in $\Delta t$. Here the random part behaves much nicer and causes no divergence in the limit $\Delta t \to 0$. Because of this, we can assume by the central limit theorem that for the sum / integral the random parts will cancel each other and we can replace $(\Delta S)^2$ by its expectation value $\mathbb{E}[(\Delta S)^2] = \sigma^2\Delta t$.
