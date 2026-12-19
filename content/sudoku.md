@@ -63,6 +63,6 @@ const update = val => {
     }
 };
 
-game.onclick = ({target}) => (pad.contains(target) ? update(target.textContent) : target.closest('td button') && update(cell = target.closest('td button'), null));
+game.onclick = ({target}) => pad.contains(target) ? update(target.textContent) : (cell = target.closest('td button') || cell, update());
 document.onkeydown = ({key}) => /^[1-9]$/.test(key) ? update(key) : /Backspace|Delete|0/.test(key) && update('');
 </script>
