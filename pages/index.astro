@@ -1,5 +1,5 @@
 ---
-import Page from "contrast-astro/Page.astro";
+import Base from "contrast-astro/Base.astro";
 import { postIndex } from "contrast-astro/posts";
 import Artwork from "../components/Artwork.astro";
 
@@ -19,39 +19,42 @@ const projects = [
   {
     id: "zenreader", title: "Zen-Reader", href: "/zenreader-intro/",
     description: "A lightweight, self-hosted RSS reader written in JavaScript.",
-  },
+  }
 ];
 const sections = [
   { label: "Posts", entries: await postIndex() },
-  { label: "Projects", entries: projects },
+  { label: "Projects", entries: projects }
 ];
 ---
-<Page {frontmatter}>
-  {sections.map(({ label, entries }) => (<>
-    {label === "Projects" && <h1 id="projects" class="hero">Projects</h1><hr/>}
-    <nav class="archive" aria-label={label}>
-      {entries.map(({ id, href, title, description, date }, i) => <>
-        {i > 0 && <hr/>}
-        <div class="entry">
-          <Artwork {id}/>
-          <div>
-            <header>
-              <h2><a {href}>{title}</a></h2>
-              {date && <time datetime={date.toISOString()}>{dates.format(date)}</time>}
-            </header>
-            <span>{description || ''}</span>
+<Base {frontmatter}>
+  <main style="padding-top: 0">
+    {sections.map(({ label, entries }) => (<>
+      <h1 id={label} class="hero">{label}</h1>
+      <hr/>
+      <nav class="archive">
+        {entries.map(({ id, href, title, description, date }, i) => <>
+          {i > 0 && <hr/>}
+          <div class="entry">
+            <Artwork {id}/>
+            <div>
+              <header>
+                <h2><a {href}>{title}</a></h2>
+                {date && <time datetime={date.toISOString()}>{dates.format(date)}</time>}
+              </header>
+              <span>{description || ''}</span>
+            </div>
           </div>
-        </div>
-      </>)}
-    </nav>
-  </>))}
-</Page>
+        </>)}
+      </nav>
+    </>))}
+  </main>
+</Base>
 
 <style>
+.hero { margin: 1.5em 0 0; }
 .entry { display: flex; justify-content: space-between; align-items: center; gap: 1.5em; }
 .entry header { gap: .1em .75em; margin-bottom: .3em; }
 .entry div { flex: 1; }
-.entry header h2 { font-size: 1.3em; line-height: 1.25; margin: 0; }
 #projects { margin: 1.25em 0 .65em; }
 @media (max-width: 30em) {
   .entry :global(svg) { display: none; }
