@@ -27,7 +27,7 @@ $$
 
 For the sum $S_m$ to be minimal requires the derivatives to vanish: $\partial_{\theta_i} S_n = 0$. If the model function $f$ includes a constant $\alpha$ so that $f_{\theta}(x) = g_{\theta}(x) + \alpha$, then $\frac{\partial}{\partial_{\alpha}} S_n = \frac{\partial}{\partial f(x)} S_n$ must be zero.
 
-For the leat squares approach optimizing $\alpha$ ensures that the **mean** difference between predicted and measured values is zero since:
+For the least squares approach optimizing $\alpha$ ensures that the **mean** difference between predicted and measured values is zero since:
 
 $$
   \frac{\partial}{\partial \alpha } S_2 = \frac{\partial}{\partial f} \sum_i |\Delta_i|^2 = \sum_i \Delta_i \overset{!}{=} 0
