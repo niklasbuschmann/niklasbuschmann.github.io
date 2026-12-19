@@ -41,7 +41,8 @@ def solve(board):
     .pad button { flex: 1; min-height: 2.75rem; font-size: 1.125rem; border: var(--line); border-radius: .3rem }
     button:hover, .match { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent) }
     button.active { background: color-mix(in srgb, var(--accent) 26%, transparent) }
-    .active, .pad .match { outline: 2px solid var(--accent); outline-offset: -2px }
+    .active { outline: 2px solid var(--accent); outline-offset: -1px; position: relative }
+    .pad .match { outline: 2px solid var(--accent); outline-offset: -2px }
 }
 </style>
 
