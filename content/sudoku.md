@@ -34,14 +34,13 @@ def solve(board):
     td { padding: 0; border: var(--line) }
     td:nth-child(3n) { border-right: var(--box) }
     tr:nth-child(3n) td { border-bottom: var(--box) }
-    button { padding: 0; border: 0; background: transparent; color: var(--accent); cursor: pointer; font: inherit; font-variant-numeric: tabular-nums;}
-    td button { display: block; width: 100%; aspect-ratio: 1; font-size: clamp(1.125rem, 5vw, 1.5rem) }
+    button { padding: 0; border: 0; background: transparent; color: var(--accent); cursor: pointer; font: inherit; font-variant-numeric: tabular-nums }
+    td button { width: 100%; aspect-ratio: 1; font-size: clamp(1.125rem, 5vw, 1.5rem) }
     .given { color: inherit; font-weight: bold }
     .pad { display: flex; gap: .25rem; margin-top: 1rem }
     .pad button { flex: 1; min-height: 2.75rem; font-size: 1.125rem; border: var(--line); border-radius: .3rem }
     button:hover, .match { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent) }
-    button.active { background: color-mix(in srgb, var(--accent) 26%, transparent) }
-    .active { outline: 2px solid var(--accent); outline-offset: -1px; position: relative }
+    .active { background: color-mix(in srgb, var(--accent) 26%, transparent); outline: 2px solid var(--accent); outline-offset: -1px; position: relative }
     .pad .match { outline: 2px solid var(--accent); outline-offset: -2px }
 }
 </style>
@@ -52,19 +51,18 @@ def solve(board):
 const puzzle = '800000000003600000070090200050007000000045700000100030001000068008500010090000400';
 const [game, grid, pad] = document.querySelectorAll('.game, table, .pad');
 
-grid.innerHTML = puzzle.replace(/.{9}/g, r =>
-    `<tr>${r.replace(/\d/g, n => `<td><button${+n ? ' class="given"' : ''}>${+n || ''}</button></td>`)}</tr>`);
+grid.innerHTML = puzzle.replace(/.{9}/g, r => `<tr>${r.replace(/\d/g, n => `<td><button${+n ? ' class="given"' : ''}>${+n || ''}</button></td>`)}</tr>`);
 pad.innerHTML = '123456789'.replace(/\d/g, '<button>$&</button>');
 
 let cell;
-game.onclick = ({target: t}) => {
-    if (pad.contains(t) && cell && !cell.matches('.given'))
-        cell.textContent = t.textContent === cell.textContent ? '' : t.textContent;
-    else if (t.closest('td button'))
-        cell = t.closest('td button');
-    for (const b of game.querySelectorAll('button')) {
-        b.classList.toggle('active', b === cell);
-        b.classList.toggle('match', !!cell?.textContent && b.textContent === cell.textContent);
+const update = val => {
+    if (val != null && cell && !cell.matches('.given')) cell.textContent = val === cell.textContent ? '' : val;
+    for (const button of game.querySelectorAll('button')) {
+        button.classList.toggle('active', button === cell);
+        button.classList.toggle('match', !!cell?.textContent && button.textContent === cell.textContent);
     }
 };
+
+game.onclick = ({target}) => (pad.contains(target) ? update(target.textContent) : target.closest('td button') && update(cell = target.closest('td button'), null));
+document.onkeydown = ({key}) => /^[1-9]$/.test(key) ? update(key) : /Backspace|Delete|0/.test(key) && update('');
 </script>
