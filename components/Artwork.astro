@@ -1,0 +1,125 @@
+---
+const {id}=Astro.props;
+const series = (n, fn) => Array.from({length:n}, (_,i)=>fn(i));
+const curve = fn => series(161, x=>x+','+fn(x).toFixed(2)).join(' ');
+const normal = (x,m,s) => Math.exp(-(((x-m)/s)**2)/2);
+const puzzle = '800000000003600000070090200050007000000045700000100030001000068008500010090000400';
+const colors = {
+  contrast:['#e6e9f5','#2e3042'],zenreader:['#f5eae1','#313742'],
+  'least-squares':['#faf3ea','#2e3b42'],sudoku:['#e8efff','#202942'],
+  'cramer-rao':['#efeaff','#7152bd'],options:['#daf4ec','#077b6b'],
+  'probability-distributions':['#ffefdd','#bf571e'],statistics:['#e4eeff','#365fc4'],
+  leverage:['#e1f4ef','#007c68'],so10:['#fde7df','#bd5026'],
+  valuations:['#ffefdd','#b0612f'],'geometric-algebra':['#edeaff','#5b52b4']
+};
+const [bg,ink]=colors[id] || ['#e1ebff','#244bc3'];
+---
+<svg viewBox="0 0 160 100" class="art" style={`background:${bg};color:${ink}`} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+{id==='contrast' ?
+  <g stroke="none">
+    <rect x="17" y="6" width="126" height="88" rx="3" fill="white"/>
+    <path d="M17 9q0-3 3-3h120q3 0 3 3v15H17Z" fill="currentColor"/>
+    <text x="29" y="18.5" font-family="sans-serif" font-size="10" font-weight="bold" fill="white">Contrast</text>
+    {[112,121,130].map(x=><circle cx={x} cy="15" r="1.7" fill="white"/>)}
+    <path d="M29 32h59" stroke="currentColor" stroke-width="4"/>
+    <path d="M29 39H131V77H29Z" fill="#ffb38d"/>
+    <circle cx="102" cy="52" r="9" fill="#fff5c3"/>
+    <path fill="#d67072" d="M29 61Q47 67 72 56T131 60V77H29Z"/>
+    <path fill="#995578" d="M29 63Q52 49 83 63T131 57V77H29Z"/>
+    <path fill="#454775" d="M29 64Q46 60 72 68T131 61V77H29Z"/>
+    <path fill="#21335b" d="M29 73Q55 77 80 68T131 75V77H29Z"/>
+    <rect x="29" y="82" width="22" height="6" rx="1.5" fill="#46f"/>
+  </g> :
+id==='zenreader' ?
+  <g stroke="none">
+    <rect x="5" y="7" width="150" height="86" rx="3" fill="white"/>
+    <path d="M6 8H40V92H6Z" fill="#f7f6f5"/>
+    <path d="M40 8V92M89 8V92M40 22H155" stroke="#dedbd8" stroke-width="1"/>
+    <rect x="9" y="13" width="27" height="6" rx="2" fill="white" stroke="#dedbd8"/>
+    <path d="M8 28h29M41 57h47" stroke="#ffe0cc" stroke-width="12"/>
+    <path d="M12 28h16" stroke="#d95116" stroke-width="3"/>
+    {series(5,i=><g transform={`translate(11 ${40+i*10})`}>
+      <rect width="5" height="5" rx="1" fill="#32729b"/>
+      <path d="M8 2.5H22" stroke="#83858b" stroke-width="2"/>
+    </g>)}
+    <path d="M46 15h18m34 0h8m26 0h13" stroke="currentColor" stroke-width="3"/>
+    {series(4,i=><g transform={`translate(46 ${28+i*16})`}>
+      <path d="M0 0h29" stroke="currentColor" stroke-width="3"/>
+      <path d="M0 5h37M0 9h23" stroke="#acafb5" stroke-width="2"/>
+    </g>)}
+    <path d="M96 32h46" stroke="currentColor" stroke-width="4"/>
+    <path d="M96 42h53m-53 6h48m-48 6h50m-50 6h30" stroke="#888c92" stroke-width="2"/>
+    <path d="M106 48h16" stroke="#f47238" stroke-width="2"/>
+    <rect x="96" y="67" width="52" height="18" rx="2" fill="#f1f1f1"/>
+    <path d="M100 72h23m-18 5h35m-35 4h27" stroke="#92959a"/>
+  </g> :
+id==='geometric-algebra' ?
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#c6bdff" d="M23 79 60 21H137L100 79Z" stroke="none"/>
+    <path d="M60 21H137L100 79" stroke-dasharray="4 4"/>
+    <path d="M23 79H100l-10-5m10 5-10 5M23 79 60 21l-10 6m10-6-1 12" stroke-width="3.6"/>
+    <path transform="translate(12 7.5) scale(.85)" d="M97 44A18 18 0 1 0 92 63.42M83 62L92 63.42 90.5 72" stroke="#5239b3" stroke-width="3"/>
+    <circle cx="23" cy="79" r="3" fill="currentColor"/>
+  </g> :
+id==='dark-mode' ?
+  <>
+    <path d="M80 0H160V100H80Z" fill="#192d63" stroke="none"/>
+    <circle cx="53" cy="50" r="13" fill="currentColor"/>
+    {series(16,i=><path d="M53 26v6" stroke-width="2" transform={`rotate(${i*22.5} 53 50)`}/>)}
+    <path fill="#f3f5ff" stroke="none" d="M109 31a19 19 0 1 0 18 28 20 20 0 0 1-18-28"/>
+    {[[128,28],[141,67],[101,80],[88,23],[119,46]].map(([x,y])=><path d={`M${x} ${y-3}v6m-3-3h6`} stroke="white" stroke-width="1"/>)}
+  </> :
+id==='statistics' ?
+  <g stroke-linecap="round">
+    <path d="M9 49H151" stroke="#516786" stroke-dasharray="4 5"/>
+    {[55,43,60,37,48,70,53,42,58].map((y,i)=>
+      <g transform={`translate(${16+16*i} ${y})`} style={y===70?'color:#c45c27':''}>
+        <path d="M-4-16h8M0-16V16M-4 16h8" stroke-width="2.4"/>
+        <circle r="3.6" fill="currentColor"/>
+      </g>)}
+  </g> :
+id==='cramer-rao' ?
+  <>
+    <path d="M14 80H146M80 12V80" stroke-dasharray="3 3" opacity=".6"/>
+    {series(7,i=><polyline points={curve(x=>80-(24+i*7)*normal(x,80,29-i*3.1))} opacity={.32+i*.11}/>)}
+  </> :
+id==='valuations' ?
+  <>
+    <path d="M18 10V84H148" opacity=".5"/>
+    <path d="M125 14Q-19 60 50 80" stroke-width="2.5"/>
+    {series(25,i=><circle cx={60+((i*37)%85)} cy={80-((i*13)%43)} r="2" opacity=".45" fill="currentColor"/>)}
+  </> :
+id==='options'||id==='leverage' ?
+  <>
+    {series(7,i=><path d={`M${20+i*20} 10V90M10 ${20+i*10}H150`} opacity=".13" stroke-width="1"/>)}
+    {id==='options'?<>
+      <path d="M12 80H80L148 12M80 80V12" stroke-dasharray="4 4" opacity=".65"/>
+      <path d="M12 79Q80 79 148 12" stroke-width="2.6"/>
+      <path d="M30 86.88 140 32.69"/><circle cx="80" cy="62.25" r="3" fill="currentColor"/>
+    </>:series(3,i=><polyline points={curve(x=>85-((x/160)**1.4)*(30+i*18)-Math.sin(x*.15+i)*6-Math.cos(.6*x)*Math.sin(.36*x)*5)} opacity={.42+.28*i}/>)}
+  </> :
+id==='probability-distributions' ?
+  series(21,i=><rect x={18+6*i} y={82-64*normal(i,10,3.8)} height={64*normal(i,10,3.8)} width="4.3" fill="currentColor" opacity={.35+.6*normal(i,10,5)} stroke="none"/>) :
+id==='least-squares' ?
+  <g transform="translate(4 2) scale(.23)" stroke-width="4">
+    <path fill="#c7844b" opacity=".27" stroke="none" d="M40 230Q245 212 329 179T618 40V200Q410 221 329 251T40 389Z"/>
+    <path d="M40 28V395M40 335H625" stroke="#95a1a5"/>
+    <path d="M40 309.7L618 119.95" stroke="#ab5a2a" stroke-width="9"/>
+    {[291,253,240,246,246,227,190,57,183].map((y,i)=>
+      <g transform={`translate(${97.8+57.8*i} ${y})`}>
+        <path d={`M0 0V${290.73-i*18.975-y}`} stroke="#8d999e" stroke-dasharray="6 6"/>
+        <path d="M-9-16H9M0-16V16M-9 16H9" stroke-width="4"/>
+        <circle r="9" fill="currentColor"/>
+      </g>)}
+  </g> :
+id==='sudoku' ?
+  <g transform="translate(35 5)">
+    <rect width="90" height="90" fill="white" stroke="none"/>
+    {series(10,i=><path d={`M${10*i} 0v90M0 ${10*i}h90`} stroke-width={i%3===0?1.55:.5} opacity={i%3===0?1:.45}/>)}
+    <g fill="currentColor" stroke="none" font-family="sans-serif" font-weight="bold" font-size="8.5" text-anchor="middle">
+      {[...puzzle].map((n,i)=>n!=='0' && <text x={5+i%9*10} y={8+Math.floor(i/9)*10}>{n}</text>)}
+    </g>
+  </g> :
+  series(13,i=><ellipse cx="80" cy="50" rx="43" ry="17" transform={`rotate(${i*180/13} 80 50)`} stroke-width="1"/>)
+}
+</svg>
