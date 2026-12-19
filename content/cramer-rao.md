@@ -33,11 +33,7 @@ $$
   =\langle(\mathbf X-\langle\mathbf X\rangle)\, \partial_{\boldsymbol{\theta}}\ln \mathbb{P}\rangle
 $$
 
-Applying the [Schur-complement](https://en.wikipedia.org/wiki/Schur_complement#Conditions_for_positive_definiteness_and_semi-definiteness) criterion to the first equation yields the Cramér-Rao bound:
-
-$$
-  \mathbf I(\boldsymbol\theta) \succeq \partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle^\intercal\boldsymbol{\Sigma}^{-1}\partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle
-$$
+Applying the [Schur-complement](https://en.wikipedia.org/wiki/Schur_complement#Conditions_for_positive_definiteness_and_semi-definiteness) criterion to the second equation yields the first equation.
 
 > The Schur-complement criterion establishes the equivalence for a symmetric matrix:
 > 
