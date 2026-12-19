@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="370" viewBox="0 0 720 370" role="img" aria-labelledby="title desc">
+<title id="title">The Standard Model inside SO(10)</title>
+<style>
+svg{--ink:#233349;--dim:#53667b;--grid:#ccd6e0;--blue:#2456c4;--red:#af491e;--green:#08786b;--paper:#f6f8fb}
+@media(prefers-color-scheme:dark){svg{--ink:#edf2f7;--dim:#b3c2d3;--grid:#445266;--blue:#85aeff;--red:#ffa47a;--green:#65d5bf;--paper:#1e2836}}
+text{font-family:system-ui,sans-serif}path{stroke-linejoin:round;stroke-linecap:round}
+</style>
+<desc id="desc">Successive restrictions to subalgebras reduce the number of generators from 45 to 24 to 12. The diagram shows the local group structure.</desc>
+<rect x="26" y="22" width="668" height="80" rx="7" fill="var(--paper)"/>
+<text x="52" y="57" fill="var(--blue)" font-size="24" text-anchor="start" font-weight="600">SO(10)</text>
+<text x="52" y="85" fill="var(--dim)" font-size="17" text-anchor="start" font-weight="400">Rotations in ten dimensions</text>
+<text x="655" y="69" fill="var(--ink)" font-size="25" text-anchor="end" font-weight="600">45</text>
+<path d="M95.00,107.00 95.00,132.00" fill="none" stroke="var(--dim)" stroke-width="3" stroke-dasharray="none"/>
+<path d="M89.78,121.19 95.00,132.00 100.22,121.19" fill="none" stroke="var(--dim)" stroke-width="3" stroke-dasharray="none"/>
+<rect x="26" y="137" width="668" height="80" rx="7" fill="var(--paper)"/>
+<text x="52" y="172" fill="var(--green)" font-size="24" text-anchor="start" font-weight="600">SU(5)</text>
+<text x="52" y="200" fill="var(--dim)" font-size="17" text-anchor="start" font-weight="400">Special unitary transformations</text>
+<text x="655" y="184" fill="var(--ink)" font-size="25" text-anchor="end" font-weight="600">24</text>
+<path d="M95.00,222.00 95.00,247.00" fill="none" stroke="var(--dim)" stroke-width="3" stroke-dasharray="none"/>
+<path d="M89.78,236.19 95.00,247.00 100.22,236.19" fill="none" stroke="var(--dim)" stroke-width="3" stroke-dasharray="none"/>
+<rect x="26" y="252" width="668" height="80" rx="7" fill="var(--paper)"/>
+<text x="52" y="287" fill="var(--red)" font-size="24" text-anchor="start" font-weight="600">SU(3) × SU(2) × U(1)</text>
+<text x="52" y="315" fill="var(--dim)" font-size="17" text-anchor="start" font-weight="400">Color, weak isospin and hypercharge</text>
+<text x="655" y="299" fill="var(--ink)" font-size="25" text-anchor="end" font-weight="600">8 + 3 + 1</text>
+<text x="656" y="358" fill="var(--dim)" font-size="16" text-anchor="end" font-weight="400">Independent generators</text>
+</svg>
