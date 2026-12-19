@@ -27,19 +27,17 @@ const [bg,ink]=colors[id] || ['#e1ebff','#244bc3'];
   stroke="currentColor"
   stroke-width="1.5">
 {id==='contrast' ?
-  <g stroke="none">
-    <rect x="17" y="6" width="126" height="88" rx="3" fill="white"/>
-    <path d="M17 9q0-3 3-3h120q3 0 3 3v15H17Z" fill="currentColor"/>
-    <text x="29" y="18.5" font-family="sans-serif" font-size="10" font-weight="bold" fill="white">Contrast</text>
-    {[112,121,130].map(x=><circle cx={x} cy="15" r="1.7" fill="white"/>)}
-    <path d="M29 32h59" stroke="currentColor" stroke-width="4"/>
-    <path d="M29 39H131V77H29Z" fill="#ffb38d"/>
-    <circle cx="102" cy="52" r="9" fill="#fff5c3"/>
-    <path fill="#d67072" d="M29 61Q47 67 72 56T131 60V77H29Z"/>
-    <path fill="#995578" d="M29 63Q52 49 83 63T131 57V77H29Z"/>
-    <path fill="#454775" d="M29 64Q46 60 72 68T131 61V77H29Z"/>
-    <path fill="#21335b" d="M29 73Q55 77 80 68T131 75V77H29Z"/>
-    <rect x="29" y="82" width="22" height="6" rx="1.5" fill="#46f"/>
+  <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect width="160" height="100" fill="#e7efff"/>
+    <rect x="14" y="9" width="132" height="82" rx="5" fill="white" stroke="#c7d4ee" stroke-width="2"/>
+    <path d="M14 14Q14 9 19 9H141Q146 9 146 14V28H14Z" fill="#282d49"/>
+    <path d="M24 19H61M117 19H119M126 19H128M135 19H137" stroke="white" stroke-width="4"/>
+    <path d="M24 36H136V75H24Z" fill="#ffbd89"/>
+    <circle cx="105" cy="50" r="10" fill="#fff4ba"/>
+    <path d="M24 65 53 43 90 70 127 48 136 51V75H24Z" fill="#d16b74"/>
+    <path d="M24 57Q42 55 78 68L99 55 136 68V75H24Z" fill="#814f89"/>
+    <path d="M24 74Q57 54 88 67T136 61V75H24Z" fill="#303568"/>
+    <path d="M25 83H90" stroke="#6b7896" stroke-width="3.5"/>
   </g> :
 id==='zenreader' ?
   <g stroke="none">
@@ -186,31 +184,22 @@ id==='least-squares' ?
       </g>)}
   </g> :
 id==='sudoku' ?
-  <g transform="translate(35 5)">
-    <rect width="90" height="90"
-      fill="white" stroke="none"/>
-    <g fill="#e1eaff" stroke="none">
-      <rect x="30" y="30" width="30" height="30"/>
-      <rect x="40" width="10" height="90"/>
-      <rect y="40" width="90" height="10"/>
-    </g>
-    <rect x="40" y="40" width="10" height="10"
-      fill="#365fc4" stroke="none"/>
-    {series(10,i=>
-      <path d={`M${10*i} 0v90M0 ${10*i}h90`}
-        stroke-width={i%3===0?1.55:.5}
-        opacity={i%3===0?1:.45}/>
+  <g transform="translate(10 0)" color="#224eac" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-10" width="160" height="100" fill="#e7efff" stroke="none"/>
+    <rect width="140" height="100" fill="white" stroke="none"/>
+    <path d="M0 40H140V60H0Z M60 0H80V100H60Z" fill="#c2dbff" stroke="none"/>
+    <rect x="60" y="40" width="20" height="20" fill="currentColor"/>
+    {series(8, i =>
+      <path d={`M${20*i} 0v100`} stroke-width={i%3 === 2 ? 3 : 1} opacity={i%3 === 2 ? 1 : .5}/>
     )}
-    <g fill="currentColor" stroke="none"
-      font-family="sans-serif" font-weight="bold"
-      font-size="8.5" text-anchor="middle">
-      {[...puzzle].map((n,i)=>n!=='0' &&
-        <text x={5+i%9*10}
-          y={8+Math.floor(i/9)*10}
-          fill={i===40?'white':'currentColor'}>
-          {n}
-        </text>
-      )}
+    <path d="M0 20H140M0 80H140"/>
+    <path d="M0 40H140M0 60H140" stroke-width="1" opacity=".5"/>
+    <g stroke="none" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">
+      {series(35, i => {
+        const col = i%7, row = Math.floor(i/7);
+        const n = puzzle[(row+2)*9 + col+1];
+        return n !== '0' && <text x={10+col*20} y={16+row*20} fill={i === 17 ? 'white' : 'currentColor'}>{n}</text>;
+      })}
     </g>
   </g> :
   series(13,i=><ellipse cx="80" cy="50" rx="43" ry="17" transform={`rotate(${i*180/13} 80 50)`} stroke-width="1"/>)
