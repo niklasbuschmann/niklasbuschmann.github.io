@@ -4,7 +4,13 @@ pubDate: 2026-09-01
 description: The bound shows how Fisher information limits the precision of (joint) parameter estimates.
 ---
 
-The multivariate [Cramér-Rao bound](https://en.wikipedia.org/wiki/Cram%C3%A9r%E2%80%93Rao_bound) can be proven by the fact that the mean $\langle\partial_{\boldsymbol{\theta}} \ln \mathbb{P}\rangle=\partial_{\boldsymbol{\theta}} (1)$ vanishes and that any covariance matrix is positive semi-definite $\Sigma \equiv \mathrm{Cov}(\mathbf X, \mathbf X) \succeq 0$.
+How accurately can an unknown parameter be estimated from a finite sample? The [Cramér-Rao bound](https://en.wikipedia.org/wiki/Cram%C3%A9r%E2%80%93Rao_bound) provides a lower limit on the variance of an estimator:
+
+$$
+  \mathbf I(\boldsymbol\theta) \succeq \partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle^\intercal\boldsymbol{\Sigma}^{-1}\partial_{\boldsymbol{\theta}}\langle\mathbf X\rangle
+$$
+
+The multivariate case can be proven by the fact that the mean $\langle\partial_{\boldsymbol{\theta}} \ln \mathbb{P}\rangle=\partial_{\boldsymbol{\theta}} (1)$ vanishes and that any covariance matrix is positive semi-definite $\Sigma \equiv \mathrm{Cov}(\mathbf X, \mathbf X) \succeq 0$.
 
 From this follows the positive semi-definiteness of the following matrix, where $\delta \mathbf X \equiv \mathbf X - \langle \mathbf X \rangle$:
 
