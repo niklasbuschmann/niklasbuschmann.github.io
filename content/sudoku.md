@@ -27,67 +27,43 @@ def solve(board):
 <style>
 .game {
     --accent: light-dark(#284ec7, #a4c4ff);
-    --line: 1px solid light-dark(#adb5c4, #677085);
-    --box: 2px solid light-dark(#30384a, #d6dbea);
+    --line: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    --box: 2px solid currentColor;
     max-width: 25rem;
-
-    table { width: 100%; table-layout: fixed; border-collapse: collapse; border: var(--box) }
+    table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; border: var(--box) }
     td { padding: 0; border: var(--line) }
     td:nth-child(3n) { border-right: var(--box) }
     tr:nth-child(3n) td { border-bottom: var(--box) }
-
-    button {
-        padding: 0; border: 0; background: transparent;
-        color: var(--accent); cursor: pointer;
-        font: inherit; font-variant-numeric: tabular-nums;
-    }
-
-    td button {
-        display: block; width: 100%; aspect-ratio: 1;
-        font-size: clamp(1.125rem, 5vw, 1.5rem);
-    }
-
+    button { padding: 0; border: 0; background: transparent; color: var(--accent); cursor: pointer; font: inherit; font-variant-numeric: tabular-nums;}
+    td button { display: block; width: 100%; aspect-ratio: 1; font-size: clamp(1.125rem, 5vw, 1.5rem) }
     .given { color: inherit; font-weight: bold }
-
-    #buttons { display: flex; gap: .25rem; margin-top: 1rem }
-    #buttons button {
-        flex: 1; min-height: 2.75rem; font-size: 1.125rem;
-        border: var(--line); border-radius: .3rem;
-    }
-
-    #buttons button:hover { border-color: var(--accent) }
-    button:hover, .match { background: light-dark(#e8efff, #323f60) }
-    button[aria-current] { background: light-dark(#cfdeff, #40547e) }
-    [aria-current], #buttons .match { outline: 2px solid var(--accent); outline-offset: -2px }
+    .pad { display: flex; gap: .25rem; margin-top: 1rem }
+    .pad button { flex: 1; min-height: 2.75rem; font-size: 1.125rem; border: var(--line); border-radius: .3rem }
+    button:hover, .match { background: color-mix(in srgb, var(--accent) 14%, transparent); border-color: var(--accent) }
+    button.active { background: color-mix(in srgb, var(--accent) 26%, transparent) }
+    .active, .pad .match { outline: 2px solid var(--accent); outline-offset: -2px }
 }
 </style>
 
-<main class="game">
-    <table id="sudoku" aria-label="Sudoku"></table>
-    <div id="buttons" role="group" aria-label="Enter a digit"></div>
-</main>
+<main class="game"><table></table><div class="pad"></div></main>
 
 <script type="module">
 const puzzle = '800000000003600000070090200050007000000045700000100030001000068008500010090000400';
+const [game, grid, pad] = document.querySelectorAll('.game, table, .pad');
 
-sudoku.innerHTML = puzzle.replace(/.{9}/g, r =>
-    `<tr>${r.replace(/\d/g, n => `<td><button class="${+n ? 'given' : ''}">${+n || ''}</button></td>`)}</tr>`);
-
-buttons.innerHTML = '123456789'.replace(/\d/g, '<button>$&</button>');
+grid.innerHTML = puzzle.replace(/.{9}/g, r =>
+    `<tr>${r.replace(/\d/g, n => `<td><button${+n ? ' class="given"' : ''}>${+n || ''}</button></td>`)}</tr>`);
+pad.innerHTML = '123456789'.replace(/\d/g, '<button>$&</button>');
 
 let cell;
-const play = ({target: t, key}) => {
-    if (!key) t.closest('#buttons') ? key = t.textContent : cell = t.closest('#sudoku button');
-
-    if (cell && !cell.matches('.given') && /^(\d|Delete|Backspace)$/.test(key))
-        cell.textContent = +key && key !== cell.textContent ? key : '';
-
-    for (const b of document.querySelectorAll('.game button')) {
-        b.ariaCurrent = b === cell ? 'true' : null;
+game.onclick = ({target: t}) => {
+    if (pad.contains(t) && cell && !cell.matches('.given'))
+        cell.textContent = t.textContent === cell.textContent ? '' : t.textContent;
+    else if (t.closest('td button'))
+        cell = t.closest('td button');
+    for (const b of game.querySelectorAll('button')) {
+        b.classList.toggle('active', b === cell);
         b.classList.toggle('match', !!cell?.textContent && b.textContent === cell.textContent);
     }
 };
-
-sudoku.onfocusin = document.onclick = play;
-document.querySelector('.game').onkeydown = e => !e.ctrlKey && !e.metaKey && !e.altKey && play(e);
 </script>
