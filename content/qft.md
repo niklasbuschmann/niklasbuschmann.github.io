@@ -308,7 +308,7 @@ $$
 Applying $i\hbar\partial_t+e\Phi+mc^2$ to both sides and discarding terms of order $c^{-1}$ and $c^{-2}$ yields the **Pauli equation**:
 
 $$
-  2mc^2\left(i\hbar\partial_t+e\Phi+\frac{(\boldsymbol\sigma\cdot(\mathbf p+e\mathbf A))^2}{2m}\right)\psi=0
+  2mc^2\left(i\hbar\partial_t+e\Phi-\frac{(\boldsymbol\sigma\cdot(\mathbf p+e\mathbf A))^2}{2m}\right)\psi=0
 $$
 
 ## Electrons and photons
