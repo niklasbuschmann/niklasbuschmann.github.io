@@ -376,12 +376,7 @@ This correction is called the **electron self-energy** contribution. The photon 
 
 ![Representative Wick pairings. A separate vacuum loop, a one-photon tadpole and the electron self-energy. Straight arrows denote electron propagators and wavy lines denote photon propagators.](/quantum-pairings.svg)
 
-<details>
-<summary>All fourth order diagrams</summary>
-
 ![Representative Wick pairings. A separate vacuum loop, a one-photon tadpole and the electron self-energy. Straight arrows denote electron propagators and wavy lines denote photon propagators.](/electron-fourth-all.svg)
-
-</details>
 
 ## Schrödinger equation
 
