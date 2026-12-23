@@ -102,26 +102,26 @@ $$
 
 Here $p(S_T)$ is the probability density of $S_T$.
 
-Let $\mu_{\rm ex}$ describe the expected growth of the stock in excess of the risk-free rate. It is not the same as the drift $\mu$ from before. We choose the distributions as follows:
+Let $\tilde\mu$ describe the expected growth of the stock in excess of the risk-free rate. It is not the same as the drift $\mu$ from before. We choose the distributions as follows:
 
-- **Normal:** $S_T$ has the expectation value $F+\mu_{\rm ex}\tau$ and the standard deviation $\Sigma$.
-- **Log-normal:** $S_T$ has the expectation value $e^{\mu_{\rm ex}\tau}F$ and $\ln S_T$ has the standard deviation $\sqrt{\tau}\sigma$.
+- **Normal:** $S_T$ has the expectation value $F+\tilde\mu\tau$ and the standard deviation $\Sigma$.
+- **Log-normal:** $S_T$ has the expectation value $e^{\tilde\mu\tau}F$ and $\ln S_T$ has the standard deviation $\sqrt{\tau}\sigma$.
 
 With $\tau$, $F$, $K$, $\Sigma$, $\phi$ and $\Phi_\pm$ defined as above, the result is:
 
 $$
   e^{r\tau}V  = \begin{cases}
-    (F-K+\mu_{\rm ex}\tau)\Phi_\pm\left(\frac{F-K+\mu_{\rm ex}\tau}{\Sigma}\right)+\Sigma\,\phi\left(\frac{F-K+\mu_{\rm ex}\tau}{\Sigma}\right) & \quad\text{Normal}\\
-    e^{\mu_{\rm ex}\tau}F \Phi_\pm\left(\frac{\ln\left(\frac{F}{K}\right)+\mu_{\rm ex}\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \Phi_\pm\left(\frac{\ln\left(\frac{F}{K}\right)+\mu_{\rm ex}\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) & \quad\text{Log-Normal}
+    (F-K+\tilde\mu\tau)\Phi_\pm\left(\frac{F-K+\tilde\mu\tau}{\Sigma}\right)+\Sigma\,\phi\left(\frac{F-K+\tilde\mu\tau}{\Sigma}\right) & \quad\text{Normal}\\
+    e^{\tilde\mu\tau}F \Phi_\pm\left(\frac{\ln\left(\frac{F}{K}\right)+\tilde\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \Phi_\pm\left(\frac{\ln\left(\frac{F}{K}\right)+\tilde\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) & \quad\text{Log-Normal}
   \end{cases}
 $$
 
-One can see that the solutions to the Bachelier and Black-Scholes equation are exactly the expectation value of the option when using $\mu_{\rm ex} = 0$ instead of the actual value of $\mu_{\rm ex}$. This is what is meant when one states that the value of the option equals the discounted expectation value under a risk-neutral measure.
+One can see that the solutions to the Bachelier and Black-Scholes equation are exactly the expectation value of the option when using $\tilde\mu = 0$ instead of the actual value of $\tilde\mu$. This is what is meant when one states that the value of the option equals the discounted expectation value under a risk-neutral measure.
 
 <details>
 <summary>Derivation of the expectation values</summary>
 
-For the **normal distribution** we substitute $x=\frac{S_T-F-\mu_{\rm ex}\tau}{\Sigma}$ and integrate by parts. As the antiderivative of $\phi(x)$ we choose $-\Phi_\pm(-x)$, since it vanishes for $x\to\pm\infty$:
+For the **normal distribution** we substitute $x=\frac{S_T-F-\tilde\mu\tau}{\Sigma}$ and integrate by parts. As the antiderivative of $\phi(x)$ we choose $-\Phi_\pm(-x)$, since it vanishes for $x\to\pm\infty$:
 
 >
 > $$
@@ -130,7 +130,7 @@ For the **normal distribution** we substitute $x=\frac{S_T-F-\mu_{\rm ex}\tau}{\
 >   &= \int_K^{\pm\infty} (S_T-K)\,\phi(x)\, \frac{\mathrm{d}S_T}{\Sigma} \\
 >   &= \Big[-(S_T-K)\Phi_\pm(-x)\Big]_{S_T=K}^{\pm\infty} + \int_K^{\pm\infty} \Phi_\pm(-x)\, \mathrm{d}S_T \\
 >   &= 0+\Sigma\Big[x\,\Phi_\pm(-x)-\phi(x)\Big]_{S_T=K}^{\pm\infty} \\
->   &= (F-K+\mu_{\rm ex}\tau)\Phi_\pm\left(\frac{F-K+\mu_{\rm ex}\tau}{\Sigma}\right)+\Sigma\,\phi\left(\frac{F-K+\mu_{\rm ex}\tau}{\Sigma}\right)
+>   &= (F-K+\tilde\mu\tau)\Phi_\pm\left(\frac{F-K+\tilde\mu\tau}{\Sigma}\right)+\Sigma\,\phi\left(\frac{F-K+\tilde\mu\tau}{\Sigma}\right)
 > \end{aligned}
 > $$
 >
@@ -141,9 +141,9 @@ For the **log-normal distribution** we substitute $u=\ln S_T$ and complete the s
 > $$
 > \begin{aligned}
 >    e^{r\tau}V
->    &= \int_{\ln K}^{\pm\infty} (e^u-K)\,\phi\left(\frac{u-\ln F-\mu_{\rm ex}\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}u}{\sqrt{\tau}\sigma} \\
->    &= e^{\mu_{\rm ex}\tau}F\int_{\ln K}^{\pm\infty} \phi\left(\frac{u-\ln F-\mu_{\rm ex}\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}u}{\sqrt{\tau}\sigma} - K\int_{\ln K}^{\pm\infty} \phi\left(\frac{u-\ln F-\mu_{\rm ex}\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)\frac{\mathrm{d}u}{\sqrt{\tau}\sigma}  \\
->    &= e^{\mu_{\rm ex}\tau}F \Phi_\pm\left(\frac{\ln\left(\frac{F}{K}\right)+\mu_{\rm ex}\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \Phi_\pm\left(\frac{\ln\left(\frac{F}{K}\right)+\mu_{\rm ex}\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
+>    &= \int_{\ln K}^{\pm\infty} (e^u-K)\,\phi\left(\frac{u-\ln F-\tilde\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}u}{\sqrt{\tau}\sigma} \\
+>    &= e^{\tilde\mu\tau}F\int_{\ln K}^{\pm\infty} \phi\left(\frac{u-\ln F-\tilde\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}u}{\sqrt{\tau}\sigma} - K\int_{\ln K}^{\pm\infty} \phi\left(\frac{u-\ln F-\tilde\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)\frac{\mathrm{d}u}{\sqrt{\tau}\sigma}  \\
+>    &= e^{\tilde\mu\tau}F \Phi_\pm\left(\frac{\ln\left(\frac{F}{K}\right)+\tilde\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \Phi_\pm\left(\frac{\ln\left(\frac{F}{K}\right)+\tilde\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
 > \end{aligned}
 > $$
 >
