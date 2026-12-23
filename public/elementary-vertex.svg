@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="288" viewBox="0 0 600 288" role="img" aria-labelledby="title desc">
+  <title id="title">Elementary QED vertex</title>
+  <desc id="desc">An electron line points from Y through the interaction point x₁ to X. A wavy photon line connects x₁ to Z.</desc>
+  <rect width="600" height="288" fill="#222532"/>
+  <g fill="#edf2ff">
+    <path d="M92 218 L300 164 L508 218" stroke="#edf2ff" stroke-width="3" fill="none"/>
+    <path d="M-9 -7 L10 0 L-9 7Z" transform="translate(196 191) rotate(-14.55)"/>
+    <path d="M-9 -7 L10 0 L-9 7Z" transform="translate(404 191) rotate(14.55)"/>
+  </g>
+  <path d="M300 164 q-12 -4 0 -8 t0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8 0 -8" fill="none" stroke="#80c6ff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="300" cy="164" r="6" fill="#ffb479"/>
+  <g font-family="DejaVu Serif,serif" font-style="italic" font-size="24" fill="#edf2ff" text-anchor="middle">
+    <text x="74" y="231">Y</text>
+    <text x="526" y="231">X</text>
+    <text x="300" y="38">Z</text>
+    <text x="300" y="201" fill="#ffbe8c">x₁</text>
+  </g>
+</svg>

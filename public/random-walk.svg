@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="799" height="429" viewBox="0 53 799 429" role="img" aria-labelledby="rw-title rw-desc">
+  <title id="rw-title">Eight-step walk and final-position probabilities</title>
+  <desc id="rw-desc">A walker starts at zero and takes eight independent steps. Each interval tau it moves up or down by s, with equal probability. Grey lines show all possible moves. The blue example visits 0, 1, 0, −1, 0, 1, 2, 1 and 2 in units of s. Bars on the right give the binomial probabilities of the final positions. Of the 256 equally likely paths, 56 end at +2s and 70 return to zero.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; fill: #202a35; }
+    .symbol { font-family: Georgia, "Times New Roman", serif; }
+    .symbol { font-style: italic; }
+    .subtitle { font-size: 18px; fill: #485564; }
+    .axis { font-size: 17px; }
+    .tick { font-size: 16px; fill: #526170; font-variant-numeric: tabular-nums; }
+    .key { font-size: 15px; fill: #224fc3; }
+    .grid { stroke: #dee2e2; stroke-width: 1; }
+    .baseline { stroke: #a7b1b8; stroke-width: 1.15; stroke-dasharray: 4 5; }
+    .branch { fill: none; stroke: #aeb9c4; stroke-width: 1.45; }
+    .node { fill: #8594a2; }
+    .state { fill: #d3dae0; }
+    .route { fill: none; stroke: #224fc3; stroke-width: 3.6; stroke-linejoin: round; stroke-linecap: round; }
+    .visited { fill: #224fc3; }
+    .bar { fill: #9cabb8; }
+    .active { fill: #224fc3; }
+    .percent { font-size: 16px; font-variant-numeric: tabular-nums; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #f0eee7; }
+      .subtitle, .tick { fill: #b7c1cc; } .grid { stroke: #303943; }
+      .baseline { stroke: #61707d; } .branch { stroke: #687889; }
+      .state { fill: #465564; } .node, .bar { fill: #a5b2bf; }
+      .visited { fill: #92b7ff; } .route { stroke: #92b7ff; }
+      .active, .key { fill: #92b7ff; }
+    }
+  </style>
+  <text class="subtitle" x="35" y="86">Every <tspan class="symbol">τ</tspan>, the walker independently moves up or down by <tspan class="symbol">s</tspan> with equal probability.</text>
+  <text class="axis" x="35" y="125">Position</text>
+  <path class="route" d="M296 119h26"/><circle class="visited" cx="309" cy="119" r="3.9"/>
+  <text class="key" x="331" y="125">One possible walk</text>
+  <text class="axis" x="548" y="125">Probability after 8 steps</text>
+<path class="grid" d="M72 152H494"/>
+<text class="tick" x="62" y="157" text-anchor="end">+8<tspan class="symbol">s</tspan></text>
+<path class="grid" d="M72 184H494"/>
+<text class="tick" x="62" y="189" text-anchor="end">+6<tspan class="symbol">s</tspan></text>
+<path class="grid" d="M72 216H494"/>
+<text class="tick" x="62" y="221" text-anchor="end">+4<tspan class="symbol">s</tspan></text>
+<path class="grid" d="M72 248H494"/>
+<text class="tick" x="62" y="253" text-anchor="end">+2<tspan class="symbol">s</tspan></text>
+<path class="baseline" d="M72 280H494"/>
+<text class="tick" x="62" y="285" text-anchor="end">0</text>
+<path class="grid" d="M72 312H494"/>
+<text class="tick" x="62" y="317" text-anchor="end">−2<tspan class="symbol">s</tspan></text>
+<path class="grid" d="M72 344H494"/>
+<text class="tick" x="62" y="349" text-anchor="end">−4<tspan class="symbol">s</tspan></text>
+<path class="grid" d="M72 376H494"/>
+<text class="tick" x="62" y="381" text-anchor="end">−6<tspan class="symbol">s</tspan></text>
+<path class="grid" d="M72 408H494"/>
+<text class="tick" x="62" y="413" text-anchor="end">−8<tspan class="symbol">s</tspan></text>
+<path class="branch" d="M78 280L130 296 M78 280L130 264 M130 296L182 312 M130 296L182 280 M130 264L182 280 M130 264L182 248 M182 312L234 328 M182 312L234 296 M182 280L234 296 M182 280L234 264 M182 248L234 264 M182 248L234 232 M234 328L286 344 M234 328L286 312 M234 296L286 312 M234 296L286 280 M234 264L286 280 M234 264L286 248 M234 232L286 248 M234 232L286 216 M286 344L338 360 M286 344L338 328 M286 312L338 328 M286 312L338 296 M286 280L338 296 M286 280L338 264 M286 248L338 264 M286 248L338 232 M286 216L338 232 M286 216L338 200 M338 360L390 376 M338 360L390 344 M338 328L390 344 M338 328L390 312 M338 296L390 312 M338 296L390 280 M338 264L390 280 M338 264L390 248 M338 232L390 248 M338 232L390 216 M338 200L390 216 M338 200L390 184 M390 376L442 392 M390 376L442 360 M390 344L442 360 M390 344L442 328 M390 312L442 328 M390 312L442 296 M390 280L442 296 M390 280L442 264 M390 248L442 264 M390 248L442 232 M390 216L442 232 M390 216L442 200 M390 184L442 200 M390 184L442 168 M442 392L494 408 M442 392L494 376 M442 360L494 376 M442 360L494 344 M442 328L494 344 M442 328L494 312 M442 296L494 312 M442 296L494 280 M442 264L494 280 M442 264L494 248 M442 232L494 248 M442 232L494 216 M442 200L494 216 M442 200L494 184 M442 168L494 184 M442 168L494 152"/>
+<circle class="node" cx="78" cy="280" r="2.25"/>
+<circle class="node" cx="130" cy="296" r="2.25"/>
+<circle class="node" cx="130" cy="264" r="2.25"/>
+<circle class="node" cx="182" cy="312" r="2.25"/>
+<circle class="node" cx="182" cy="280" r="2.25"/>
+<circle class="node" cx="182" cy="248" r="2.25"/>
+<circle class="node" cx="234" cy="328" r="2.25"/>
+<circle class="node" cx="234" cy="296" r="2.25"/>
+<circle class="node" cx="234" cy="264" r="2.25"/>
+<circle class="node" cx="234" cy="232" r="2.25"/>
+<circle class="node" cx="286" cy="344" r="2.25"/>
+<circle class="node" cx="286" cy="312" r="2.25"/>
+<circle class="node" cx="286" cy="280" r="2.25"/>
+<circle class="node" cx="286" cy="248" r="2.25"/>
+<circle class="node" cx="286" cy="216" r="2.25"/>
+<circle class="node" cx="338" cy="360" r="2.25"/>
+<circle class="node" cx="338" cy="328" r="2.25"/>
+<circle class="node" cx="338" cy="296" r="2.25"/>
+<circle class="node" cx="338" cy="264" r="2.25"/>
+<circle class="node" cx="338" cy="232" r="2.25"/>
+<circle class="node" cx="338" cy="200" r="2.25"/>
+<circle class="node" cx="390" cy="376" r="2.25"/>
+<circle class="node" cx="390" cy="344" r="2.25"/>
+<circle class="node" cx="390" cy="312" r="2.25"/>
+<circle class="node" cx="390" cy="280" r="2.25"/>
+<circle class="node" cx="390" cy="248" r="2.25"/>
+<circle class="node" cx="390" cy="216" r="2.25"/>
+<circle class="node" cx="390" cy="184" r="2.25"/>
+<circle class="node" cx="442" cy="392" r="2.25"/>
+<circle class="node" cx="442" cy="360" r="2.25"/>
+<circle class="node" cx="442" cy="328" r="2.25"/>
+<circle class="node" cx="442" cy="296" r="2.25"/>
+<circle class="node" cx="442" cy="264" r="2.25"/>
+<circle class="node" cx="442" cy="232" r="2.25"/>
+<circle class="node" cx="442" cy="200" r="2.25"/>
+<circle class="node" cx="442" cy="168" r="2.25"/>
+<circle class="node" cx="494" cy="408" r="2.25"/>
+<circle class="node" cx="494" cy="376" r="2.25"/>
+<circle class="node" cx="494" cy="344" r="2.25"/>
+<circle class="node" cx="494" cy="312" r="2.25"/>
+<circle class="node" cx="494" cy="280" r="2.25"/>
+<circle class="node" cx="494" cy="248" r="2.25"/>
+<circle class="node" cx="494" cy="216" r="2.25"/>
+<circle class="node" cx="494" cy="184" r="2.25"/>
+<circle class="node" cx="494" cy="152" r="2.25"/>
+<path class="route" d="M78,280 130,264 182,280 234,296 286,280 338,264 390,248 442,264 494,248"/>
+<circle class="visited" cx="78" cy="280" r="5.5"/>
+<circle class="visited" cx="130" cy="264" r="4.1"/>
+<circle class="visited" cx="182" cy="280" r="4.1"/>
+<circle class="visited" cx="234" cy="296" r="4.1"/>
+<circle class="visited" cx="286" cy="280" r="4.1"/>
+<circle class="visited" cx="338" cy="264" r="4.1"/>
+<circle class="visited" cx="390" cy="248" r="4.1"/>
+<circle class="visited" cx="442" cy="264" r="4.1"/>
+<circle class="visited" cx="494" cy="248" r="5.5"/>
+<rect class="bar" x="548" y="147.5" width="2.3000" height="9" rx="1"/>
+<text class="percent" x="764" y="157" text-anchor="end">0.4%</text>
+<rect class="bar" x="548" y="179.5" width="18.4000" height="9" rx="1"/>
+<text class="percent" x="764" y="189" text-anchor="end">3.1%</text>
+<rect class="bar" x="548" y="211.5" width="64.4000" height="9" rx="1"/>
+<text class="percent" x="764" y="221" text-anchor="end">10.9%</text>
+<rect class="active" x="548" y="243.5" width="128.8000" height="9" rx="1"/>
+<text class="percent active" x="764" y="253" text-anchor="end">21.9%</text>
+<rect class="bar" x="548" y="275.5" width="161.0000" height="9" rx="1"/>
+<text class="percent" x="764" y="285" text-anchor="end">27.3%</text>
+<rect class="bar" x="548" y="307.5" width="128.8000" height="9" rx="1"/>
+<text class="percent" x="764" y="317" text-anchor="end">21.9%</text>
+<rect class="bar" x="548" y="339.5" width="64.4000" height="9" rx="1"/>
+<text class="percent" x="764" y="349" text-anchor="end">10.9%</text>
+<rect class="bar" x="548" y="371.5" width="18.4000" height="9" rx="1"/>
+<text class="percent" x="764" y="381" text-anchor="end">3.1%</text>
+<rect class="bar" x="548" y="403.5" width="2.3000" height="9" rx="1"/>
+<text class="percent" x="764" y="413" text-anchor="end">0.4%</text>
+<path class="grid" d="M78 422H494"/>
+<path class="grid" d="M78 422v5"/><text class="tick" text-anchor="middle" x="78" y="447">0</text>
+<path class="grid" d="M130 422v5"/><text class="tick" text-anchor="middle" x="130" y="447"><tspan class="symbol">τ</tspan></text>
+<path class="grid" d="M182 422v5"/><text class="tick" text-anchor="middle" x="182" y="447">2<tspan class="symbol">τ</tspan></text>
+<path class="grid" d="M234 422v5"/><text class="tick" text-anchor="middle" x="234" y="447">3<tspan class="symbol">τ</tspan></text>
+<path class="grid" d="M286 422v5"/><text class="tick" text-anchor="middle" x="286" y="447">4<tspan class="symbol">τ</tspan></text>
+<path class="grid" d="M338 422v5"/><text class="tick" text-anchor="middle" x="338" y="447">5<tspan class="symbol">τ</tspan></text>
+<path class="grid" d="M390 422v5"/><text class="tick" text-anchor="middle" x="390" y="447">6<tspan class="symbol">τ</tspan></text>
+<path class="grid" d="M442 422v5"/><text class="tick" text-anchor="middle" x="442" y="447">7<tspan class="symbol">τ</tspan></text>
+<path class="grid" d="M494 422v5"/><text class="tick" text-anchor="middle" x="494" y="447">8<tspan class="symbol">τ</tspan></text>
+<text class="axis" x="286" y="472" text-anchor="middle">Time</text>
+</svg>

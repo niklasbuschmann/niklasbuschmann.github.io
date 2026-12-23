@@ -1,0 +1,68 @@
+---
+import Base from "contrast-astro/Base.astro";
+import { postIndex } from "contrast-astro/posts";
+import Artwork from "../components/Artwork.astro";
+
+const pages = import.meta.glob("./*.md", { eager: true });
+
+const sections = {
+  Posts: await postIndex(),
+  Projects: Object.values(pages).map(({ frontmatter, url }) => ({
+    ...frontmatter, href: frontmatter.redirect || url
+  })),
+};
+---
+
+<Base>
+  <main>
+    {Object.entries(sections).map(([label, entries]) => (
+      <h1 class="hero">{label}</h1>
+      <hr/>
+      <nav id={label} class="archive">
+        {entries.map(({ id, href, title, description, date, categories }, i) => <>
+          {i > 0 && <hr/>}
+          <article class="entry">
+            <a class="artwork" {href} aria-label={title}><Artwork {id}/></a>
+            <header>
+              {date && <>
+                <strong>{categories}</strong>
+                <time datetime={date.toISOString()}>{date.toLocaleDateString("en-US", { dateStyle: "long" })}</time>
+              </>}
+              <h2><a {href}>{title}</a></h2>
+              <span>{description}</span>
+            </header>
+          </article>
+        </>)}
+      </nav>
+    ))}
+  </main>
+</Base>
+
+<style>
+nav { margin: 2.5em 0; }
+header { display: block; }
+.hero { margin: .5em 0 -.25em }
+.entry { display: flex; gap: .25em 1.5em; margin: -.2em 0; }
+.entry h2 { margin: 0; }
+hr { margin: 1.25em 0; }
+.entry time::before { content: "·"; margin: 0 .5em; font-weight: bold; }
+.entry :global(svg) { display: block; height: min(12vw, 11ch); }
+.artwork { margin-top: .25em; box-shadow: none; height: fit-content; overflow: hidden; border-radius: 5px; flex-shrink: 0; }
+strong, time { font-size: .85em; text-transform: uppercase; letter-spacing: .5px; }
+strong, #Projects a:hover { color: light-dark(#46f, #38f); }
+
+@media (max-width: 20em) {
+  #Posts .artwork { display: none; }
+}
+@media (min-width: 30em) {
+  #Projects { display: flex; gap: 0 2em; }
+  #Projects hr { display: none; }
+  #Projects h2 { margin: .4em 0; }
+  #Projects article { display: flex; flex-direction: column; width: 100%; }
+  #Projects :global(svg) { width: 100%; height: auto; }
+
+  #Posts .artwork :global(svg), #Projects .artwork :global(.preview-window) { transform-origin: center; transition: transform .32s cubic-bezier(.2, .7, .25, 1); }
+  #Posts .artwork:hover :global(svg) { transform: scale(1.055); }
+  #Projects .artwork:hover :global(.preview-window) { transform: translateY(-2px) scale(1.055); }
+}
+</style>

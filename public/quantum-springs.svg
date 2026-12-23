@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 322" role="img" aria-labelledby="title description">
+<title id="title">A string with a spring at every point</title>
+<desc id="description">The blue string is fixed to two walls a distance L apart. Fifteen representative springs connect it to a rigid support above. At the left crest the springs are compressed and at the right trough they are stretched. The arrow shows the displacement ϕ(x,t) from the dashed equilibrium line.</desc>
+<style>
+svg{--ink:#252c35;--soft:#667785;--blue:#2266ad;--red:#bd4a25;--gray:#91a1ac;--teal:#007e76}
+@media(prefers-color-scheme:dark){svg{--ink:#e7edf3;--soft:#bac6d0;--blue:#7eb9ff;--red:#ff9875;--gray:#91a1ac;--teal:#62cfc2}}
+text{font:19px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.math{font:italic 24px Georgia,serif}
+.label{font-size:17px;fill:var(--soft)}
+path,polyline{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<g id="support">
+<path d="M39 28 l13 -13 M52 28 l13 -13 M65 28 l13 -13 M78 28 l13 -13 M91 28 l13 -13 M104 28 l13 -13 M117 28 l13 -13 M130 28 l13 -13 M143 28 l13 -13 M156 28 l13 -13 M169 28 l13 -13 M182 28 l13 -13 M195 28 l13 -13 M208 28 l13 -13 M221 28 l13 -13 M234 28 l13 -13 M247 28 l13 -13 M260 28 l13 -13 M273 28 l13 -13 M286 28 l13 -13 M299 28 l13 -13 M312 28 l13 -13 M325 28 l13 -13 M338 28 l13 -13 M351 28 l13 -13 M364 28 l13 -13 M377 28 l13 -13 M390 28 l13 -13 M403 28 l13 -13 M416 28 l13 -13 M429 28 l13 -13 M442 28 l13 -13 M455 28 l13 -13 M468 28 l13 -13 M481 28 l13 -13 M494 28 l13 -13 M507 28 l13 -13 M520 28 l13 -13 M533 28 l13 -13 M546 28 l13 -13 M559 28 l13 -13 M572 28 l13 -13 M585 28 l13 -13 M598 28 l13 -13 M611 28 l13 -13 M624 28 l13 -13 M637 28 l13 -13 M650 28 l13 -13 M663 28 l13 -13 M676 28 l13 -13 M689 28 l13 -13 M702 28 l13 -13" style="stroke:var(--gray);stroke-width:1.45;opacity:1"/>
+<path d="M50 30 l-16 14 M50 43 l-16 14 M50 56 l-16 14 M50 69 l-16 14 M50 82 l-16 14 M50 95 l-16 14 M50 108 l-16 14 M50 121 l-16 14 M50 134 l-16 14 M50 147 l-16 14 M50 160 l-16 14 M50 173 l-16 14 M50 186 l-16 14 M50 199 l-16 14 M50 212 l-16 14 M50 225 l-16 14" style="stroke:var(--gray);stroke-width:1.5;opacity:1"/>
+<path d="M710 30 l16 14 M710 43 l16 14 M710 56 l16 14 M710 69 l16 14 M710 82 l16 14 M710 95 l16 14 M710 108 l16 14 M710 121 l16 14 M710 134 l16 14 M710 147 l16 14 M710 160 l16 14 M710 173 l16 14 M710 186 l16 14 M710 199 l16 14 M710 212 l16 14 M710 225 l16 14" style="stroke:var(--gray);stroke-width:1.5;opacity:1"/>
+<path d="M50 246 V29 H710 V246" style="stroke:var(--ink);stroke-width:3.3;opacity:1"/>
+</g>
+<g id="equilibrium">
+<path d="M50 170 H710" style="stroke:var(--gray);stroke-width:1.9;opacity:1;stroke-dasharray:7 7"/>
+</g>
+<g id="springs">
+<path d="M91.25,29.00 V39 L83.15,42.94L99.35,50.82L83.15,58.71L99.35,66.59L83.15,74.47L99.35,82.36L83.15,90.24L99.35,98.12L83.15,106.00L99.35,113.89L83.15,121.77L99.35,129.65L91.25,133.59V143.59" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="91.25" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M132.50,29.00 V39 L124.40,42.01L140.60,48.03L124.40,54.04L140.60,60.06L124.40,66.08L140.60,72.10L124.40,78.11L140.60,84.13L124.40,90.15L140.60,96.17L124.40,102.18L140.60,108.20L132.50,111.21V121.21" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="132.50" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M173.75,29.00 V39 L165.65,41.39L181.85,46.16L165.65,50.93L181.85,55.70L165.65,60.47L181.85,65.24L165.65,70.01L181.85,74.78L165.65,79.55L181.85,84.32L165.65,89.10L181.85,93.87L173.75,96.25V106.25" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="173.75" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M215.00,29.00 V39 L206.90,41.17L223.10,45.50L206.90,49.83L223.10,54.17L206.90,58.50L223.10,62.83L206.90,67.17L223.10,71.50L206.90,75.83L223.10,80.17L206.90,84.50L223.10,88.83L215.00,91.00V101.00" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="215.00" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M256.25,29.00 V39 L248.15,41.39L264.35,46.16L248.15,50.93L264.35,55.70L248.15,60.47L264.35,65.24L248.15,70.01L264.35,74.78L248.15,79.55L264.35,84.32L248.15,89.10L264.35,93.87L256.25,96.25V106.25" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="256.25" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M297.50,29.00 V39 L289.40,42.01L305.60,48.03L289.40,54.04L305.60,60.06L289.40,66.08L305.60,72.10L289.40,78.11L305.60,84.13L289.40,90.15L305.60,96.17L289.40,102.18L305.60,108.20L297.50,111.21V121.21" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="297.50" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M338.75,29.00 V39 L330.65,42.94L346.85,50.82L330.65,58.71L346.85,66.59L330.65,74.47L346.85,82.36L330.65,90.24L346.85,98.12L330.65,106.00L346.85,113.89L330.65,121.77L346.85,129.65L338.75,133.59V143.59" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="338.75" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M380.00,29.00 V39 L371.90,44.04L388.10,54.12L371.90,64.21L388.10,74.29L371.90,84.38L388.10,94.46L371.90,104.54L388.10,114.62L371.90,124.71L388.10,134.79L371.90,144.88L388.10,154.96L380.00,160.00V170.00" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="380.00" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M421.25,29.00 V39 L413.15,45.14L429.35,57.43L413.15,69.71L429.35,81.99L413.15,94.28L429.35,106.56L413.15,118.84L429.35,131.13L413.15,143.41L429.35,155.70L413.15,167.98L429.35,180.26L421.25,186.41V196.41" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="421.25" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M462.50,29.00 V39 L454.40,46.07L470.60,60.22L454.40,74.37L470.60,88.52L454.40,102.67L470.60,116.82L454.40,130.97L470.60,145.12L454.40,159.27L470.60,173.42L454.40,187.57L470.60,201.72L462.50,208.79V218.79" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="462.50" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M503.75,29.00 V39 L495.65,46.70L511.85,62.09L495.65,77.49L511.85,92.88L495.65,108.28L511.85,123.68L495.65,139.07L511.85,154.47L495.65,169.86L511.85,185.26L495.65,200.65L511.85,216.05L503.75,223.75V233.75" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="503.75" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M545.00,29.00 V39 L536.90,46.92L553.10,62.75L536.90,78.58L553.10,94.42L536.90,110.25L553.10,126.08L536.90,141.92L553.10,157.75L536.90,173.58L553.10,189.42L536.90,205.25L553.10,221.08L545.00,229.00V239.00" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="545.00" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M586.25,29.00 V39 L578.15,46.70L594.35,62.09L578.15,77.49L594.35,92.88L578.15,108.28L594.35,123.68L578.15,139.07L594.35,154.47L578.15,169.86L594.35,185.26L578.15,200.65L594.35,216.05L586.25,223.75V233.75" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="586.25" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M627.50,29.00 V39 L619.40,46.07L635.60,60.22L619.40,74.37L635.60,88.52L619.40,102.67L635.60,116.82L619.40,130.97L635.60,145.12L619.40,159.27L635.60,173.42L619.40,187.57L635.60,201.72L627.50,208.79V218.79" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="627.50" cy="29.00" r="3" fill="var(--ink)"/>
+<path d="M668.75,29.00 V39 L660.65,45.14L676.85,57.43L660.65,69.71L676.85,81.99L660.65,94.28L676.85,106.56L660.65,118.84L676.85,131.13L660.65,143.41L676.85,155.70L660.65,167.98L676.85,180.26L668.75,186.41V196.41" style="stroke:var(--soft);stroke-width:1.8;opacity:1"/>
+<circle cx="668.75" cy="29.00" r="3" fill="var(--ink)"/>
+</g>
+<g id="string">
+<path d="M50.00,170.00C63.75,160.97 77.50,151.94 91.25,143.59C105.00,135.25 118.75,127.60 132.50,121.21C146.25,114.82 160.00,109.71 173.75,106.25C187.50,102.80 201.25,101.00 215.00,101.00C228.75,101.00 242.50,102.80 256.25,106.25C270.00,109.71 283.75,114.82 297.50,121.21C311.25,127.60 325.00,135.25 338.75,143.59C352.50,151.94 366.25,160.97 380.00,170.00C393.75,179.03 407.50,188.06 421.25,196.41C435.00,204.75 448.75,212.40 462.50,218.79C476.25,225.18 490.00,230.29 503.75,233.75C517.50,237.20 531.25,239.00 545.00,239.00C558.75,239.00 572.50,237.20 586.25,233.75C600.00,230.29 613.75,225.18 627.50,218.79C641.25,212.40 655.00,204.75 668.75,196.41C682.50,188.06 696.25,179.03 710.00,170.00" style="stroke:var(--blue);stroke-width:3.9;opacity:1"/>
+<circle cx="91.25" cy="143.59" r="4.3" fill="var(--blue)"/>
+<circle cx="132.50" cy="121.21" r="4.3" fill="var(--blue)"/>
+<circle cx="173.75" cy="106.25" r="4.3" fill="var(--blue)"/>
+<circle cx="215.00" cy="101.00" r="4.3" fill="var(--blue)"/>
+<circle cx="256.25" cy="106.25" r="4.3" fill="var(--blue)"/>
+<circle cx="297.50" cy="121.21" r="4.3" fill="var(--blue)"/>
+<circle cx="338.75" cy="143.59" r="4.3" fill="var(--blue)"/>
+<circle cx="380.00" cy="170.00" r="4.3" fill="var(--blue)"/>
+<circle cx="421.25" cy="196.41" r="4.3" fill="var(--blue)"/>
+<circle cx="462.50" cy="218.79" r="4.3" fill="var(--blue)"/>
+<circle cx="503.75" cy="233.75" r="4.3" fill="var(--blue)"/>
+<circle cx="545.00" cy="239.00" r="4.3" fill="var(--blue)"/>
+<circle cx="586.25" cy="233.75" r="4.3" fill="var(--blue)"/>
+<circle cx="627.50" cy="218.79" r="4.3" fill="var(--blue)"/>
+<circle cx="668.75" cy="196.41" r="4.3" fill="var(--blue)"/>
+<circle cx="50.00" cy="170.00" r="6.1" fill="var(--ink)"/>
+<circle cx="710.00" cy="170.00" r="6.1" fill="var(--ink)"/>
+</g>
+<g id="displacement">
+<path d="M215.0 109 V167 M210.0 118 l5 -9 5 9 M210.0 158 l5 9 5 -9" style="stroke:var(--red);stroke-width:2.2;opacity:1"/>
+<text x="273.0" y="149" class="math" style="fill:var(--red)">ϕ(x, t)</text>
+</g>
+<g id="length">
+<path d="M50 260 V299 M710 260 V299 M50 283 H352 M408 283 H710" style="stroke:var(--soft);stroke-width:1.45;opacity:1"/>
+<path d="M60 279 l-10 4 10 4 M700 279 l10 4 -10 4" style="stroke:var(--soft);stroke-width:1.7;opacity:1"/>
+<text x="380" y="291" class="math" style="fill:var(--ink)">L</text>
+</g>
+</svg>
