@@ -7,7 +7,7 @@ description: Derivation of the Bachelier and Black–Scholes pricing equations f
 
 When writing an option, the market maker will hedge his exposure by buying stock of the amount equal to the first derivative of the option with respect to the underlying $\frac{\partial V}{\partial S}$. When $S$ changes by some amount, the change in price of the option will be compensated up to first order by the change of $S$.
 
-However, the option price is convex in regard to the stock price, thus the amount of stock held $\frac{\partial V}{\partial S}$ decreases when $S$ decreases and increases when $S$ increases. In other words: the market maker always buys high and sells low, making volatility costly for him. To compensate for this, an option will lose value over time, compensating for the volatility experienced during that time, and leaving the market maker with the risk-free return when averaged over small time steps.
+However, the option price is convex in regard to the stock price, thus the amount of stock held $\frac{\partial V}{\partial S}$ decreases when $S$ decreases and increases when $S$ increases. In other words: the market maker always buys high and sells low, making volatility costly for him. To compensate for this, an option will lose value over time, compensating for the volatility experienced during that time, and leaving the market maker with the risk-free return when averaged over many small time steps.
 
 The famous [Black-Scholes equation](https://en.wikipedia.org/wiki/Black–Scholes_equation) quantifies this relationship between the time evolution of the option price and its second derivative with respect to $S$, allowing one to calculate the time premium for a given expected volatility.
 
@@ -23,7 +23,7 @@ Taking the limit $\tau \to 0$ while keeping $\mu$ and $\sigma^2$ constant result
 
 ### Itô's lemma
 
-If one now assumes, that the price of a stock is governed by such a Brownian motion, and the option price $V(S, t)$ depends only on the stock price $S$ and time $t$, with the other parameters $\mu, \sigma, r$ assumed to be constant, then one can look at the change $\Delta V(S, t)$ after the time $\Delta t$ by using the Taylor expansion of $V$:
+If one now assumes that the price of a stock is governed by such a Brownian motion, and the option price $V(S, t)$ depends only on the stock price $S$ and time $t$, with the other parameters $\mu, \sigma, r$ assumed to be constant, then one can look at the change $\Delta V(S, t)$ after the time $\Delta t$ by using the Taylor expansion of $V$:
 
 $$
 \begin{aligned}
@@ -48,7 +48,7 @@ Since the first-order price-swings of the portfolio have been eliminated and onl
 
 ### Bachelier model
 
-The only remaining part is the expression for $(\Delta S)^2$. Assuming the stock price itself follows a Brownian motion, then $\mathbb{E}[(\Delta S)^2] = \sigma^2\Delta t$ and $\mathbb{V}[(\Delta S)^2] = 2\sigma^4(\Delta t)^2$, up to leading order in $\Delta t$. Here the random part behaves much nicer and causes no divergence in the limit $\Delta t \to 0$. Because of this, we can assume by the central limit theorem that for the sum / integral the random parts will cancel each other and we can replace $(\Delta S)^2$ by its expectation value $\mathbb{E}[(\Delta S)^2] = \sigma^2\Delta t$.
+The only remaining part is the expression for $(\Delta S)^2$. Assuming the stock price itself follows a Brownian motion, then $\mathbb{E}[(\Delta S)^2] = \sigma^2\Delta t$ and $\mathbb{V}[(\Delta S)^2] = 2\sigma^4(\Delta t)^2$, up to leading order in $\Delta t$. Here the random part behaves much nicer and causes no divergence in the limit $\Delta t \to 0$. Summing over the $T/\Delta t$ time steps until expiration, the variance of the random parts is of order $\Delta t$ and vanishes in the limit $\Delta t \to 0$. By the [law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers) the random parts thus cancel each other and we can replace $(\Delta S)^2$ by its expectation value $\mathbb{E}[(\Delta S)^2] = \sigma^2\Delta t$.
 
 This model was first described in 1900 by [Louis Bachelier](https://en.wikipedia.org/wiki/Louis_Bachelier), predating Black and Scholes by seven decades. The resulting differential equation is then given by:
 
