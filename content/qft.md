@@ -2,12 +2,14 @@
 title: "Quantum Field Theory"
 pubDate: 2026-10-02
 categories: [Physics]
-description: Using the path integral formalism to derive propagators using Feynman diagrams.
+description: "From the double slit to Feynman diagrams: deriving propagators with path integrals."
 ---
 
 ![Two narrow slits a distance d apart and a screen a distance L away. The dashed lines connect the slits to the first dark fringe B.](/quantum-slits.svg)
 
-The probability amplitude of an electron travelling from a slit at $a$ to a point $b$ on the screen can then be calculated using a path integral. Each path $x(t)$ connecting these points contributes a phase $e^{iS[x]/\hbar}$, where the action $S$ of a free electron of mass $m$ is the integral of its kinetic energy over time
+In the double-slit experiment, electrons pass through two narrow slits a distance $d$ apart and hit a screen a distance $L$ away. An electron moving towards the screen at speed $v$ arrives after a time $T=L/v$. We only need to follow its transverse position $x(t)$, since the motion towards the screen is the same for both slits.
+
+The probability amplitude of an electron travelling from a slit at $a$ to a point $b$ on the screen can be calculated using a path integral. Each path $x(t)$ connecting these points contributes a phase $e^{iS[x]/\hbar}$, where the action $S$ of a free electron of mass $m$ is the integral of its kinetic energy over time
 
 $$
   S[x(t)]=\int_0^T\frac m2\dot x(t)^2\,dt.
@@ -34,7 +36,7 @@ $$
 Inserting this into the action, the mixed term vanishes because $\int_0^T\dot\delta\,dt=\delta(T)-\delta(0)=0$. Thus
 
 $$
-  S[x(t)]=\frac{m(b-a)^2}{2T}+\int_0^T\frac m2\dot\delta^2\mathrm{d}t.
+  S[x(t)]=\frac{m(b-a)^2}{2T}+\int_0^T\frac m2\dot\delta^2\,dt.
 $$
 
 The first term is the action of the straight path. The second depends only on the deviation. Since we integrate over exactly the same deviations for either slit, they give a common factor $C$
@@ -55,7 +57,7 @@ $$
   I(b)\propto\left|1+e^{i\Delta\varphi}\right|^2 =2+2\cos\Delta\varphi.
 $$
 
-At the first minimum the phase difference is $\pi$. The position of the first minimum is thus:
+At the first minimum the phase difference is $\pi$. With $T=L/v$ the position of the first minimum is thus:
 
 $$
   b\simeq\frac{hL}{2mvd}=\frac{\lambda L}{2d} \qquad \lambda=\frac{h}{mv}.
@@ -124,6 +126,8 @@ $$
   \hbar\Omega=mc^2
 $$
 
+The dispersion relation alone does not give us particles. These appear once we quantize the field: each plane-wave mode is a harmonic oscillator with energy levels spaced by $\hbar\omega$, and each quantum of excitation is a particle. Acting with $\phi$ on the vacuum creates one such quantum.
+
 ## Path integral
 
 Consider a string prepared in an initial configuration $\phi_i$ at time $0$. We seek the transition amplitude for finding it in a final configuration $\phi_f$ at time $T$.
@@ -158,25 +162,27 @@ $$
 S[\phi_0+\xi]=S[\phi_0]+O(\xi^2).
 $$
 
-To leading order, the path integral becomes a sum over classical field evolutions, each weighted by a functional Gaussian integral over its fluctuations:
+To leading order, the path integral becomes a sum over classical field evolutions, $\phi_{\rm cl}^{(n)}$, each weighted by a functional Gaussian integral over its fluctuations:
 
 $$
 \int\mathcal D\phi\,e^{iS[\phi]/\hbar}
-\approx\sum_{\phi_i\in\mathrm{classical}}
-C_ie^{iS[\phi_i]/\hbar}
+\approx\sum_n
+C_n\,e^{iS[\phi_{\rm cl}^{(n)}]/\hbar}
 $$
 
-Thus, in the classical limit, the path integral is dominated by stationary field histories, with the neighboring fluctuations determining their prefactors $C_i$.
+Thus, in the classical limit, the path integral is dominated by stationary field histories, with the neighboring fluctuations determining their prefactors $C_n$.
 
 ## Correlation functions
 
 Rather than specifying the configuration of the entire field, we can ask how correlated its values at two spacetime points are. These will give the probability amplitude for a particle to travel from one place to another in a given period of time.
 
-Denoting the initial and final spacetime points as $x=(\mathbf x,t_x)$ and $y=(\mathbf y,t_y)$ we have the two-point correlation function $D$:
+Denoting the initial and final spacetime points as $y=(\mathbf y,t_y)$ and $x=(\mathbf x,t_x)$ we have the two-point correlation function:
 
 $$
   \langle\phi(x)\phi(y)\rangle= \frac{\int\mathcal D\phi\,\phi(x)\phi(y)e^{iS[\phi]/\hbar}} {\int\mathcal D\phi\,e^{iS[\phi]/\hbar}}.
 $$
+
+The path integral automatically orders the fields in time, with the later one acting last. The correlation functions are therefore **time-ordered**.
 
 Here we sum over the endpoint shapes as well, weighting them by the vacuum amplitudes $\langle\phi_i|0\rangle$ and $\langle 0|\phi_f\rangle$. But how do we ensure that the field starts and ends in the vacuum without explicitly specifying its wave function?
 
@@ -192,7 +198,7 @@ The denominator divides out the amplitude for the vacuum to evolve into itself. 
 
 ### Free propagator
 
-How do we calculate $\langle\phi(x)\phi(y)\rangle$ for the free Klein–Gordon field? Integrating the action by parts gives
+How do we calculate $\langle\phi(x)\phi(y)\rangle_0$ for the free Klein–Gordon field, where the subscript $0$ denotes the free theory? Integrating the action by parts gives
 
 $$
   S_0[\phi]=-\frac12\int d^4x\,\phi\left(\partial_t^2-c^2\nabla^2+\frac{m^2c^4}{\hbar^2}\right)\phi.
@@ -208,7 +214,7 @@ $$
 Fourier transforming in energy $E$ and momentum $\mathbf p$ replaces $\partial_t$ with $-iE/\hbar$ and $\nabla$ with $i\mathbf p/\hbar$, and yields
 
 $$
-  \langle\phi(x)\phi(y)\rangle=\int\frac{dE\,d^3p}{(2\pi\hbar)^4}
+  \langle\phi(x)\phi(y)\rangle_0=\int\frac{dE\,d^3p}{(2\pi\hbar)^4}
   \frac{i\hbar^3\,e^{\frac{i}{\hbar}[\mathbf p\cdot(\mathbf x-\mathbf y)-E(t_x-t_y)]}}
   {E^2-c^2|\mathbf p|^2-m^2c^4+i\varepsilon}.
 $$
@@ -223,7 +229,7 @@ Taking $\varepsilon\to0^+$ tells us how to pass these poles when integrating ove
 
 ## Feynman diagrams
 
-How does an interaction change the amplitude for a particle to travel from $x$ to $y$? Let us write $S=S_0+S_{\rm int}$, where $S_0$ describes the free field. Since the exponential of a sum is a product, our two-point function becomes
+How does an interaction change the amplitude for a particle to travel from $y$ to $x$? Let us write $S=S_0+S_{\rm int}$, where $S_0$ describes the free field. Since the exponential of a sum is a product, our two-point function becomes
 
 $$
   \langle\phi(x)\phi(y)\rangle= \frac{\langle\phi(x)\phi(y) e^{iS_{\rm int}/\hbar}\rangle_0} {\langle e^{iS_{\rm int}/\hbar}\rangle_0}.
@@ -277,7 +283,7 @@ $$
   i\hbar\partial_t\psi= \left(-i\hbar c\boldsymbol{\alpha}\cdot\nabla+\beta mc^2\right)\psi.
 $$
 
-Squaring the free Dirac operator in Hamiltonian form gives the same energy relation as before. For each momentum we now have two positive energy solutions corresponding to the two spin states of the electron.
+Squaring the free Dirac operator in Hamiltonian form gives the same energy relation as before. For each momentum we now have two positive energy solutions corresponding to the two spin states of the electron. There are also two negative energy solutions, which in the quantum field theory describe the electron's antiparticle, the positron.
 
 What becomes of the path integral? Electrons are fermions. Exchanging two identical electrons changes the sign of the amplitude. In the fermionic path integral we account for this by using Grassmann variables $\psi_i\psi_j=-\psi_j\psi_i$ for the components of the field at each point of the grid. In particular $\psi_i^2=0$, and we define integration over one variable to pick out its coefficient, $\int d\psi\,(a+b\psi)=b$.
 
@@ -299,33 +305,37 @@ This two-point function is a matrix. Its indices tell us which spinor components
 
 By taking the non-relativistic limit $mc^2\gg p^2/2m$ the Dirac equation becomes the [Pauli equation](https://en.wikipedia.org/wiki/Pauli_equation).
 
-To see this one can substitute $\tilde\psi=e^{-imc^2t/\hbar}\psi$, so that the Dirac equation becomes:
+An electron has charge $-e$. In an electric potential $\Phi$ and a magnetic vector potential $\mathbf A$ we account for this by **minimal coupling**, replacing $i\hbar\partial_t\to i\hbar\partial_t+e\Phi$ and $\mathbf p\to\mathbf p+e\mathbf A$ in the Dirac equation.
+
+Let $\tilde\psi$ be the Dirac spinor solving this equation. We split off the rapid oscillation due to the rest energy by writing $\tilde\psi=e^{-imc^2t/\hbar}\psi$, so that the Dirac equation becomes:
 
 $$
   (i\hbar\partial_t+e\Phi+mc^2)\psi=(c\boldsymbol\alpha\cdot(\mathbf p+e\mathbf A)+\beta mc^2)\psi
 $$
 
-Applying $i\hbar\partial_t+e\Phi+mc^2$ to both sides and discarding terms of order $c^{-1}$ and $c^{-2}$ yields the **Pauli equation**:
+Applying $i\hbar\partial_t+e\Phi+mc^2$ to both sides, dividing by $2mc^2$ and discarding terms of order $c^{-1}$ and $c^{-2}$ yields the **Pauli equation** for the upper two components $\psi_+$ of $\psi$:
 
 $$
-  2mc^2\left(i\hbar\partial_t+e\Phi-\frac{(\boldsymbol\sigma\cdot(\mathbf p+e\mathbf A))^2}{2m}\right)\psi=0
+  \left(i\hbar\partial_t+e\Phi-\frac{(\boldsymbol\sigma\cdot(\mathbf p+e\mathbf A))^2}{2m}\right)\psi_+=0.
 $$
+
+The lower two components are smaller by a factor of order $1/c$ and drop out in this limit.
 
 ## Electrons and photons
 
-What makes an electron couple to light? An electron carries charge $-e$, and moving charge gives rise to an electric current. In [quantum electrodynamics](https://en.wikipedia.org/wiki/Quantum_electrodynamics) the charge density $\rho$ and current density $\mathbf j$ form the **four-current**
+What makes an electron couple to light? The electron carries charge $-e$, and moving charge gives rise to an electric current. In [quantum electrodynamics](https://en.wikipedia.org/wiki/Quantum_electrodynamics) the charge density $\rho$ and current density $\mathbf j$ form the **four-current**
 
 $$
   j^\mu=(c\rho,\mathbf j) =-ec\,\psi^\dagger\alpha^\mu\psi \qquad \alpha^\mu=(I_4,\boldsymbol\alpha).
 $$
 
-The time component gives $\rho=-e\psi^\dagger\psi$. The spatial components give $\mathbf j=-ec\,\psi^\dagger\boldsymbol\alpha\psi$. With the electromagnetic four-potential $A_\mu=(\Phi/c,-\mathbf A)$ the interaction takes a particularly simple form
+The time component gives $\rho=-e\psi^\dagger\psi$. The spatial components give $\mathbf j=-ec\,\psi^\dagger\boldsymbol\alpha\psi$. With the electromagnetic four-potential $A_\mu=(\Phi/c,-\mathbf A)$ in the metric signature $(+,-,-,-)$ the interaction takes a particularly simple form
 
 $$
   \mathcal L_{\rm int}=-j^\mu A_\mu=-\rho\Phi+\mathbf j\cdot\mathbf A=ec\,\psi^\dagger\alpha^\mu\psi\,A_\mu.
 $$
 
-Each vertex thus joins **two electron lines and one photon line**. The action can be expanded as:
+Each vertex thus joins **two electron lines and one photon line**. The exponential of the interaction action can be expanded as:
 
 $$
 e^{iS_{\rm int}/\hbar}
@@ -340,7 +350,7 @@ $$
 
 ### Electron propagator
 
-We will use this expansion to calculate $\langle\psi(x)\psi^\dagger(y)\rangle=\frac{\langle\psi(x)\psi^\dagger(y)e^{iS_{\rm int}/\hbar}\rangle_0}{\langle e^{iS_{\rm int}/\hbar}\rangle_0}$.
+We will use this expansion to calculate $\langle\psi(x)\psi^\dagger(y)\rangle=\frac{\langle\psi(x)\psi^\dagger(y)e^{iS_{\rm int}/\hbar}\rangle_0}{\langle e^{iS_{\rm int}/\hbar}\rangle_0}$. The free action $S_0$ now contains both the Dirac action and the Maxwell action of the electromagnetic field. The latter is quadratic in $A_\mu$, so once we fix a gauge we can invert its operator as before. This gives the free photon propagator $\langle A_\mu(x)A_\nu(y)\rangle_0$.
 
 The first order term does not contribute since the average over a single $\langle A_\mu(x_1)\rangle_0=0$. The second-order term in the numerator becomes
 
@@ -354,16 +364,16 @@ $$
 \Big\rangle_0.
 $$
 
-Each current contains a $\psi$ and a $\psi^\dagger$. Together with the two external fields this gives three of each, so there are $3!=6$ pairings. Each exchange of Grassmann variables contributes a minus sign. Let us sort the pairings by how many vertices the electron line from $x$ to $y$ passes through.
+Each current contains a $\psi$ and a $\psi^\dagger$. Together with the two external fields this gives three of each, so there are $3!=6$ pairings. Each exchange of Grassmann variables contributes a minus sign. Let us sort the pairings by how many vertices the electron line from $y$ to $x$ passes through.
 
 * **Neither vertex.** If we pair $\psi(x)$ directly with $\psi^\dagger(y)$, the remaining fields can pair in two ways. Together they give $\langle\psi(x)\psi^\dagger(y)\rangle_0\langle S_{\rm int}^2\rangle_0$. This is precisely the term subtracted by the denominator.
 * **One vertex.** The electron line passes through either $x_1$ or $x_2$. At the other vertex the electron fields pair with each other, forming a closed loop with a single photon attached. Both contributions vanish by charge conjugation symmetry, a special case of [Furry's theorem](https://en.wikipedia.org/wiki/Furry%27s_theorem).
 * **Both vertices.** The electron line runs through $x_1$ and $x_2$ in either order. These are the two surviving pairings.
 
-An arrow from $A$ to $B$ represents the pairing $\langle\psi(B)\psi^\dagger(A)\rangle_0$. The arrows impose no time ordering on the vertices. For the electron line $x\to x_1\to x_2\to y$ we multiply the three propagators in reverse order. Each current inserts a matrix $-ec\,\alpha^\mu$ between two electron propagators. The two currents together supply the factor $e^2c^2$. Exchanging $x_1$ and $x_2$ gives the same integral since we integrate over both points. This factor of two cancels the $2!$ from the Taylor expansion. The three electron lines and two vertices give the matrix product
+An arrow from $A$ to $B$ represents the pairing $\langle\psi(B)\psi^\dagger(A)\rangle_0$. The arrows impose no time ordering on the vertices. For the electron line $y\to x_1\to x_2\to x$ we multiply the three propagators in reverse order. Each current inserts a matrix $-ec\,\alpha^\mu$ between two electron propagators. The two currents together supply the factor $e^2c^2$. Exchanging $x_1$ and $x_2$ gives the same integral since we integrate over both points. This factor of two cancels the $2!$ from the Taylor expansion. The three electron lines and two vertices give the matrix product
 
 $$
-  \mathcal P^{\mu\nu}=\langle\psi(X)\psi^\dagger(x_2)\rangle \alpha^\mu \langle\psi(x_2)\psi^\dagger(x_1)\rangle\alpha^\nu \langle\psi(x_1)\psi^\dagger(Y)\rangle .
+  \mathcal P^{\mu\nu}=\langle\psi(x)\psi^\dagger(x_2)\rangle_0\,\alpha^\mu\,\langle\psi(x_2)\psi^\dagger(x_1)\rangle_0\,\alpha^\nu\,\langle\psi(x_1)\psi^\dagger(y)\rangle_0.
 $$
 
 Combining it with the photon line and integrating over both vertices gives
@@ -376,13 +386,13 @@ This correction is called the **electron self-energy** contribution. The photon 
 
 ![Representative Wick pairings. A separate vacuum loop, a one-photon tadpole and the electron self-energy. Straight arrows denote electron propagators and wavy lines denote photon propagators.](/quantum-pairings.svg)
 
-![Representative Wick pairings. A separate vacuum loop, a one-photon tadpole and the electron self-energy. Straight arrows denote electron propagators and wavy lines denote photon propagators.](/electron-fourth-all.svg)
+![Diagrams for the electron propagator at fourth order in e. Straight arrows denote electron propagators and wavy lines denote photon propagators.](/electron-fourth-all.svg)
 
 ## Schrödinger equation
 
 How does the single-particle path integral from the beginning of this article emerge from the field theory?
 
-Since the two spin components evolve independently, we can suppress the spin index and write the Schrödinger action (from the Pauli equation for $\mathbf A = 0$) as
+Since the two spin components evolve independently, we can suppress the spin index and write the Schrödinger action (from the Pauli equation for $\mathbf A = 0$, with potential energy $V=-e\Phi$) as
 
 $$
   S[\psi^\dagger,\psi]=\int dt\,d^3x\,\psi^\dagger\left(i\hbar\partial_t+\frac{\hbar^2}{2m}\nabla^2-V\right)\psi.
@@ -418,30 +428,30 @@ $$
   K(\mathbf x,t|\mathbf y,0)
   =\int\frac{dE\,d^3p}{(2\pi\hbar)^4}
   \frac{i\hbar\,e^{\frac{i}{\hbar}[\mathbf p\cdot(\mathbf x-\mathbf y)-Et]}}
-  {E-|\mathbf p|^2/(2m)+i\epsilon}
+  {E-|\mathbf p|^2/(2m)+i\varepsilon}
   =\left(\frac{m}{2\pi i\hbar t}\right)^{3/2}
   \exp\left(\frac{im(\mathbf x-\mathbf y)^2}{2\hbar t}\right)
 $$
 
 This is the free-particle amplitude we obtained in the double-slit experiment, now in three spatial dimensions and with its normalization fixed.
 
-For a general prescribed potential $V(\mathbf x)$, we can divide the propagation into short time intervals of duration $\Delta t$. To leading order in $\Delta t$, the potential contributes a phase $e^{-iV(\mathbf r)\Delta t/\hbar}$ to each free-particle propagator. Composing these propagators, integrating over the intermediate positions and taking the limit $\Delta t\to0$ gives
+For a general prescribed potential $V(\mathbf x)$, we can divide the propagation into short time intervals of duration $\Delta t$. To leading order in $\Delta t$, the potential contributes a phase $e^{-iV(\mathbf x)\Delta t/\hbar}$ to each free-particle propagator. Composing these propagators, integrating over the intermediate positions and taking the limit $\Delta t\to0$ gives
 
 $$
   K(\mathbf b,t|\mathbf a,0)=
   \int_{\mathbf x(0)=\mathbf a}^{\mathbf x(t)=\mathbf b}
-  \mathcal D\mathbf x(t)\,
+  \mathcal D\mathbf x(t')\,
   \exp\left[
-  \frac{i}{\hbar}\int_0^t 
-  \frac{m\dot{\mathbf x}^2}{2}-V(\mathbf x)
-  dt\right].
+  \frac{i}{\hbar}\int_0^t
+  \left(\frac{m\dot{\mathbf x}^2}{2}-V(\mathbf x)\right)
+  dt'\right].
 $$
 
 We have thus recovered both the Schrödinger equation and the single-particle path integral from the field-theoretic path integral.
 
 ### Relativistic particle path integral
 
-Can we also express the Klein–Gordon propagator as a sum over particle trajectories rather than field histories? Setting $\hbar=c=1$ for simplicity, we can rewrite its momentum-space representation using the identity
+Can we also express the Klein–Gordon propagator as a sum over particle trajectories rather than field histories? Setting $\hbar=c=1$ for simplicity, we can rewrite its momentum-space representation using the identity (with $p^2=E^2-|\mathbf p|^2$)
 
 $$
   \frac{i}{p^2-m^2+i\varepsilon}
@@ -451,8 +461,8 @@ $$
 For each value of $s$ the momentum integral is Gaussian, just as for the Schrödinger propagator. Dividing $s$ into infinitesimal intervals and inserting intermediate spacetime positions gives
 
 $$
- \langle\phi(x)\phi(y)\rangle=\int_0^\infty ds
-  \int_{X(0)=y}^{X(s)=x}\mathcal DX(s)\,
+ \langle\phi(x)\phi(y)\rangle_0=\int_0^\infty ds
+  \int_{X(0)=y}^{X(s)=x}\mathcal DX(\tau)\,
   \exp\left[-i\int_0^s
   \left(\frac14\dot X^\mu\dot X_\mu+m^2-i\varepsilon\right)d\tau\right].
 $$
