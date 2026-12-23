@@ -7,7 +7,7 @@ description: Using the path integral formalism to derive propagators using Feynm
 
 ![Two narrow slits a distance d apart and a screen a distance L away. The dashed lines connect the slits to the first dark fringe B.](/quantum-slits.svg)
 
-The probability amplitude of an electron travelling from a slit at $a$ to a point $b$ on the can by calculated using a path integral. Each path $x(t)$ connecting these points contributes a phase $e^{iS[x]/\hbar}$, where the action $S$ of a free electron of mass $m$ is the integral of its kinetic energy over time
+The probability amplitude of an electron travelling from a slit at $a$ to a point $b$ on the screen can then be calculated using a path integral. Each path $x(t)$ connecting these points contributes a phase $e^{iS[x]/\hbar}$, where the action $S$ of a free electron of mass $m$ is the integral of its kinetic energy over time
 
 $$
   S[x(t)]=\int_0^T\frac m2\dot x(t)^2\,dt.
@@ -60,6 +60,8 @@ At the first minimum the phase difference is $\pi$. The position of the first mi
 $$
   b\simeq\frac{hL}{2mvd}=\frac{\lambda L}{2d} \qquad \lambda=\frac{h}{mv}.
 $$
+
+In first-quantized single-particle quantum mechanics, quantum states in the position representation are superpositions of positions, and the wave function $\psi(\mathbf x)$ assigns a complex amplitude to each position. In the Schrödinger representation of a quantized scalar field, quantum states are superpositions of field configurations, and the wave functional $\Psi[\phi(\mathbf x)]$ assigns a complex amplitude to each entire spatial field configuration \(\phi\).
 
 ## Table of contents
 
