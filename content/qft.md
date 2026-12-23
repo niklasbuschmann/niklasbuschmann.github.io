@@ -363,7 +363,7 @@ Each current contains a $\psi$ and a $\psi^\dagger$. Together with the two exter
 An arrow from $A$ to $B$ represents the pairing $\langle\psi(B)\psi^\dagger(A)\rangle_0$. The arrows impose no time ordering on the vertices. For the electron line $x\to x_1\to x_2\to y$ we multiply the three propagators in reverse order. Each current inserts a matrix $-ec\,\alpha^\mu$ between two electron propagators. The two currents together supply the factor $e^2c^2$. Exchanging $x_1$ and $x_2$ gives the same integral since we integrate over both points. This factor of two cancels the $2!$ from the Taylor expansion. The three electron lines and two vertices give the matrix product
 
 $$
-  \mathcal P^{\mu\nu}=\langle\phi(X)\phi^\dagger(x_2)\rangle \alpha^\mu \langle\phi(x_2)\phi^\dagger(x_1)\rangle\alpha^\nu \langle\phi(x_1)\phi^\dagger(Y)\rangle .
+  \mathcal P^{\mu\nu}=\langle\psi(X)\psi^\dagger(x_2)\rangle \alpha^\mu \langle\psi(x_2)\psi^\dagger(x_1)\rangle\alpha^\nu \langle\psi(x_1)\psi^\dagger(Y)\rangle .
 $$
 
 Combining it with the photon line and integrating over both vertices gives
