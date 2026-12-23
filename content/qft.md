@@ -61,7 +61,7 @@ $$
   b\simeq\frac{hL}{2mvd}=\frac{\lambda L}{2d} \qquad \lambda=\frac{h}{mv}.
 $$
 
-In first-quantized single-particle quantum mechanics, quantum states in the position representation are superpositions of positions, and the wave function $\psi(\mathbf x)$ assigns a complex amplitude to each position. In the Schrödinger representation of a quantized scalar field, quantum states are superpositions of field configurations, and the wave functional $\Psi[\phi(\mathbf x)]$ assigns a complex amplitude to each entire spatial field configuration $\phi$.
+In first-quantized single-particle quantum mechanics, quantum states are superpositions of positions, and the wave function $\psi(\mathbf x)$ assigns a complex amplitude to each position. In the second quantization quantum states are superpositions of field configurations, and the wave functional $\Psi[\phi(\mathbf x)]$ assigns a complex amplitude to each entire spatial field configuration $\phi$.
 
 ## Table of contents
 
