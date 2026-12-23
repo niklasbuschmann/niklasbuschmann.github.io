@@ -148,22 +148,23 @@ Here $\mathcal D\phi$ stands for all these integrations including the normalizat
 
 If we sum over every possible history, why do we recover classical mechanics as $\hbar\to0$?
 
-Wherever $\frac{\delta S(\phi_0)}{\delta \phi} \neq 0$, the phase $e^{iS[\phi]/\hbar}$ oscillates increasingly rapidly for $\hbar\to0$ and neighboring contributions cancel. This is the  **principle of stationary action**, which can be made precise by first considering the discretized path integral.
+Wherever $\frac{\delta S}{\delta\phi}\neq0$, the phase $e^{iS[\phi]/\hbar}$ oscillates increasingly rapidly as $\hbar\to0$ and neighboring contributions cancel. The dominant contributions therefore come from field histories satisfying $\frac{\delta S}{\delta\phi}=0$. This is the **principle of stationary action**.
 
-Expanding the action around a classical field evolution $\phi_0$ satisfying $\frac{\delta S(\phi_0)}{\delta \phi}=0$ gives
-
-$$
-  S(\phi_0+\xi)=S(\phi_0)+\frac12\xi^\intercal H\xi+\ldots,
-$$
-
-where $H$ is the Hessian of the action. This leaves the path integral as a sum over all classical field evolutions:
+Expanding the action around a classical field evolution $\phi_0$ satisfying this condition gives
 
 $$
-  \int\mathcal D\phi\,e^{iS[\phi]/\hbar}\approx 
-  \sum_{\phi_i\in \textrm{classical}} e^{iS(\phi_i)/\hbar}
-  \int_{\mathbb R^N}e^{\frac{i}{2\hbar}\xi^\intercal H_i\xi}\,d^N\xi
-  =\sum_{\phi_i} C_i e^{iS[\phi_i]/\hbar}
+S[\phi_0+\xi]=S[\phi_0]+O(\xi^2).
 $$
+
+To leading order, the path integral becomes a sum over classical field evolutions, each weighted by a functional Gaussian integral over its fluctuations:
+
+$$
+\int\mathcal D\phi\,e^{iS[\phi]/\hbar}
+\approx\sum_{\phi_i\in\mathrm{classical}}
+C_ie^{iS[\phi_i]/\hbar}
+$$
+
+Thus, in the classical limit, the path integral is dominated by stationary field histories, with the neighboring fluctuations determining their prefactors $C_i$.
 
 ## Correlation functions
 
@@ -195,9 +196,14 @@ $$
   S_0[\phi]=-\frac12\int d^4x\,\phi\left(\partial_t^2-c^2\nabla^2+\frac{m^2c^4}{\hbar^2}\right)\phi.
 $$
 
-Since the action is quadratic, the path integral is Gaussian. The two-point function is $i\hbar$ times the inverse of the operator appearing in the quadratic form.
+With Gaussian integration we get the propagator as the inverse of the operator between the fields
 
-Fourier transforming in energy $E$ and momentum $\mathbf p$ replaces $\partial_t$ with $-iE/\hbar$ and $\nabla$ with $i\mathbf p/\hbar$. We can therefore write
+$$
+\langle\phi(x)\phi(y)\rangle_0=
+\frac{\int\mathcal D\phi\,\phi(x)\phi(y)e^{\frac{i}{2\hbar}\int d^4z\,\phi(z)A\phi(z)}}{\int\mathcal D\phi\,e^{\frac{i}{2\hbar}\int d^4z\,\phi(z)A\phi(z)}}=i\hbar A^{-1}(x,y).
+$$
+
+Fourier transforming in energy $E$ and momentum $\mathbf p$ replaces $\partial_t$ with $-iE/\hbar$ and $\nabla$ with $i\mathbf p/\hbar$, and yields
 
 $$
   \langle\phi(x)\phi(y)\rangle=\int\frac{dE\,d^3p}{(2\pi\hbar)^4}
