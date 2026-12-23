@@ -302,7 +302,7 @@ By taking the non-relativistic limit $mc^2\gg p^2/2m$ the Dirac equation becomes
 To see this one can substitute $\tilde\psi=e^{-imc^2t/\hbar}\psi$, so that the Dirac equation becomes:
 
 $$
-  (i\hbar\partial_t+e\Phi+mc^2)\psi=(-i\hbar c\boldsymbol\alpha\cdot(\mathbf p+e\mathbf A)+\beta mc^2)\psi
+  (i\hbar\partial_t+e\Phi+mc^2)\psi=(c\boldsymbol\alpha\cdot(\mathbf p+e\mathbf A)+\beta mc^2)\psi
 $$
 
 Applying $i\hbar\partial_t+e\Phi+mc^2$ to both sides and discarding terms of order $c^{-1}$ and $c^{-2}$ yields the **Pauli equation**:
