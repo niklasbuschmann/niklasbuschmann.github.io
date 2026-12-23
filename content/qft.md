@@ -162,12 +162,12 @@ $$
 S[\phi_0+\xi]=S[\phi_0]+O(\xi^2).
 $$
 
-To leading order, the path integral becomes a sum over classical field evolutions, $\phi_{\rm cl}^{(n)}$, each weighted by a functional Gaussian integral over its fluctuations:
+To leading order, the path integral becomes a sum over classical field evolutions, $\phi_{\rm classical}^{(n)}$, each weighted by a functional Gaussian integral over its fluctuations:
 
 $$
 \int\mathcal D\phi\,e^{iS[\phi]/\hbar}
 \approx\sum_n
-C_n\,e^{iS[\phi_{\rm cl}^{(n)}]/\hbar}
+C_n\,e^{iS\left[\phi_{\rm classical}^{(n)}\right]/\hbar}
 $$
 
 Thus, in the classical limit, the path integral is dominated by stationary field histories, with the neighboring fluctuations determining their prefactors $C_n$.
