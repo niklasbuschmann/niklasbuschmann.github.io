@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1520" viewBox="0 0 800 760">
-<title>All six Wick contractions for the electron propagator at order e²</title>
-<desc>Vacuum diagrams A and B cancel, tadpoles C and D vanish, and self-energy diagrams E and F survive.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 800 520">
+<title>Four distinct topologies of the six Wick contractions for the electron propagator at order e²</title>
+<desc>Vacuum diagrams A and B cancel, tadpoles C and D vanish, and self-energy diagrams E and F survive; paired diagrams have multiplicity two.</desc>
 <style>
   svg { color-scheme: light dark; }
   .canvas-fill { fill: light-dark(#ffffff, transparent); }
@@ -14,11 +14,11 @@
   .note-fill { fill: light-dark(#46546a, #c2cadf); }
   .survives-fill { fill: light-dark(#006446, #a4e7c7); }
 </style>
-<rect width="800" height="760" class="canvas-fill" fill="#ffffff"/>
+<rect width="800" height="520" class="canvas-fill" fill="#ffffff"/>
 <text x="400" y="36" text-anchor="middle" class="label-fill" fill="#172039" font-size="25" font-family="DejaVu Sans">Electron propagator at order e²</text>
 <g transform="translate(10 53)">
 <rect width="380" height="222" rx="12" class="panel-fill" fill="#f2f5fa"/>
-<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">A   Vacuum bubble</text>
+<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">Vacuum bubble</text>
 <path d="M46 161 H334" class="electron-stroke" stroke="#25334b" stroke-width="2.6" fill="none"/>
 <path transform="translate(90 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
 <path transform="translate(290 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
@@ -38,7 +38,7 @@
 </g>
 <g transform="translate(400 53)">
 <rect width="380" height="222" rx="12" class="panel-fill" fill="#f2f5fa"/>
-<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">B   Two vacuum tadpoles</text>
+<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">Two vacuum tadpoles</text>
 <path d="M46 161 H334" class="electron-stroke" stroke="#25334b" stroke-width="2.6" fill="none"/>
 <path transform="translate(90 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
 <path transform="translate(290 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
@@ -61,7 +61,7 @@
 </g>
 <g transform="translate(10 285)">
 <rect width="380" height="222" rx="12" class="panel-fill" fill="#f2f5fa"/>
-<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">C   Tadpole</text>
+<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">Tadpole (×2)</text>
 <path d="M46 161 H334" class="electron-stroke" stroke="#25334b" stroke-width="2.6" fill="none"/>
 <path transform="translate(90 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
 <path transform="translate(290 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
@@ -80,26 +80,7 @@
 </g>
 <g transform="translate(400 285)">
 <rect width="380" height="222" rx="12" class="panel-fill" fill="#f2f5fa"/>
-<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">D   Tadpole</text>
-<path d="M46 161 H334" class="electron-stroke" stroke="#25334b" stroke-width="2.6" fill="none"/>
-<path transform="translate(90 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
-<path transform="translate(290 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
-<text x="29" y="168" text-anchor="middle" class="label-fill" fill="#172039" font-size="19" font-family="DejaVu Sans">Y</text>
-<text x="351" y="168" text-anchor="middle" class="label-fill" fill="#172039" font-size="19" font-family="DejaVu Sans">X</text>
-<path d="M164 75 a26 26 0 1 1 52 0 a26 26 0 1 1 -52 0" class="electron-stroke" stroke="#25334b" stroke-width="2.6" fill="none"/>
-<path transform="translate(190 49) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
-<g transform="translate(190 101) rotate(90)">
-<path d="M0 0 Q3.00 8 6.00 0 Q9.00 -8 12.00 0 Q15.00 8 18.00 0 Q21.00 -8 24.00 0 Q27.00 8 30.00 0 Q33.00 -8 36.00 0 Q39.00 8 42.00 0 Q45.00 -8 48.00 0 Q51.00 8 54.00 0 Q57.00 -8 60.00 0" class="photon-stroke" stroke="#0067ac" stroke-width="2.6" fill="none"/>
-</g>
-<circle cx="190" cy="101" r="4.6" class="vertex-fill" fill="#b84400"/>
-<text x="219" y="110" text-anchor="middle" class="point-fill" fill="#933500" font-size="20" font-family="DejaVu Sans">x₁</text>
-<circle cx="190" cy="161" r="4.6" class="vertex-fill" fill="#b84400"/>
-<text x="213" y="152" text-anchor="middle" class="point-fill" fill="#933500" font-size="20" font-family="DejaVu Sans">x₂</text>
-<text x="190" y="205" text-anchor="middle" class="note-fill" fill="#46546a" font-size="16" font-family="DejaVu Sans">Zero by charge conjugation</text>
-</g>
-<g transform="translate(10 517)">
-<rect width="380" height="222" rx="12" class="panel-fill" fill="#f2f5fa"/>
-<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">E   Self-energy</text>
+<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">Self-energy (×2)</text>
 <path d="M46 161 H334" class="electron-stroke" stroke="#25334b" stroke-width="2.6" fill="none"/>
 <path transform="translate(90 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
 <path transform="translate(290 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
@@ -111,22 +92,6 @@
 <text x="108" y="149" text-anchor="middle" class="point-fill" fill="#933500" font-size="20" font-family="DejaVu Sans">x₁</text>
 <circle cx="260" cy="161" r="4.6" class="vertex-fill" fill="#b84400"/>
 <text x="272" y="149" text-anchor="middle" class="point-fill" fill="#933500" font-size="20" font-family="DejaVu Sans">x₂</text>
-<text x="190" y="205" text-anchor="middle" class="survives-fill" fill="#006446" font-size="16" font-family="DejaVu Sans">Survives</text>
-</g>
-<g transform="translate(400 517)">
-<rect width="380" height="222" rx="12" class="panel-fill" fill="#f2f5fa"/>
-<text x="190" y="29" text-anchor="middle" class="label-fill" fill="#172039" font-size="18" font-family="DejaVu Sans">F   Self-energy</text>
-<path d="M46 161 H334" class="electron-stroke" stroke="#25334b" stroke-width="2.6" fill="none"/>
-<path transform="translate(90 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
-<path transform="translate(290 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
-<text x="29" y="168" text-anchor="middle" class="label-fill" fill="#172039" font-size="19" font-family="DejaVu Sans">Y</text>
-<text x="351" y="168" text-anchor="middle" class="label-fill" fill="#172039" font-size="19" font-family="DejaVu Sans">X</text>
-<path d="M120 161 L120.00 161.00 L118.77 160.30 L117.66 159.58 L116.80 158.84 L116.25 158.10 L116.09 157.37 L116.32 156.66 L116.94 155.97 L117.87 155.32 L119.04 154.71 L120.34 154.14 L121.64 153.59 L122.82 153.05 L123.78 152.50 L124.43 151.93 L124.71 151.32 L124.62 150.64 L124.16 149.91 L123.40 149.11 L122.43 148.25 L121.35 147.34 L120.27 146.42 L119.33 145.49 L118.62 144.60 L118.23 143.77 L118.22 143.02 L118.59 142.37 L119.32 141.81 L120.37 141.36 L121.63 140.99 L123.01 140.68 L124.40 140.39 L125.66 140.10 L126.71 139.75 L127.46 139.31 L127.86 138.77 L127.90 138.09 L127.59 137.28 L127.00 136.34 L126.22 135.31 L125.33 134.21 L124.46 133.09 L123.71 132.01 L123.19 130.99 L122.98 130.10 L123.10 129.36 L123.59 128.79 L124.42 128.39 L125.53 128.15 L126.85 128.04 L128.27 128.00 L129.68 127.99 L130.98 127.95 L132.07 127.81 L132.89 127.53 L133.39 127.07 L133.56 126.41 L133.42 125.56 L133.02 124.53 L132.45 123.36 L131.80 122.11 L131.16 120.84 L130.64 119.63 L130.33 118.54 L130.29 117.62 L130.56 116.92 L131.15 116.46 L132.04 116.23 L133.18 116.21 L134.49 116.35 L135.89 116.59 L137.28 116.86 L138.56 117.07 L139.66 117.14 L140.52 117.03 L141.10 116.68 L141.39 116.07 L141.42 115.20 L141.24 114.11 L140.90 112.86 L140.50 111.50 L140.13 110.14 L139.85 108.85 L139.76 107.71 L139.90 106.80 L140.30 106.17 L140.98 105.83 L141.89 105.78 L143.01 105.98 L144.27 106.38 L145.59 106.89 L146.90 107.42 L148.12 107.87 L149.18 108.17 L150.05 108.22 L150.68 107.99 L151.09 107.45 L151.29 106.60 L151.32 105.50 L151.24 104.20 L151.11 102.80 L151.01 101.38 L150.99 100.06 L151.12 98.93 L151.44 98.07 L151.96 97.53 L152.68 97.33 L153.59 97.46 L154.65 97.87 L155.80 98.51 L157.00 99.27 L158.18 100.04 L159.29 100.72 L160.28 101.22 L161.11 101.44 L161.78 101.34 L162.29 100.88 L162.65 100.10 L162.89 99.02 L163.06 97.73 L163.21 96.33 L163.39 94.92 L163.63 93.63 L163.98 92.54 L164.46 91.76 L165.07 91.33 L165.82 91.27 L166.69 91.57 L167.64 92.19 L168.65 93.04 L169.68 94.01 L170.69 95.00 L171.64 95.89 L172.51 96.57 L173.29 96.95 L173.96 96.98 L174.55 96.63 L175.05 95.93 L175.50 94.92 L175.92 93.69 L176.34 92.35 L176.79 91.00 L177.28 89.78 L177.83 88.78 L178.45 88.10 L179.14 87.80 L179.89 87.89 L180.68 88.36 L181.50 89.15 L182.32 90.18 L183.14 91.34 L183.93 92.50 L184.69 93.56 L185.42 94.39 L186.10 94.92 L186.76 95.08 L187.40 94.86 L188.03 94.27 L188.67 93.36 L189.32 92.24 L190.00 91.00 L190.70 89.77 L191.42 88.66 L192.16 87.80 L192.90 87.25 L193.63 87.09 L194.34 87.32 L195.03 87.94 L195.68 88.87 L196.29 90.04 L196.86 91.34 L197.41 92.64 L197.95 93.82 L198.50 94.78 L199.07 95.43 L199.68 95.71 L200.36 95.62 L201.09 95.16 L201.89 94.40 L202.75 93.43 L203.66 92.35 L204.58 91.27 L205.51 90.33 L206.40 89.62 L207.23 89.23 L207.98 89.22 L208.63 89.59 L209.19 90.32 L209.64 91.37 L210.01 92.63 L210.32 94.01 L210.61 95.40 L210.90 96.66 L211.25 97.71 L211.69 98.46 L212.23 98.86 L212.91 98.90 L213.72 98.59 L214.66 98.00 L215.69 97.22 L216.79 96.33 L217.91 95.46 L218.99 94.71 L220.01 94.19 L220.90 93.98 L221.64 94.10 L222.21 94.59 L222.61 95.42 L222.85 96.53 L222.96 97.85 L223.00 99.27 L223.01 100.68 L223.05 101.98 L223.19 103.07 L223.47 103.89 L223.93 104.39 L224.59 104.56 L225.44 104.42 L226.47 104.02 L227.64 103.45 L228.89 102.80 L230.16 102.16 L231.37 101.64 L232.46 101.33 L233.38 101.29 L234.08 101.56 L234.54 102.15 L234.77 103.04 L234.79 104.18 L234.65 105.49 L234.41 106.89 L234.14 108.28 L233.93 109.56 L233.86 110.66 L233.97 111.52 L234.32 112.10 L234.93 112.39 L235.80 112.42 L236.89 112.24 L238.14 111.90 L239.50 111.50 L240.86 111.13 L242.15 110.85 L243.29 110.76 L244.20 110.90 L244.83 111.30 L245.17 111.98 L245.22 112.89 L245.02 114.01 L244.62 115.27 L244.11 116.59 L243.58 117.90 L243.13 119.12 L242.83 120.18 L242.78 121.05 L243.01 121.68 L243.55 122.09 L244.40 122.29 L245.50 122.32 L246.80 122.24 L248.20 122.11 L249.62 122.01 L250.94 121.99 L252.07 122.12 L252.93 122.44 L253.47 122.96 L253.67 123.68 L253.54 124.59 L253.13 125.65 L252.49 126.80 L251.73 128.00 L250.96 129.18 L250.28 130.29 L249.78 131.28 L249.56 132.11 L249.66 132.78 L250.12 133.29 L250.90 133.65 L251.98 133.89 L253.27 134.06 L254.67 134.21 L256.08 134.39 L257.37 134.63 L258.46 134.98 L259.24 135.46 L259.67 136.07 L259.73 136.82 L259.43 137.69 L258.81 138.64 L257.96 139.65 L256.99 140.68 L256.00 141.69 L255.11 142.64 L254.43 143.51 L254.05 144.29 L254.02 144.96 L254.37 145.55 L255.07 146.05 L256.08 146.50 L257.31 146.92 L258.65 147.34 L260.00 147.79 L261.22 148.28 L262.22 148.83 L262.90 149.45 L263.20 150.14 L263.11 150.89 L262.64 151.68 L261.85 152.50 L260.82 153.32 L259.66 154.14 L258.50 154.93 L257.44 155.69 L256.61 156.42 L256.08 157.10 L255.92 157.76 L256.14 158.40 L256.73 159.03 L257.64 159.67 L258.76 160.32 L260.00 161.00" class="photon-stroke" stroke="#0067ac" stroke-width="2.6" fill="none"/>
-<path transform="translate(190 161) rotate(0)" d="M-7 -6 L8 0 L-7 6Z" class="electron-fill" fill="#25334b"/>
-<circle cx="120" cy="161" r="4.6" class="vertex-fill" fill="#b84400"/>
-<text x="108" y="149" text-anchor="middle" class="point-fill" fill="#933500" font-size="20" font-family="DejaVu Sans">x₂</text>
-<circle cx="260" cy="161" r="4.6" class="vertex-fill" fill="#b84400"/>
-<text x="272" y="149" text-anchor="middle" class="point-fill" fill="#933500" font-size="20" font-family="DejaVu Sans">x₁</text>
 <text x="190" y="205" text-anchor="middle" class="survives-fill" fill="#006446" font-size="16" font-family="DejaVu Sans">Survives</text>
 </g>
 </svg>
