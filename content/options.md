@@ -89,6 +89,8 @@ $$
 >  $$
 >
 >  Here $\tau$, $F$, $K$ and $\Phi_\pm$ are defined as in the Bachelier model.
+> Here $\tau = T - t$ is the remaining time, $F = e^{r\tau}S$ the forward price of the stock and $K$ the strike price of the option. Further, $\phi(x)=\frac{e^{-x^2/2}}{\sqrt{2\pi}}$ is the density of the standard normal distribution and $\Phi_\pm(x) = \pm\int_{-\infty}^{\pm x} \phi(u)\,\mathrm{d}u$ with positive sign for the call and negative for the put option.
+
 
 ### Expectation value
 
