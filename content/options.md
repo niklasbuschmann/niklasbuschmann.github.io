@@ -106,7 +106,7 @@ $$
 \end{aligned}
 $$
 
-### **Black-Scholes
+### Black-Scholes
 
 The final stock price is **log-normally distributed** around the mean $Se^{\mu\tau-\frac{1}{2}\tau\sigma^2}$.
 
