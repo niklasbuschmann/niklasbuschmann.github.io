@@ -2,7 +2,7 @@
 title: "Notes on Statistics"
 pubDate: 2025-10-01
 categories: [Statistics]
-description: Bayesian and frequentist parameter estimation, confidence intervals and asymptotic behavior.
+description: Bayesian and frequentist parameter estimation, confidence intervals and asymptotic behavioor.
 ---
 
 Some notes and theorems about the estimation of parameters with Bayesian and Frequentist methods and their convergence in the limit of many observations.
@@ -25,7 +25,7 @@ Some notes and theorems about the estimation of parameters with Bayesian and Fre
 
 ### Bayes' Theorem
 
-From the definition of the [conditional probability](https://en.wikipedia.org/wiki/Conditional_probability) $P(X|Y) \equiv \frac{P(X \cap Y)}{P(Y)}$ one gets the Bayes' Theorem:
+From the definition of the [conditional probability](https://en.wikipedia.org/wiki/Conditional_probability) $P(X|Y) \equiv \frac{P(X \cap Y)}{P(Y)}$ one gets Bayes' Theorem:
 
 $$
   P(X|Y)P(Y) = P(X \cap Y) = P(Y|X)P(X)
@@ -164,7 +164,7 @@ $$
 \end{aligned}
 $$
 
-Where by definition the median is the value for that the cumulative probabilities above and below are equal.
+Where by definition the median is the value for which the cumulative probabilities above and below are equal.
 
 #### Mean 0-1 error
 
@@ -302,7 +302,7 @@ $$
   \left(\partial_\theta\mathbb{E}[\hat{\theta}]\right)^2 = \mathbb{E}\left[(\hat{\theta}-\theta) \partial_\theta \ln \mathbb{P}(\mathbf{x}|\theta)\right]^2 \leq \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right]\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]
 $$
 
-For unbiased estimators $\left(\mathbb{E}[\hat{\theta}] = \theta \right)$ this gives a lower bound on the mean squared error as the inverse of the fisher information $I(\theta)$:
+For unbiased estimators $\left(\mathbb{E}[\hat{\theta}] = \theta \right)$ this gives a lower bound on the mean squared error as the inverse of the Fisher information $I(\theta)$:
 
 $$
   \mathbb{E}\left[\left(\hat{\theta}-\theta\right)^2\right] \geq \frac{1}{I(\theta)} 
