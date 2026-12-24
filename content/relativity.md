@@ -118,10 +118,10 @@ $$
   \overset{!}{=}\partial'^\top\eta\partial'
 $$
 
-This requires $\Lambda\eta\Lambda^\top=\eta$. Taking the inverse of both sides and using $\eta^{-1}=\eta$ gives an equivalent condition, which characterizes the set of all linear transformations that leave the wave operator unchanged:
+Hence all transformations that leave the wave operator unchanged must satisfy:
 
 $$
-  \Lambda^\top\eta\Lambda=\eta
+  \Lambda\eta\Lambda^\top=\eta
 $$
 
 Let us look for a transformation that mixes time with the $x$ direction only. Since $\cosh^2\theta-\sinh^2\theta=1$, the condition is satisfied by the **hyperbolic rotation**
