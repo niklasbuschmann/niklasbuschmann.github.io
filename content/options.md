@@ -115,7 +115,7 @@ For the **normal distribution** one can partially integrate:
 > $$
 >
  
-For the **log-normal distribution** one can complete the square in the exponential function:
+For the **log-normal distribution** we can use the identity $e^{ax}\phi'\left(x+\frac a2\right) =\phi'\left(x-\frac a2\right)$:
 
 >
 > $$
