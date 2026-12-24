@@ -194,7 +194,7 @@ $$
 The cumulative waiting time for $n$ events is the sum of $n$ exponential distributions. Since the exponential distribution is a special case of a $\chi^2$ distribution with $k=2$ we can get the sum of $n$ exponential distributions simply as $\chi^2$ distribution with $k=2n$:
 
 $$
-  \mathbb{P}(\chi^2=2\lambda x, k=2n) = \frac{(2\lambda x)^{n-1}}{2^n\Gamma(n)}e^{-\lambda x}\frac{\mathrm{d}\chi^2}{\mathrm{d}x} = \frac{\lambda^n x^{n-1}}{(n-1)!}e^{-\lambda x}
+  \mathbb{P}(x) = \frac{(2\lambda x)^{n-1}}{2^n\Gamma(n)}e^{-\lambda x}\frac{\mathrm{d}\chi^2}{\mathrm{d}x} = \frac{\lambda^n x^{n-1}}{(n-1)!}e^{-\lambda x}
 $$
 
 ![Erlang waiting-time densities for the first, third, and sixth events of a Poisson process with rate 1.](/erlang.svg)
