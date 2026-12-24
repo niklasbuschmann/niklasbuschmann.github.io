@@ -102,7 +102,7 @@ $$
 
 ### Reference prior
 
-A flat prior $\mathbb{P}(\theta)=1$ seems like a sensible choice when having no prior information, but is not invariant under reparameterizations: For example $\mathbb{P}(\sigma)\,\mathrm{d}\sigma=1$ implies $\mathbb{P}(\sigma^2)\,\mathrm{d}\sigma^2=\frac{\mathrm{d}\sigma^2}{2\sigma}$, even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
+A flat prior $\mathbb{P}(\theta)=1$ seems like a sensible choice when having no prior information, but is not invariant under reparameterizations: For example $\mathbb{P}(\sigma)\,\mathrm{d}\sigma=1\,\mathrm{d}\sigma$ implies $\mathbb{P}(\sigma^2)\,\mathrm{d}\sigma^2=\frac{\mathrm{d}\sigma^2}{2\sigma}$, even though they are the same parameter. A more sensible choice of prior is one that maximizes the difference between prior and posterior distribution. This difference can be measured by the [Kullback-Leibler divergence](https://en.wikipedia.org/wiki/Kullback–Leibler_divergence):
 
 
 $$
@@ -117,7 +117,7 @@ $$
   \approx \ln(\sqrt{1/2\pi e})- \int \mathbb{P}(\theta)\ln \left(\frac{\mathbb{P}(\theta)}{\sqrt{I(\theta)}}\right)\mathrm{d}\theta
 $$
 
-This expression becomes maximal for **Jeffrey's prior**:
+This expression becomes maximal for **Jeffreys prior**:
 
 $$
   \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
