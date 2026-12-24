@@ -184,7 +184,7 @@ $$
 Writing $x = \frac{k}{n}$, $p = \frac{\lambda}{n}$, $\frac{1}{n} = \mathrm{d}x$ and taking the limit $n \to \infty$ yields the waiting time distribution in a Poisson process:
 
 $$
-  \mathbb{P}(x) = \left(1-\frac{\lambda}{n}\right)^{xn} \frac{\lambda}{n} \overset{n\to\infty}{\to} e^{-\lambda x}\lambda\mathrm{d}x
+  P(x) = \left(1-\frac{\lambda}{n}\right)^{xn} \frac{\lambda}{n} \quad\to\quad \mathbb{P}(x)\mathrm{d}x e^{-\lambda x}\lambda\mathrm{d}x
 $$
 
 ![Exponential densities for event rates 0.5, 1, and 2. Higher rates put more probability on short waiting times.](/exponential.svg)
