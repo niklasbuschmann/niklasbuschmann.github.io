@@ -108,7 +108,7 @@ For the **normal distribution** one can partially integrate:
 > $$
 >  \begin{aligned}
 >   e^{r\tau}V
->   &= \pm\int_{\pm K}^\infty (F-K)\phi'\left(\frac{F-F_0-\mu\tau}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}F}{\sqrt{\tau}\sigma} \\
+>   &= \int_K^{\pm\infty} (F-K)\phi'\left(\frac{F-F_0-\mu\tau}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}F}{\sqrt{\tau}\sigma} \\
 >   &= \left[(F-K)\phi\left(\frac{F-F_0-\mu\tau}{\sqrt{\tau}\sigma}\right)\right]_{\pm K}^\infty - \sqrt{\tau}\sigma\int_{\pm K}^\infty \phi\left(\frac{F-F_0-\mu\tau}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}F}{\sqrt{\tau}\sigma} \\
 >   &= (F_0-K+\mu\tau)\phi\left(\frac{F_0-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{F_0-K+\mu\tau}{\sqrt{\tau}\sigma}\right)
 > \end{aligned}
@@ -121,7 +121,7 @@ For the **log-normal distribution** one can complete the square in the exponenti
 > $$
 > \begin{aligned}
 >    e^{r\tau}V
->    &= \pm\int_{\pm K}^\infty (F-K)\phi'\left(\frac{\ln F-\ln F_0-\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\ln F}{\sqrt{\tau}\sigma} \\
+>    &= \int_K^{\pm\infty} (F-K)\phi'\left(\frac{\ln F-\ln F_0-\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\ln F}{\sqrt{\tau}\sigma} \\
 >    &= \pm \int_{\pm \ln K}^\infty e^u\phi'\left(\frac{u-\ln F_0-\mu\tau}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}u}{\sqrt{\tau}\sigma} \mp K\int_{\pm K}^\infty \phi'\left(\frac{\ln F-\ln F_0-\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)\frac{\mathrm{d}\ln F}{\sqrt{\tau}\sigma}  \\
 >    &= e^{\mu\tau}F_0 \phi\left(\frac{\ln F_0-\ln K+\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \phi\left(\frac{\ln F_0-\ln K+\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
 > \end{aligned}
