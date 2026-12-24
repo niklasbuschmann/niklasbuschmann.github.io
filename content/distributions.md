@@ -9,7 +9,7 @@ description: Derivations of common probability distributions, including the Norm
 
 - [Sum of random variables](#probability-of-finding-a-sum-of-random-variables)
 - [Normal distribution](#normal-distribution)
-- [$\chi$ distribution](#chi-distribution)
+- [$\chi$ distribution](#χchiχ-distribution)
 - [Student-t distribution](#student-t-distribution)
 - [Multinomial distribution](#multinomial-coefficient)
 - [Poisson distribution](#poisson-distribution)
