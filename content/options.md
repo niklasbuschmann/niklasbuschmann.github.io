@@ -91,38 +91,25 @@ $$
   V = e^{-r\tau}\int_K^{\pm \infty} (S - K)\mathbb{P}(S) \mathrm{d}S
 $$
 
-The result is:
+For the **Bachalier model** we have a **normal distribution** around the mean $S-\mu\tau$. With the identity $ x\phi'(x)=-\phi''(x) $ we get:
 
 $$
-  V  = \begin{cases}
-    (S+K+\mu\tau-e^{-r\tau})\phi\left(\frac{F-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{F-K+\mu\tau}{\sqrt{\tau}\sigma}\right) & \quad\text{Normal}\\
-    e^{\mu\tau}S \phi\left(\frac{\ln\left(\frac{S}{K}\right)+\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-e^{-r\tau}K \phi\left(\frac{\ln\left(\frac{S}{K}\right)+\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) & \quad\text{Log-Normal}
-  \end{cases}
+\begin{aligned}
+  e^{r\tau}V
+  &= \int_K^{\pm\infty} (\tilde S-K)\phi'\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
+  &= -\int_K^{\pm\infty}\sqrt{\tau}\sigma\phi''\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right)+(K-S-\mu\tau)\phi'\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
+  &= (S-K+\mu\tau)\phi\left(\frac{S-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{S-K+\mu\tau}{\sqrt{\tau}\sigma}\right)
+\end{aligned}
 $$
 
-One can see that the solutions to the Bachalier and Black-Scholes equation are exactly the expectation value of the option when using $\mu = r$ instead of the actual value $\mu$. This is what is meant when one states that the value of the option equals the expectation value under a risk-neutral measure.
+For the **Black-Scholes model** we have a **log-normal distribution** around the mean $Se^{\mu\tau-\frac{1}{2}\tau\sigma^2}$. With the identity $ e^{ax}\phi'\left(x+\frac a2\right) =\phi'\left(x-\frac a2\right) $ we get:
 
-For the **normal distribution** we can use the identity $ x\phi'(x)=-\phi''(x) $:
+$$
+\begin{aligned}
+  e^{r\tau}V
+  &= \int_{\ln K}^{\pm\infty} (\tilde S-K)\phi'\left(\frac{\ln \tilde S-(\ln S+\mu\tau-\frac{1}{2}\tau\sigma^2)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\ln \tilde S}{\sqrt{\tau}\sigma} \\
+  &= e^{\mu\tau}S \phi\left(\frac{\ln \left(\frac{S}{K}\right)+\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \phi\left(\frac{\ln \left(\frac{S}{K}\right)+\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
+\end{aligned}
+$$
 
->
-> $$
->  \begin{aligned}
->   e^{r\tau}V
->   &= \int_K^{\pm\infty} (S-K)\phi'\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
->   &= -\int_K^{\pm\infty}\sqrt{\tau}\sigma\phi''\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right)+(K-S-\mu\tau)\phi'\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
->   &= (S-K+\mu\tau)\phi\left(\frac{S-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{S-K+\mu\tau}{\sqrt{\tau}\sigma}\right)
-> \end{aligned}
-> $$
->
- 
-For the **log-normal distribution** we can use the identity $e^{ax}\phi'\left(x+\frac a2\right) =\phi'\left(x-\frac a2\right)$:
-
->
-> $$
-> \begin{aligned}
->    e^{r\tau}V
->    &= \int_{\ln K}^{\pm\infty} (\tilde S-K)\phi'\left(\frac{\ln \tilde S-(\ln S+\mu\tau-\frac{1}{2}\tau\sigma^2)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\ln \tilde S}{\sqrt{\tau}\sigma} \\
->    &= e^{\mu\tau}S \phi\left(\frac{\ln \left(\frac{S}{K}\right)+\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \phi\left(\frac{\ln \left(\frac{S}{K}\right)+\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
-> \end{aligned}
-> $$
->
+We can see that the value of the option is the expectation value with $\mu = r$ instead of the actual value $\mu$. This is what is meant when one states that the value of the option equals the expectation value under a risk-neutral measure.
