@@ -56,13 +56,13 @@ $$
   \frac{\partial V}{\partial t} + \frac{1}{2}\frac{\partial^2 V}{\partial S^2}\sigma^2 \overset{!}{=} r V - r\frac{\partial V}{\partial S}S
 $$
 
-> Which is solved by:
-> 
->  $$
->    e^{r\tau}V = (F-K)\phi\left(\frac{F-K}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{F-K}{\sqrt{\tau}\sigma}\right)
->  $$
->
->  Here $\tau = T - t$ is the remaining time, $F = e^{r\tau}S$ the forward price of the stock, $K$ the strike price of the option and $\phi(x) = \pm\int_{-\infty}^{\pm x} \frac{e^{-t^2/2}}{\sqrt{2\pi}}\mathrm{d}t$ with positive sign for the call and negative for the put option.
+This differential equation is solved by:
+
+$$
+  V = (S-e^{-r\tau}K)\phi\left(\frac{e^{r\tau}S-K}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{e^{r\tau}S-K}{\sqrt{\tau}\sigma}\right)
+$$
+
+Here $\tau = T - t$ is the remaining time, $S$ the price of the stock, $K$ the strike price of the option and $\phi(x) = \pm\int_{-\infty}^{\pm x} \frac{e^{-t^2/2}}{\sqrt{2\pi}}\mathrm{d}t$ with positive sign for the call and negative for the put option.
 
 In this model, the stock price itself follows a normal-distribution, whereas in a more appropriate model one would expect the stock prices to follow a lognormal-distribution, avoiding the possibility of negative prices.
 
@@ -74,13 +74,13 @@ $$
   \frac{\partial V}{\partial t} + \frac{1}{2}\frac{\partial^2 V}{\partial S^2}S^2\sigma^2 \overset{!}{=} r V - r\frac{\partial V}{\partial S}S
 $$
 
->  This differential equation is solved by:
->
->  $$
->    e^{r\tau}V = F\phi\left(\frac{\ln\left(\frac{F}{K}\right)+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K\phi\left(\frac{\ln\left(\frac{F}{K}\right)-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
->  $$
->
->  Here $\tau = T - t$ is the remaining time, $F = e^{r\tau}S$ the forward price of the stock, $K$ the strike price of the option and $\phi(x) = \pm\int_{-\infty}^{\pm x} \frac{e^{-t^2/2}}{\sqrt{2\pi}}\mathrm{d}t$ with positive sign for the call and negative for the put option.
+This differential equation is solved by:
+
+$$
+  V = S\phi\left(\frac{\ln\left(\frac{S}{K}\right)+r\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-e^{-r\tau}K\phi\left(\frac{\ln\left(\frac{S}{K}\right)+r\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
+$$
+
+Here $\tau = T - t$ is the remaining time, $S$ the price of the stock, $K$ the strike price of the option and $\phi(x) = \pm\int_{-\infty}^{\pm x} \frac{e^{-t^2/2}}{\sqrt{2\pi}}\mathrm{d}t$ with positive sign for the call and negative for the put option.
 
 
 ### Expectation value
