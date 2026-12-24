@@ -13,7 +13,7 @@ The famous [Black-Scholes equation](https://en.wikipedia.org/wiki/Black–Schole
 
 ![Value of a call option.](/call.svg)
 
-### Random Walk
+## Random Walk
 
 Assume one takes steps of equal size $s$ after a fixed interval $\tau$, with the direction of each step decided randomly between up and down. After the time $t$ there will have been made $\frac{t}{\tau}$ steps, and the probability of then being at point $x(t)$ will after many steps, by the [central limit theorem](https://en.wikipedia.org/wiki/Central_limit_theorem), follow a normal distribution with expectation value $\mathbb{E}[x] = \frac{t}{\tau} (p_\uparrow-p_\downarrow) s =: \mu t$ and variance $\mathbb{V}[x] = \frac{t}{\tau} 4p_\uparrow p_\downarrow s^2 =: \sigma^2 t$.
 
@@ -21,7 +21,7 @@ Taking the limit $\tau \to 0$ while keeping $\mu$ and $\sigma^2$ constant result
 
 ![Random walk](/random-walk.svg)
 
-### Itô's lemma
+## Itô's lemma
 
 If one now assumes that the price of a stock is governed by such a Brownian motion, and the option price $V(S, t)$ depends only on the stock price $S$ and time $t$, with the other parameters $\mu, \sigma, r$ assumed to be constant, then one can look at the change $\Delta V(S, t)$ after the time $\Delta t$ by using the Taylor expansion of $V$:
 
@@ -34,7 +34,7 @@ $$
 
 Compared to the usual chain rule, there is now an additional term $\frac{1}{2}\frac{\partial^2 V}{\partial S^2}(\Delta S)^2$ due to the fact that $\Delta S$ is of the order $\sqrt{\Delta t}$, requiring one to include the second order term $(\Delta S)^2$ when looking at changes of the order $\Delta t$.
 
-### Delta hedging
+## Delta hedging
 
 Since there is still a $\Delta S$ term in the expression for $\Delta V$, the time derivative of the option price is also divergent. But this is not the case when looking at the delta-hedged portfolio $V - \frac{\partial V}{\partial S}S$:
 
@@ -46,7 +46,7 @@ Since the first-order price-swings of the portfolio have been eliminated and onl
 
 ![Delta and gamma of a call option.](/delta.svg)
 
-### Bachelier model
+## Bachelier model
 
 The only remaining part is the expression for $(\Delta S)^2$. Assuming the stock price itself follows a Brownian motion, then $\mathbb{E}[(\Delta S)^2] = \sigma^2\Delta t$ and $\mathbb{V}[(\Delta S)^2] = 2\sigma^4(\Delta t)^2$, up to leading order in $\Delta t$. Here the random part behaves much nicer and causes no divergence in the limit $\Delta t \to 0$. Summing over the $T/\Delta t$ time steps until expiration, the variance of the random parts is of order $\Delta t$ and vanishes in the limit $\Delta t \to 0$. By the [law of large numbers](https://en.wikipedia.org/wiki/Law_of_large_numbers) the random parts thus cancel each other and we can replace $(\Delta S)^2$ by its expectation value $\mathbb{E}[(\Delta S)^2] = \sigma^2\Delta t$.
 
@@ -66,7 +66,7 @@ Here $\tau = T - t$ is the remaining time, $S$ the price of the stock, $K$ the s
 
 In this model, the stock price itself follows a normal-distribution, whereas in a more appropriate model one would expect the stock prices to follow a lognormal-distribution, avoiding the possibility of negative prices.
 
-### Black-Scholes model
+## Black-Scholes model
 
 To get to the lognormal distribution, one needs to instead assume that the logarithm of the stock price follows a Wiener process: $\Delta \ln S \sim \mathcal{N}(t \mu, t \sigma^2)$. Using $\Delta \ln S = \frac{\Delta \ln S}{\Delta S}\Delta S = - \frac{\Delta S}{S} \implies (\Delta S)^2 = (S\Delta \ln S)^2$ and again using the expectation value $\mathbb{E}[(\Delta S)^2] = S^2\sigma^2 \Delta t$ yields the Black-Scholes equation:
 
@@ -83,7 +83,7 @@ $$
 Here $\tau = T - t$ is the remaining time, $S$ the price of the stock, $K$ the strike price of the option and $\phi(x) = \pm\int_{-\infty}^{\pm x} \frac{e^{-t^2/2}}{\sqrt{2\pi}}\mathrm{d}t$ with positive sign for the call and negative for the put option.
 
 
-### Expectation value
+## Expectation value
 
 Instead of delta hedging one could alternatively just calculate the expected value of the option at expiration, using e.g. a normal or log-normal distribution for the outcomes:
 
@@ -91,7 +91,9 @@ $$
   V = e^{-r\tau}\int_K^{\pm \infty} (S - K)\mathbb{P}(S) \mathrm{d}S
 $$
 
-For the **Bachalier model** we have a **normal distribution** around the mean $S-\mu\tau$. With the identity $ x\phi'(x)=-\phi''(x) $ we get:
+### Bachalier model
+
+The final stock price is **normally distributed** around the mean $S-\mu\tau$. With the identity $ x\phi'(x)=-\phi''(x) $ we get:
 
 $$
 \begin{aligned}
@@ -102,7 +104,9 @@ $$
 \end{aligned}
 $$
 
-For the **Black-Scholes model** we have a **log-normal distribution** around the mean $Se^{\mu\tau-\frac{1}{2}\tau\sigma^2}$. With the identity $ e^{ax}\phi'\left(x+\frac a2\right) =\phi'\left(x-\frac a2\right) $ we get:
+### **Black-Scholes
+
+The final stock price is **log-normally distributed** around the mean $Se^{\mu\tau-\frac{1}{2}\tau\sigma^2}$. With the identity $ e^{ax}\phi'\left(x+\frac a2\right) =\phi'\left(x-\frac a2\right) $ we get:
 
 $$
 \begin{aligned}
@@ -112,4 +116,4 @@ $$
 \end{aligned}
 $$
 
-We can see that the value of the option is the expectation value with $\mu = r$ instead of the actual value $\mu$. This is what is meant when one states that the value of the option equals the expectation value under a risk-neutral measure.
+The value of the option is thus the expectation value with $\mu = r$ instead of the actual value $\mu$. This is what is meant when one states that the value of the option equals the expectation value under a risk-neutral measure.
