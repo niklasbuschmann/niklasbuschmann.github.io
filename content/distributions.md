@@ -98,7 +98,7 @@ $$
 A change of variables yields the distribution for the sum of squares, called the [$\chi^2$ distribution](https://en.wikipedia.org/wiki/Chi-squared_distribution):
 
 $$
-  \mathbb{P}(\chi^2) = \textrm{p}(\chi)\frac{\mathrm{d} \chi}{\mathrm{d} \chi^2} = \frac{e^{-\chi^2/2}\chi^{n-2}}{\sqrt{2^n}\Gamma\left(\frac{n}{2}\right)}
+  \mathbb{P}(\chi^2) = \mathbb{P}(\chi)\frac{\mathrm{d} \chi}{\mathrm{d} \chi^2} = \frac{e^{-\chi^2/2}\chi^{n-2}}{\sqrt{2^n}\Gamma\left(\frac{n}{2}\right)}
 $$
 
 ![Chi-squared densities for 2, 4, and 8 degrees of freedom, showing how the sum of squares shifts to larger values.](/chi-squared.svg)
