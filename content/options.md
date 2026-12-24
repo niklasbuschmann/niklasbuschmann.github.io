@@ -109,8 +109,8 @@ For the **normal distribution** one can partially integrate:
 >  \begin{aligned}
 >   e^{r\tau}V
 >   &= \int_K^{\pm\infty} (S-K)\phi'\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
->   &= \left[(S-K)\phi\left(\frac{S-S_0-\mu\tau}{\sqrt{\tau}\sigma}\right)\right]_K^{\pm \infty} - \sqrt{\tau}\sigma\int_K^{\pm \infty} \phi\left(\frac{S-S_0-\mu\tau}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}S}{\sqrt{\tau}\sigma} \\
->   &= (S_0-K+\mu\tau)\phi\left(\frac{S_0-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{S_0-K+\mu\tau}{\sqrt{\tau}\sigma}\right)
+>   &= \left[(\tilde S-K)\phi\left(\frac{\tilde S-S-\mu\tau}{\sqrt{\tau}\sigma}\right)\right]_K^{\pm \infty} - \sqrt{\tau}\sigma\int_K^{\pm \infty} \phi\left(\frac{\tilde S-S-\mu\tau}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
+>   &= (S-K+\mu\tau)\phi\left(\frac{S-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{S-K+\mu\tau}{\sqrt{\tau}\sigma}\right)
 > \end{aligned}
 > $$
 >
@@ -122,7 +122,7 @@ For the **log-normal distribution** one can complete the square in the exponenti
 > \begin{aligned}
 >    e^{r\tau}V
 >    &= \int_{\ln K}^{\pm\infty} (\tilde S-K)\phi'\left(\frac{\ln \tilde S-(\ln S+\mu\tau-\frac{1}{2}\tau\sigma^2)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\ln \tilde S}{\sqrt{\tau}\sigma} \\
->    &= e^{\mu\tau}S \phi\left(\frac{\ln K-\ln S-\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \phi\left(\frac{\ln K-\ln S-\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
+>    &= e^{\mu\tau}S \phi\left(\frac{\ln \left(\frac{S}{K}\right)+\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \phi\left(\frac{\ln \left(\frac{S}{K}\right)+\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)
 > \end{aligned}
 > $$
 >
