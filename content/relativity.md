@@ -124,24 +124,24 @@ $$
   \Lambda\eta\Lambda^\top=\eta
 $$
 
-Let us look for a transformation that mixes time with the $x$ direction only. Since $\cosh^2\theta-\sinh^2\theta=1$, the condition is satisfied by the **hyperbolic rotation**
+Replacing $t \mapsto it$ replaces the Minkowski metric $\eta$ with the Euclidean metric and the condition is fulfilled by all rotation matrices.
+
+For rotations between space and time the angle $\theta$ becomes imaginary since:
 
 $$
-  ct'=ct\cosh\theta+x\sinh\theta \qquad x'=x\cosh\theta+ct\sinh\theta.
+  \tan(\theta)=\frac{ix'}{ct'}=iv/c
 $$
 
-A point at rest at $x=0$ must move with velocity $v$ in the new coordinates, so that
+This yields the **Lorentz boost** for $\theta=\tan^{-1}(iv/c)$:
 
 $$
-  \frac vc=\frac{x'}{ct'}=\tanh\theta \qquad
-  \cosh\theta=\frac{1}{\sqrt{1-\tanh^2\theta}}=\gamma \qquad
-  \sinh\theta=\gamma\frac vc.
+  \begin{pmatrix}ict'\\x'\end{pmatrix}=\begin{pmatrix}\cos(\theta) & \sin(\theta)\\ -\sin(\theta) & \cos(\theta)\end{pmatrix}\begin{pmatrix}ict\\x\end{pmatrix}=\frac{1}{\sqrt{1-(\frac{v}{c})^2}}\begin{pmatrix}1 & \frac{iv}{c}\\ -\frac{iv}{c} & 1\end{pmatrix}\begin{pmatrix}ict\\x\end{pmatrix}
 $$
 
-This gives the Lorentz transformation along $x$, also called a **Lorentz boost**:
+or equivalently
 
 $$
-  x'=\gamma(x+vt) \qquad t'=\gamma\left(t+\frac{vx}{c^2}\right)
+  \begin{pmatrix}ct'\\x'\end{pmatrix}=\frac{1}{\sqrt{1-(\frac{v}{c})^2}}\begin{pmatrix}1 & \frac{v}{c}\\ \frac{v}{c} & 1\end{pmatrix}\begin{pmatrix}ct\\x\end{pmatrix}
 $$
 
 For a velocity $\mathbf v$ in any direction, we apply this to the component of $\mathbf r$ parallel to $\mathbf v$ and leave the perpendicular components unchanged. This yields the general formula above.
