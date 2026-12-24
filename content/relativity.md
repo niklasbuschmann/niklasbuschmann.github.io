@@ -132,7 +132,7 @@ $$
   \tan(\theta)=\frac{ix'}{ct'}=iv/c
 $$
 
-This yields the **Lorentz boost** for $\theta=\tan^{-1}(iv/c)=i\tanh^{-1}(v/c)$:
+This yields the **Lorentz boost** for $\theta=\tan^{-1}(iv/c)$:
 
 $$
   \begin{pmatrix}ict'\\x'\end{pmatrix}=\begin{pmatrix}\cos(\theta) & \sin(\theta)\\ -\sin(\theta) & \cos(\theta)\end{pmatrix}\begin{pmatrix}ict\\x\end{pmatrix}
