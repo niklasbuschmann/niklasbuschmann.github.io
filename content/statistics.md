@@ -2,7 +2,7 @@
 title: "Notes on Statistics"
 pubDate: 2025-10-01
 categories: [Statistics]
-description: Bayesian and frequentist parameter estimation, confidence intervals and asymptotic behavioor.
+description: Bayesian and frequentist parameter estimation, confidence intervals and asymptotic behaviour.
 ---
 
 Some notes and theorems about the estimation of parameters with Bayesian and Frequentist methods and their convergence in the limit of many observations.
