@@ -102,14 +102,14 @@ $$
 
 One can see that the solutions to the Bachalier and Black-Scholes equation are exactly the expectation value of the option when using $\mu = r$ instead of the actual value $\mu$. This is what is meant when one states that the value of the option equals the expectation value under a risk-neutral measure.
 
-For the **normal distribution** one can partially integrate:
+For the **normal distribution** we can use the identity $ x\phi'(x)=-\phi''(x) $:
 
 >
 > $$
 >  \begin{aligned}
 >   e^{r\tau}V
 >   &= \int_K^{\pm\infty} (S-K)\phi'\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
->   &= \left[(\tilde S-K)\phi\left(\frac{\tilde S-S-\mu\tau}{\sqrt{\tau}\sigma}\right)\right]_K^{\pm \infty} - \sqrt{\tau}\sigma\int_K^{\pm \infty} \phi\left(\frac{\tilde S-S-\mu\tau}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
+>   &= -\int_K^{\pm\infty}\sqrt{\tau}\sigma\phi''\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right)+(K-S-\mu\tau)\phi'\left(\frac{\tilde S-(S+\mu\tau)}{\sqrt{\tau}\sigma}\right) \frac{\mathrm{d}\tilde S}{\sqrt{\tau}\sigma} \\
 >   &= (S-K+\mu\tau)\phi\left(\frac{S-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{S-K+\mu\tau}{\sqrt{\tau}\sigma}\right)
 > \end{aligned}
 > $$
