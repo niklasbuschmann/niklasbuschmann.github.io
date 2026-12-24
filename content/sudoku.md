@@ -11,16 +11,13 @@ So a simple Python implementation could look like this:
 
 ```python
 def solve(board):
-    if position := next(((x, y) for x in range(9) for y in range(9) if not board[x][y]), None):
-        x, y = position
-        is_adjacent = lambda i, j: i == x or j == y or (x//3)*3 <= i <= (x//3)*3+2 and (y//3)*3 <= j <= (y//3)*3+2
-        neighbors = [board[i][j] for i in range(9) for j in range(9) if is_adjacent(i, j)]
-        for candidate in set(range(1, 10)) - set(neighbors):
-            board[x][y] = candidate
+    for x, y in ((i, j) for i in range(9) for j in range(9) if not board[i][j]):
+        used = {board[i][j] for i in range(9) for j in range(9) if i == x or j == y or (i//3, j//3) == (x//3, y//3)}
+        for board[x][y] in set(range(1, 10)) - used:
             yield from solve(board)
         board[x][y] = 0
-    else:
-        yield board
+        return
+    yield board
 ```
 
 **World's hardest sudoku**
