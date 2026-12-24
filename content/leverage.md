@@ -17,7 +17,6 @@ description: Backtesting leveraged returns of the S&P 500 for different leverage
   #caption small, text, output {color: light-dark(#777, #bbb)!important;}
   #controls small input {vertical-align: top;}
 </style>
-<p>The chart shows the growth of $1 invested in the S&P 500 with dividends reinvested. With 2× leverage, every dollar of equity is matched by a borrowed dollar, and the ratio is restored each month. Leverage multiplies the return above the interest rate, but losses from volatility grow with its square, so doubling the leverage does not double the growth rate.</p>
 <figure>
   <figcaption id="caption">
     <small id="period"></small>
@@ -32,8 +31,9 @@ description: Backtesting leveraged returns of the S&P 500 for different leverage
     <input id="history" type="range" min="12" max="1868" step="1" value="1200">
   </div>
   <hr>
+  <p>The chart shows the growth of $1 invested in the S&P 500 with dividends reinvested. With 2× leverage, every dollar of equity is matched by a borrowed dollar, and the ratio is restored each month. Leverage multiplies the return above the interest rate, but losses from volatility grow with its square, so doubling the leverage does not double the growth rate.</p>
   <blockquote>
-    <p id="note"><b>Note</b>: This uses the 10yr US Treasury yield for interest calculation. Dividends are reinvested. <b>Source</b>: <a href="https://datahub.io/core/s-and-p-500">Robert Shiller / Datahub</a>.</p>
+    <p id="note"><b>Note</b>: This uses the 10yr US Treasury yield for interest calculation. <b>Source</b>: <a href="https://datahub.io/core/s-and-p-500">Robert Shiller / Datahub</a>.</p>
   </blockquote>
 </figure>
 
