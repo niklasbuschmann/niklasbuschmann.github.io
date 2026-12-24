@@ -93,7 +93,9 @@ $$
 
 ### Bachalier model
 
-The final stock price is **normally distributed** around the mean $S-\mu\tau$. With the identity $ x\phi'(x)=-\phi''(x) $ we get:
+The final stock price is **normally distributed** around the mean $S-\mu\tau$.
+
+With the identity $ x\phi'(x)=-\phi''(x) $ we get:
 
 $$
 \begin{aligned}
@@ -106,7 +108,9 @@ $$
 
 ### **Black-Scholes
 
-The final stock price is **log-normally distributed** around the mean $Se^{\mu\tau-\frac{1}{2}\tau\sigma^2}$. With the identity $ e^{ax}\phi'\left(x+\frac a2\right) =\phi'\left(x-\frac a2\right) $ we get:
+The final stock price is **log-normally distributed** around the mean $Se^{\mu\tau-\frac{1}{2}\tau\sigma^2}$.
+
+With the identity $ e^{ax}\phi'\left(x+\frac a2\right) =\phi'\left(x-\frac a2\right) $ we get:
 
 $$
 \begin{aligned}
