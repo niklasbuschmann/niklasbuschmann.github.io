@@ -132,13 +132,13 @@ $$
   \tan(\theta)=\frac{ix'}{ct'}=iv/c
 $$
 
-This yields the **Lorentz boost**:
+This yields the **Lorentz boost** for $\theta=\tan^{-1}(iv/c)=i\tanh^{-1}(v/c)$:
 
 $$
-  \begin{pmatrix}ict'\\x'\end{pmatrix}=\begin{pmatrix}\cos(\tan^{-1}(iv/c)) & \sin(\tan^{-1}(iv/c))\\ -\sin(\tan^{-1}(iv/c)) & \cos(\tan^{-1}(iv/c))\end{pmatrix}\begin{pmatrix}ict\\x\end{pmatrix}
+  \begin{pmatrix}ict'\\x'\end{pmatrix}=\begin{pmatrix}\cos(\theta) & \sin(\theta)\\ -\sin(\theta) & \cos(\theta)\end{pmatrix}\begin{pmatrix}ict\\x\end{pmatrix}
 $$
 
-With $\cos(\tan^{-1}(x))=1/\sqrt{1+x^2}$ and $\sin(\tan^{-1}(x))=x/\sqrt{1+x^2}$ and moving back from  $it \mapsto t$ we get:
+Simplifying the expressions and moving back to real time  $it \mapsto t$ yields:
 
 $$
   \begin{pmatrix}ct'\\x'\end{pmatrix}=\frac{1}{\sqrt{1-(\frac{v}{c})^2}}\begin{pmatrix}1 & \frac{v}{c}\\ \frac{v}{c} & 1\end{pmatrix}\begin{pmatrix}ct\\x\end{pmatrix}
