@@ -121,7 +121,7 @@ $$
 
 ### Multinomial coefficient
 
-Suppose you wants to arrange $k_i$ copys of $i$ different things into $n = \sum_i k_i$ bins. How many distinct ways $\binom{n}{k_1,\dots,k_i}$ are there to do this?
+Suppose you want to arrange $k_i$ copies of $i$ different things into $n = \sum_i k_i$ bins. How many distinct ways $\binom{n}{k_1,\dots,k_i}$ are there to do this?
 
 Starting with the case that each thing is unique (all $k_i$ = 1), then the first bin can be filled with one of $n$ things, the second with $(n-1)$ remaining things, and so on, yielding $n!$ distinct possibilities:
 
@@ -135,11 +135,11 @@ $$
   \binom{n}{k_1,\dots,k_i}  = \frac{n!}{k_1!,\dots,k_i!}= \frac{n!}{\prod_i k_i!}
 $$
 
-> What if multiple things can go into one bin? This problem can be reduce to the previous problem by adding $n-1$ separators to the number of bins and treating the separators as an additional category of thing that can be place in a single-occupied bin.
+> What if multiple things can go into one bin? This problem can be reduced to the previous problem by adding $n-1$ separators to the number of bins and treating the separators as an additional category of thing that can be placed in a single-occupied bin.
 
 #### Multinomial distribution
 
-Now what is the probability $\textrm{P}(k_1,\dots,k_i)$ when measuring $n = \sum_i k_i$ outcomes that there will be $k_i$ outcomes of each type $i$? With the probabilities $p_i$ of measuring outcome $i$ in a single observation the total proability $P$ is then the number of possibilities realizing this outcome multiplied by the product all of the $p_i$:
+Now what is the probability $\textrm{P}(k_1,\dots,k_i)$ when measuring $n = \sum_i k_i$ outcomes that there will be $k_i$ outcomes of each type $i$? With the probabilities $p_i$ of measuring outcome $i$ in a single observation the total probability $P$ is then the number of possibilities realizing this outcome multiplied by the product of all the $p_i$:
 
 $$
   \textrm{P}(k_1,\dots,k_i) = \binom{n}{k_1,\dots,k_i} \prod_i p_i^{k_i} = n!\prod_i \frac{p_i^{k_i}}{k_i!}
@@ -156,7 +156,7 @@ $$
 
 ### Poisson distribution
 
-Now taking the limit $n \to \infty$ and $p_i \to 0$ while keeping the expectation values $\lambda_i \equiv n \cdot p_i$ constant yields the Poisson distribution. With the requirement $\sum_i p_i = 1$ we set $p_0 \equiv 1-\sum_i p_i = 1-\sum_i \frac{\lambda_i}{n}$ as the probability of nothing happening during one of the $n$ obervations and $k_0 \equiv n-\sum_i k_i \equiv n-k$ as the number of times this happens. The probability of observing each event ${k_i}$ times is then given by:
+Now taking the limit $n \to \infty$ and $p_i \to 0$ while keeping the expectation values $\lambda_i \equiv n \cdot p_i$ constant yields the Poisson distribution. With the requirement $\sum_i p_i = 1$ we set $p_0 \equiv 1-\sum_i p_i = 1-\sum_i \frac{\lambda_i}{n}$ as the probability of nothing happening during one of the $n$ observations and $k_0 \equiv n-\sum_i k_i \equiv n-k$ as the number of times this happens. The probability of observing each event ${k_i}$ times is then given by:
 
 $$
 \begin{aligned}
