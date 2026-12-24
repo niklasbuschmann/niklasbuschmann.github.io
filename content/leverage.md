@@ -17,6 +17,7 @@ description: Backtesting leveraged returns of the S&P 500 for different leverage
   #caption small, text, output {color: light-dark(#777, #bbb)!important;}
   #controls small input {vertical-align: top;}
 </style>
+<p>The chart shows the growth of $1 invested in the S&P 500 with dividends reinvested. With 2× leverage, every dollar of equity is matched by a borrowed dollar, and the ratio is restored each month. Leverage multiplies the return above the interest rate, but losses from volatility grow with its square, so doubling the leverage does not double the growth rate.</p>
 <figure>
   <figcaption id="caption">
     <small id="period"></small>
