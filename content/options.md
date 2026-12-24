@@ -88,7 +88,7 @@ Here $\tau = T - t$ is the remaining time, $S$ the price of the stock, $K$ the s
 Instead of delta hedging one could alternatively just calculate the expected value of the option at expiration, using e.g. a normal or log-normal distribution for the outcomes:
 
 $$
-  V = e^{-r\tau}\int_K^{\pm \infty} (S - K)\matbb{P}(S) \mathrm{d}S
+  V = e^{-r\tau}\int_K^{\pm \infty} (S - K)\mathbb{P}(S) \mathrm{d}S
 $$
 
 The result is:
