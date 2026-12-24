@@ -2,7 +2,7 @@
 const { id } = Astro.props;
 
 const series = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
-const erlang = id === 'probability-distributions' ? [
+const erlang = id === 'distributions' ? [
   { shape: 2, factorial: 1, color: 'light-dark(#7454b5, #c4a4ff)' },
   { shape: 4, factorial: 6, color: 'light-dark(#2858b4, #82b4ff)' },
   { shape: 8, factorial: 5040, color: 'light-dark(#14847f, #62d7c6)' },
@@ -17,10 +17,10 @@ const erlang = id === 'probability-distributions' ? [
 
 const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
 const finance = ['options', 'leverage', 'valuations'].includes(id);
-const blue = ['sudoku', 'cramer-rao', 'statistics', 'statistic', 'probability-distributions', 'least-squares'];
+const blue = ['sudoku', 'cramer-rao', 'statistics', 'statistic', 'distributions', 'least-squares'];
 const ink = finance ? 'light-dark(#bf571e, #ffb37b)' : id === 'so10' ? 'light-dark(#7152bd, #c6abff)' : id === 'geometric-algebra' ? 'light-dark(#5b52b4, #c6abff)' : blue.includes(id) ? 'light-dark(#2454c6, #90baff)' : 'light-dark(#244bc3, #24468a)';
 
-const showGrid = finance || id === 'probability-distributions';
+const showGrid = finance || id === 'distributions';
 const backgrounds = {
   'geometric-algebra': 'light-dark(#f0effc, #3a3455)',
   'so10': 'light-dark(#f4f1fa, #3a3455)',
@@ -28,7 +28,7 @@ const backgrounds = {
   'valuations': 'light-dark(#fff2e6, #493631)',
   'leverage': 'light-dark(#fff2e8, #493631)',
   'options': 'light-dark(#faf2ed, #493631)',
-  'probability-distributions': 'light-dark(#f1f1fc, #303951)',
+  'distributions': 'light-dark(#f1f1fc, #303951)',
   'least-squares': 'light-dark(#edf1fa, #2b3953)',
 };
 const background = backgrounds[id] ?? 'light-dark(#edf1fa, #2b3953)';
@@ -201,7 +201,7 @@ const project = id === 'contrast' ? {
     })}
   </> :
 
-  id === 'probability-distributions' ? <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
+  id === 'distributions' ? <g stroke="none" stroke-linecap="round" stroke-linejoin="round">
     {erlang.map(({ d, color }) => <path d={d + 'L149 83H12Z'} fill={color} opacity=".19"/>)}
     {erlang.map(({ d, color }) => <path d={d} stroke={color} stroke-width="1.9"/>)}
     <path d="M10 83H150" stroke="light-dark(#183f89, #bbd5ff)" stroke-width="1.1" opacity=".64"/>
