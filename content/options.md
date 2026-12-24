@@ -88,23 +88,19 @@ Here $\tau = T - t$ is the remaining time, $S$ the price of the stock, $K$ the s
 Instead of delta hedging one could alternatively just calculate the expected value of the option at expiration, using e.g. a normal or log-normal distribution for the outcomes:
 
 $$
-  e^{r\tau}V = \int_K^{\pm \infty} (F - K)\textrm{p}(F) \mathrm{d}F
+  V = e^{-r\tau}\int_K^{\pm \infty} (S - K)\matbb{P}(S) \mathrm{d}S
 $$
 
-Where $\tau = T - t$ is the remaining time, $F = e^{r\tau}S$ the forward price of the stock and $K$ the strike price of the option. The result is:
+The result is:
 
 $$
-  e^{r\tau}V  = \begin{cases}
-    (F-K+\mu\tau)\phi\left(\frac{F-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{F-K+\mu\tau}{\sqrt{\tau}\sigma}\right) & \quad\text{Normal}\\
-    e^{\mu\tau}F \phi\left(\frac{\ln\left(\frac{F}{K}\right)+\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-K \phi\left(\frac{\ln\left(\frac{F}{K}\right)+\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) & \quad\text{Log-Normal}
+  V  = \begin{cases}
+    (S+K+\mu\tau-e^{-r\tau})\phi\left(\frac{F-K+\mu\tau}{\sqrt{\tau}\sigma}\right)+\sqrt{\tau}\sigma\phi'\left(\frac{F-K+\mu\tau}{\sqrt{\tau}\sigma}\right) & \quad\text{Normal}\\
+    e^{\mu\tau}S \phi\left(\frac{\ln\left(\frac{S}{K}\right)+\mu\tau+\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right)-e^{-r\tau}K \phi\left(\frac{\ln\left(\frac{S}{K}\right)+\mu\tau-\frac{1}{2}\tau\sigma^2}{\sqrt{\tau}\sigma}\right) & \quad\text{Log-Normal}
   \end{cases}
 $$
 
-Where $\phi(x) = \pm\int_{-\infty}^{\pm x} \frac{e^{-t^2/2}}{\sqrt{2\pi}}\mathrm{d}t$ with positive sign for the call and negative for the put option.
-
-One can see that the solutions to the Bachalier and Black-Scholes equation are exactly the expectation value of the option when using $\mu = 0$ instead of the actual value $\mu$. This is what is meant when one states that the value of the option equals the expectation value under a risk-neutral measure.
-
-<details>
+One can see that the solutions to the Bachalier and Black-Scholes equation are exactly the expectation value of the option when using $\mu = r$ instead of the actual value $\mu$. This is what is meant when one states that the value of the option equals the expectation value under a risk-neutral measure.
 
 For the **normal distribution** one can partially integrate:
 
@@ -131,5 +127,3 @@ For the **log-normal distribution** one can complete the square in the exponenti
 > \end{aligned}
 > $$
 >
-
-</details>
