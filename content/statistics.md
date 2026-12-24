@@ -46,7 +46,7 @@ $$
 The four probability densities are then:
  - the **posterior** $\mathbb{P}(\theta|\mathbf{x})$ which is the probability of the parameter being $\theta$ considering that $\mathbf{x}$ was measured
  - the **likelihood** $\mathbb{P}(\mathbf{x}|\theta)$ which is the probability of measuring $\mathbf{x}$ for a given parameter $\theta$
- - the **prior** $\mathbb{P}(\theta)$ which is the assumed distribution of the parameter $\theta$ for many repeated experiments
+ - the **prior** $\mathbb{P}(\theta)$ which is the assumed distribution of the parameter $\theta$
  - the **marginal probability** $\mathbb{P}(\mathbf{x})$ of measuring $\mathbf{x}$ averaged over all possible parameters $\theta$
 
 After the posterior has been found, the new probability $\int \mathbb{P}(\tilde{x}|\theta)\mathbb{P}(\theta|\mathbf{x})\mathrm{d}\theta$ is called **posterior predictive distribution**.
@@ -120,7 +120,7 @@ $$
 This expression becomes maximal for **Jeffreys prior**:
 
 $$
-  \mathbb{P}(\theta) = \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
+  \mathbb{P}(\theta) \propto \sqrt{I(\theta)} \equiv \sqrt{\mathbb{E}\left[\left(\partial_\theta \ln\mathbb{P}(\mathbf{x}|\theta)\right)^2\right]}
 $$
 
 ### Credible intervals
