@@ -129,7 +129,7 @@ Replacing $t \mapsto it$ replaces the Minkowski metric $\eta$ with the Euclidean
 For rotations between space and time the angle $\theta$ becomes imaginary since:
 
 $$
-  \tan(\theta)=\frac{ix'}{ct'}=iv/c
+  \tan(\theta)=\frac{ix'}{ct'}=i\frac{v}{c}
 $$
 
 This yields the **Lorentz boost** for $\theta=\tan^{-1}(iv/c)$:
