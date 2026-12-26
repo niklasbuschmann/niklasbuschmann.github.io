@@ -209,13 +209,35 @@ $$
   \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2\right)\left(\phi - c\mathbf{A}\right) = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
 $$
 
-<!---The Lorentz force law can then be expressed as:
-
 $$
   (c\rho + \mathbf{j})(-\mathbf{E}+c\mathbf{B}\bm{I})
   = -\underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} - c\underbrace{(\rho\mathbf{E} + \mathbf{j}\times\mathbf{B})}_{\textrm{electric monopole force}} + c^2\underbrace{\left(\rho\mathbf{B} - \mathbf{j}\times\frac{\mathbf{E}}{c^2}\right)}_{\textrm{magnetic monopole force}} \bm{I} + c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{power}}\bm{I}
 $$
--->
+
+### Rotors
+
+Given two orthogonal unit vectors $\mathbf{\hat u}$ and $\mathbf{\hat v}$ we have $(\mathbf{\hat u}\mathbf{\hat v})^2=-1$. Using Euler's formula we can thus define:
+
+$$
+  R:=e^{-\mathbf{\hat u}\mathbf{\hat v}\varphi/2}
+  =\cos\frac{\varphi}{2}-\mathbf{\hat u}\mathbf{\hat v}\sin\frac{\varphi}{2}
+$$
+
+Let us denote by $\widetilde R$ the result of reversing the order of all multiplied basis vectors. Since $\mathbf{\hat v}\mathbf{\hat u}=-\mathbf{\hat u}\mathbf{\hat v}$ we have $\widetilde R=R^{-1}$.
+
+Calculating the following products yields:
+
+$$
+\begin{aligned}
+  R\mathbf{\hat u}\widetilde R &= \cos\varphi\,\mathbf{\hat u}+\sin\varphi\,\mathbf{\hat v}\\
+  R\mathbf{\hat v}\widetilde R &= -\sin\varphi\,\mathbf{\hat u}+\cos\varphi\,\mathbf{\hat v}
+\end{aligned}
+$$
+
+Any vector orthogonal to both $\mathbf{\hat u}$ and $\mathbf{\hat v}$ commutes with their product and thus remains unchanged.
+
+Such elements are called **rotors** and allow us to rotate an arbitrary vector $\mathbf a$ by an angle $\varphi$ in the plane spanned by $\mathbf{\hat u}$ and $\mathbf{\hat v}$, independent of the number of dimensions.
+
 
 ## Part 4: Four Dimensions
 
@@ -352,6 +374,34 @@ This construction can be continued for **higher dimensions**, starting with an e
 $$
   \mathbf{e}_i' = \begin{pmatrix}-\mathbf{e}_i & 0\\ 0 & \mathbf{e}_i\end{pmatrix} \qquad \mathbf{e}_{n+1}' = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \qquad \mathbf{e}_{n+2}' = \begin{pmatrix}0 & -i\cdot\mathbf{1}\\ i\cdot\mathbf{1} & 0\end{pmatrix}
 $$
+
+### Spinors
+
+Let us see what happens when two rotations $\psi$ and $R$ are applied successively to a vector $\mathbf a$:
+
+$$
+  R(\psi\mathbf a\widetilde\psi)\widetilde R
+  =(R\psi)\mathbf a\widetilde{(R\psi)}
+$$
+
+While vectors thus transform as $\mathbf a\rightarrow R\mathbf a\widetilde R$, the rotor describing their orientation simply transforms as $\psi\rightarrow R\psi$. This is the transformation law of a **spinor**.
+
+One interesting consequence is that a rotation by $360^\circ$ yields $R=-1$, leaving ordinary vectors unchanged while changing the sign of a spinor.
+
+In three dimensions we can use the previously derived matrix representation of quaternions:
+
+$$
+  \psi=a+b\mathbf{e_x}\mathbf{e_y}+c\mathbf{e_z}\mathbf{e_x}+d\mathbf{e_y}\mathbf{e_z}
+  =\begin{pmatrix}a+bi&c+di\\-c+di&a-bi\end{pmatrix}
+$$
+
+Since the second column is completely determined by the first, we can equally well represent $\psi$ by a two-component complex vector:
+
+$$
+  \psi\longleftrightarrow\begin{pmatrix}a+bi\\-c+di\end{pmatrix}
+$$
+
+This is precisely the usual representation of a Pauli spinor in quantum mechanics.
 
 ## Summary
 
