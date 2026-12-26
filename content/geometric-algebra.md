@@ -14,11 +14,13 @@ We will then derive a set of rules that define something named [geometric algebr
 
 - [Vector Multiplication](#vector-multiplication)
 - [Geometric Algebra](#geometric-algebra)
-- [Three dimensions](three-dimensions)
+- [Three dimensions](#three-dimensions)
    - [Quaternions](#quaternions)
    - [Electromagnetism](#electromagnetism)
 - [Rotors](#rotors)
 - [Four dimensions](#four-dimensions)
+   - [Lorentz transformations](#lorentz-transformations)
+   - [Electromagnetism](#electromagnetism)
 - [Scalar and wedge product](#scalar-and-wedge-product)
 - [Matrix representations](#matrix-representations)
 - [Spinors](#spinors)
@@ -205,7 +207,7 @@ $$
   = c\underbrace{\left(\frac{1}{c^2}\frac{\partial \phi}{\partial t}+\mathbf{\nabla} \cdot \mathbf{A}\right)}_{=\ 0} + \underbrace{\left(-\mathbf{\nabla}\phi - \frac{\partial \mathbf{A}}{\partial t}\right)}_{=\ \mathbf{E}} + c\underbrace{\left(\mathbf{\nabla} \times \mathbf{A}\right)}_{=\ \mathbf{B}}\bm{I} = \mathbf{E}+ c\mathbf{B}\bm{I}
 $$
 
-This yields the known formular involving the [d'Alembert operator](https://en.wikipedia.org/wiki/D%27Alembert_operator):
+This yields the known formula involving the [d'Alembert operator](https://en.wikipedia.org/wiki/D%27Alembert_operator):
 
 $$
   \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2\right)\left(\phi - c\mathbf{A}\right) = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
@@ -249,7 +251,7 @@ Any vector orthogonal to both $\mathbf{\hat u}$ and $\mathbf{\hat v}$ commutes w
 
 ## Four Dimensions
 
-In four dimensions there are now 16 basis vectors:
+In four dimensions there are now 16 basis elements:
 
 $$
   \{\mathbf{1}, \mathbf{e_t}, \mathbf{e_x}, \mathbf{e_y}, \mathbf{e_z}, \mathbf{e_t}\mathbf{e_x}, \mathbf{e_t}\mathbf{e_y}, \mathbf{e_t}\mathbf{e_z}, \mathbf{e_x}\mathbf{e_y}, \mathbf{e_z}\mathbf{e_x}, \mathbf{e_y}\mathbf{e_z}, \bm{I}\mathbf{e_t}, \bm{I}\mathbf{e_x}, \bm{I}\mathbf{e_y}, \bm{I}\mathbf{e_z}, \bm{I} \}
@@ -334,11 +336,11 @@ $$
    \mathbf{\nabla}\mathbf{F} = \mathbf{\nabla}\mathbf{\nabla}\mathbf{A} = \mu_0\mathbf{j}
 $$
 
-Here $\mathbf{F} = F^{\mu\nu}\bm{\gamma}_\mu\bm{\gamma}_\nu$ is a bivector of the spacetime algebra, whose components $F^{\mu\nu}$ will be the $\mathbf{E}$ and $\mathbf{B}$ field.
+Here $\mathbf{F} = \frac{1}{2}F^{\mu\nu}\bm{\gamma}_\mu\bm{\gamma}_\nu$ is a bivector of the spacetime algebra, whose components $F^{\mu\nu}$ will be the $\mathbf{E}$ and $\mathbf{B}$ field.
 
 ## Scalar and Wedge product
 
-In three dimensions the geometric prouct can be written as:
+In three dimensions the geometric product can be written as:
 
 $$
   \mathbf{a}\mathbf{b} = \mathbf{a}\cdot\mathbf{b} + (\mathbf{a}\times\mathbf{b}) \bm{I} \quad \Leftrightarrow \quad \mathbf{b}\mathbf{a} = \mathbf{a}\cdot\mathbf{b} - (\mathbf{a}\times\mathbf{b}) \bm{I}
@@ -356,7 +358,7 @@ $$
   \mathbf{a}\cdot\mathbf{b} := \frac{\mathbf{a}\mathbf{b}+\mathbf{b}\mathbf{a}}{2} \qquad \mathbf{a}\wedge\mathbf{b} := \frac{\mathbf{a}\mathbf{b}-\mathbf{b}\mathbf{a}}{2}
 $$
 
-The two products satisfy the following rules which can easily be interfered from our general rules:
+The two products satisfy the following rules which can easily be inferred from our general rules:
 
 $$
   \mathbf{e_i} \cdot \mathbf{e_i} = 1 \qquad \mathbf{e_i} \cdot \mathbf{e_j} = 0 \\[1ex]
