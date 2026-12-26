@@ -21,6 +21,7 @@ We will then derive a set of rules that define something named [geometric algebr
 - [Four dimensions](#four-dimensions)
 - [Scalar and wedge product](#scalar-and-wedge-product)
 - [Matrix representations](#matrix-representations)
+- [Spinors](#spinors)
 - [Summary](#summary)
 
 ## Vector Multiplication
@@ -177,7 +178,7 @@ $$
   (\mathbf{e_x}\mathbf{e_y})(\mathbf{e_z}\mathbf{e_x}) = \mathbf{e_y}\mathbf{e_z} \qquad (\mathbf{e_z}\mathbf{e_x})(\mathbf{e_y}\mathbf{e_z}) = \mathbf{e_x}\mathbf{e_y} \qquad (\mathbf{e_y}\mathbf{e_z})(\mathbf{e_x}\mathbf{e_y}) = \mathbf{e_z}\mathbf{e_x}
 $$
 
-Together $\{\mathbf{1}, \mathbf{e_x}\mathbf{e_y}, \mathbf{e_z}\mathbf{e_x}, \mathbf{e_y}\mathbf{e_z}\}$ are isomorphic to the [quaternions](https://en.wikipedia.org/wiki/Quaternion) $\{1, i, j, k\}$, and when multiplicated with ordinary vectors are quite useful as [three-dimensional rotors](https://en.wikibooks.org/wiki/Physics_Using_Geometric_Algebra/Basic_Geometric_Algebra#Rotation_(G3)).
+Together $\{\mathbf{1}, \mathbf{e_x}\mathbf{e_y}, \mathbf{e_z}\mathbf{e_x}, \mathbf{e_y}\mathbf{e_z}\}$ are isomorphic to the [quaternions](https://en.wikipedia.org/wiki/Quaternion) $\{1, i, j, k\}$, and when multiplied with ordinary vectors are useful as [three-dimensional rotors](#rotors).
 
 ### Electromagnetism
 
@@ -277,6 +278,53 @@ $$
 $$
 
 Now, since the [octonions](https://en.wikipedia.org/wiki/Octonion) are not associative, there does not exist a subset of basis vectors isomorphic to them. But the complete three dimensional geometric algebra is isomorphic to the [biquaternions](https://en.wikipedia.org/wiki/Biquaternion) and in four dimensions the scalar, bivectors and pseudoscalar together are isomorphic to the [split-biquaternions](https://en.wikipedia.org/wiki/Split-biquaternion).
+
+
+### Lorentz transformations
+
+Recall that for two orthogonal unit vectors the product squared was equal to $-1$. In spacetime algebra we have for $i,j\in\{1,2,3\}$ :
+
+$$
+  (\bm{\gamma}_0\bm{\gamma}_i)^2=+1 \qquad (\bm{\gamma}_i\bm{\gamma}_j)^2=-1  
+$$
+
+While rotations in purely spatial planes thus behave as before, rotations in planes involving the time dimension yield hyperbolic functions:
+
+$$
+  R=e^{\bm{\gamma}_0\bm{\gamma}_1\varphi/2}
+  =\cosh\frac{\varphi}{2}+\bm{\gamma}_0\bm{\gamma}_1\sinh\frac{\varphi}{2}
+$$
+
+Applying this rotor to the basis vectors yields:
+
+$$
+\begin{pmatrix}
+  R\bm{\gamma}_0\tilde R\\
+  R\bm{\gamma}_1\tilde R
+\end{pmatrix}=
+\begin{pmatrix}
+  \cosh\varphi & -\sinh\varphi\\
+  -\sinh\varphi & \cosh\varphi
+\end{pmatrix}
+\begin{pmatrix}
+  \bm{\gamma}_0\\
+  \bm{\gamma}_1
+\end{pmatrix}
+$$
+
+Identifying $\varphi$ with the [rapidity](https://en.wikipedia.org/wiki/Rapidity) yields $\tanh\varphi=v/c$ and we obtain the familiar [Lorentz boost](https://en.wikipedia.org/wiki/Lorentz_transformation):
+
+$$
+  \begin{pmatrix}ct'\\x'\end{pmatrix}
+  =\frac{1}{\sqrt{1-v^2/c^2}}
+  \begin{pmatrix}
+    1 & -v/c\\
+    -v/c & 1
+  \end{pmatrix}
+  \begin{pmatrix}ct\\x\end{pmatrix}
+$$
+
+Both ordinary rotations and Lorentz boosts can thus be expressed using exactly the same geometric product $R\mathbf{a}\tilde R$.
 
 ### Electromagnetism
 
