@@ -209,34 +209,44 @@ $$
   \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2\right)\left(\phi - c\mathbf{A}\right) = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
 $$
 
-$$
-  (c\rho + \mathbf{j})(-\mathbf{E}+c\mathbf{B}\bm{I})
-  = -\underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} - c\underbrace{(\rho\mathbf{E} + \mathbf{j}\times\mathbf{B})}_{\textrm{electric monopole force}} + c^2\underbrace{\left(\rho\mathbf{B} - \mathbf{j}\times\frac{\mathbf{E}}{c^2}\right)}_{\textrm{magnetic monopole force}} \bm{I} + c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{power}}\bm{I}
-$$
-
-### Rotors
-
-Given two orthogonal unit vectors $\mathbf{\hat u}$ and $\mathbf{\hat v}$ we have $(\mathbf{\hat u}\mathbf{\hat v})^2=-1$. Using Euler's formula we can thus define:
+The Lorentz force law can then be expressed as:
 
 $$
-  R:=e^{-\mathbf{\hat u}\mathbf{\hat v}\varphi/2}
+  (c\rho - \mathbf{j})(\mathbf{E}+c\mathbf{B}\bm{I})
+  = -\underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} + c\underbrace{(\rho\mathbf{E} + \mathbf{j}\times\mathbf{B})}_{\textrm{electric monopole force}} + c^2\underbrace{\left(\rho\mathbf{B} - \mathbf{j}\times\frac{\mathbf{E}}{c^2}\right)}_{\textrm{magnetic monopole force}} \bm{I} - c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{power}}\bm{I}
+$$
+
+## Rotors
+
+For two orthogonal unit vectors $\mathbf{\hat u}$ and $\mathbf{\hat v}$ we get from the multiplication rules that $(\mathbf{\hat u}\mathbf{\hat v})^2=-1$.
+
+Using Euler's formula a **rotor** $ R $ can now be defined as:
+
+$$
+  R=e^{-\mathbf{\hat u}\mathbf{\hat v}\varphi/2}
   =\cos\frac{\varphi}{2}-\mathbf{\hat u}\mathbf{\hat v}\sin\frac{\varphi}{2}
 $$
 
-Let us denote by $\widetilde R$ the result of reversing the order of all multiplied basis vectors. Since $\mathbf{\hat v}\mathbf{\hat u}=-\mathbf{\hat u}\mathbf{\hat v}$ we have $\widetilde R=R^{-1}$.
+Let us denote by $\tilde R=R^{-1}$ the same rotation with the negative angle $ -\varphi $.
 
-Calculating the following products yields:
+Any vector $ \mathbf{a} $ can then be rotated in the $\mathbf{\hat u},\mathbf{\hat v}$ plane by the following operation:
 
 $$
-\begin{aligned}
-  R\mathbf{\hat u}\widetilde R &= \cos\varphi\,\mathbf{\hat u}+\sin\varphi\,\mathbf{\hat v}\\
-  R\mathbf{\hat v}\widetilde R &= -\sin\varphi\,\mathbf{\hat u}+\cos\varphi\,\mathbf{\hat v}
-\end{aligned}
+   R\mathbf{a}\tilde R
+$$
+
+This can be seen by calculating that:
+
+$$
+\begin{pmatrix}R\mathbf{\hat u}\tilde R \\ R\mathbf{\hat v}\tilde R\end{pmatrix} = 
+\begin{pmatrix}
+  \cos\varphi & \sin\varphi\\
+  -\sin\varphi & \cos\varphi
+\end{pmatrix}
+\begin{pmatrix}\mathbf{\hat u} \\ \mathbf{\hat v}\end{pmatrix}
 $$
 
 Any vector orthogonal to both $\mathbf{\hat u}$ and $\mathbf{\hat v}$ commutes with their product and thus remains unchanged.
-
-Such elements are called **rotors** and allow us to rotate an arbitrary vector $\mathbf a$ by an angle $\varphi$ in the plane spanned by $\mathbf{\hat u}$ and $\mathbf{\hat v}$, independent of the number of dimensions.
 
 
 ## Part 4: Four Dimensions
