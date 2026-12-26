@@ -110,9 +110,13 @@ $$
 Because $\{\mathbf{1}, \bm{I}\}$ is now closed under multiplication and both give back a vector when multiplied with a vector, the complete geometric algebra $\{\mathbf{1}, \mathbf{e_x}, \mathbf{e_y}, \bm{I}\}$ is closed under multiplication, with the following multiplication table:
 
 $$
-  \mathbf{e_x}\mathbf{e_x} = \mathbf{1} \quad \mathbf{e_x}\mathbf{e_y} = \bm{I} \quad \mathbf{e_x} \bm{I} = \mathbf{e_y}\\[1ex]
-  \mathbf{e_y}\mathbf{e_x} = - \bm{I} \quad \mathbf{e_y}\mathbf{e_y} = \mathbf{1} \quad \mathbf{e_y} \bm{I} = -\mathbf{e_x}\\[1ex]
-  \bm{I}\mathbf{e_x} = -\mathbf{e_y} \quad \bm{I}\mathbf{e_y}=\mathbf{e_x} \quad \bm{I}^2 = -\mathbf{1}
+\begin{array}{c|cccc}
+  & \mathbf{1} & \mathbf{e_x} & \mathbf{e_y} & \bm{I} \\ \hline
+  \mathbf{1}   & 1            & \mathbf{e_x}  & \mathbf{e_y} & \bm{I} \\
+  \mathbf{e_x} & \mathbf{e_x} & 1             & \bm{I}       & \mathbf{e_y} \\
+  \mathbf{e_y} & \mathbf{e_y} & -\bm{I}       & 1            & -\mathbf{e_x} \\
+  \bm{I}       & \bm{I}       & -\mathbf{e_y} & \mathbf{e_x} & -1
+\end{array}
 $$
 
 In fact the geometric algebra can be generalized to any number of dimensions where for any $i \neq j$:
