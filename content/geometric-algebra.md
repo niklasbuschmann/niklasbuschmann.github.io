@@ -12,17 +12,18 @@ We will then derive a set of rules that define something named [geometric algebr
 
 ### Table of contents
 
-- [Vector Multiplication](#part-1-vector-multiplication)
-- [Geometric Algebra](#part-2-geometric-algebra)
-- [Three dimensions](#part-3-three-dimensions)
+- [Vector Multiplication](#vector-multiplication)
+- [Geometric Algebra](#geometric-algebra)
+- [Three dimensions](three-dimensions)
    - [Quaternions](#quaternions)
    - [Electromagnetism](#electromagnetism)
-- [Four dimensions](#part-4-four-dimensions)
-- [Scalar and wedge product](#part-5-scalar-and-wedge-product)
-- [Matrix representations](#part-6-matrix-representations)
+- [Rotors](#rotors)
+- [Four dimensions](#four-dimensions)
+- [Scalar and wedge product](#scalar-and-wedge-product)
+- [Matrix representations](#matrix-representations)
 - [Summary](#summary)
 
-## Part 1: Vector Multiplication
+## Vector Multiplication
 
 Starting in two dimensions, any vector $\mathbf{a}$ can be written as combination of the two basis vectors $\mathbf{e_x}$ and $\mathbf{e_y}$:
 
@@ -77,7 +78,7 @@ $$
 
 The result contains only two components $\mathbf{e_x}\mathbf{e_x}$ and $\mathbf{e_x}\mathbf{e_y}$, which are called scalar and pseudoscalar, because the scalar stays the same when $\mathbf{e_x}$ and $\mathbf{e_y}$ are flipped and the pseudoscalar changes its sign. The scalar part resembles the definition of the [dot product](https://en.wikipedia.org/wiki/Dot_product) $\ \mathbf{a}\cdot\mathbf{b} = a_1b_1 + a_2b_2$ and the pseudoscalar part resembles the [cross product](https://en.wikipedia.org/wiki/Cross_product) $\ \mathbf{a}\times\mathbf{b} = a_1b_2 - a_2b_1$, since those two are the products invariant under rotations in the plane.
 
-## Part 2: Geometric Algebra
+## Geometric Algebra
 
 We found two fundamental types of multiplication: one that stays the same when the vectors are switched and one that changes its sign.
 
@@ -123,7 +124,7 @@ $$
   \frac{1}{2}\{\mathbf{e}_i,\mathbf{e}_j\} = \delta_{ij}
 $$
 
-## Part 3: Three Dimensions
+## Three Dimensions
 
 In three dimensions there exist eight basis vectors:
 
@@ -196,13 +197,6 @@ $$
   = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
 $$
 
-The Lorentz Force can then be expressed as:
-
-$$
-  (\mathbf{E}+c\mathbf{B}\bm{I})(c\rho - \mathbf{j})
-  = -\underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} + c\underbrace{(\rho\mathbf{E} - \mathbf{B}\times\mathbf{j})}_{\textrm{electric monopole force}} + c^2\underbrace{\left(\rho\mathbf{B} - \mathbf{E}\times\frac{\mathbf{j}}{c^2}\right)}_{\textrm{magnetic monopole force}} \bm{I} - c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{power}}\bm{I}
-$$
-
 Using the [electric potential](https://en.wikipedia.org/wiki/Electric_potential) $\phi$ and [magnetic potential](https://en.wikipedia.org/wiki/Magnetic_vector_potential) $\mathbf{A}$ - and the [Lorenz gauge](https://en.wikipedia.org/wiki/Lorenz_gauge_condition) - we can write:
 
 $$
@@ -214,6 +208,13 @@ This yields the known formular involving the [d'Alembert operator](https://en.wi
 
 $$
   \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2\right)\left(\phi - c\mathbf{A}\right) = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
+$$
+
+The Lorentz Force can then be expressed as:
+
+$$
+  (\mathbf{E}+c\mathbf{B}\bm{I})(c\rho + \mathbf{j})
+  = \underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} + c\underbrace{(\rho\mathbf{E} - \mathbf{B}\times\mathbf{j})}_{\textrm{electric monopole force}} + c^2\underbrace{\left(\rho\mathbf{B} + \mathbf{E}\times\frac{\mathbf{j}}{c^2}\right)}_{\textrm{magnetic monopole force}} \bm{I} + c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{power}}\bm{I}
 $$
 
 ## Rotors
@@ -245,7 +246,7 @@ $$
 Any vector orthogonal to both $\mathbf{\hat u}$ and $\mathbf{\hat v}$ commutes with their product and thus remains unchanged.
 
 
-## Part 4: Four Dimensions
+## Four Dimensions
 
 In four dimensions there are now 16 basis vectors:
 
@@ -287,7 +288,7 @@ $$
 
 Here $\mathbf{F} = F^{\mu\nu}\bm{\gamma}_\mu\bm{\gamma}_\nu$ is a bivector of the spacetime algebra, whose components $F^{\mu\nu}$ will be the $\mathbf{E}$ and $\mathbf{B}$ field.
 
-## Part 5: Scalar and Wedge product
+## Scalar and Wedge product
 
 In three dimensions the geometric prouct can be written as:
 
@@ -323,7 +324,7 @@ $$
 
 This even works in n dimensions as long as n vectors are multiplied for the determinant and n-1 vectors for the cross product - which then returns another pseudovector in a direction orthogonal to all of them.
 
-## Part 6: Matrix representations
+## Matrix representations
 
 It should also be noted that for every geometric algebra there exists a set of square matrices behaving like the basis vectors when combined with the usual matrix addition and multiplication.
 
@@ -421,6 +422,6 @@ $$
 
 Where $\eta_{ij}$ is a metric tensor with [signature](https://en.wikipedia.org/wiki/Metric_signature) $(p, q)$. Since $\eta_{ij}$ is symmetric, there always exists a orthogonal set of basis vectors so that $\eta_{ij}$ [is diagonal](https://en.wikipedia.org/wiki/Spectral_theorem), with p positive and q negative diagonal entries.
 
-## Graphical summary
+**Graphical summary**
 
 ![Geometric product](/geometric-algebra.svg)
