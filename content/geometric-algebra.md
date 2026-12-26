@@ -196,6 +196,13 @@ $$
   = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
 $$
 
+The Lorentz Force can then be expressed as:
+
+$$
+  (\mathbf{E}+c\mathbf{B}\bm{I})(c\rho - \mathbf{j})
+  = -\underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} + c\underbrace{(\rho\mathbf{E} - \mathbf{B}\times\mathbf{j})}_{\textrm{electric monopole force}} + c^2\underbrace{\left(\rho\mathbf{B} - \mathbf{E}\times\frac{\mathbf{j}}{c^2}\right)}_{\textrm{magnetic monopole force}} \bm{I} - c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{power}}\bm{I}
+$$
+
 Using the [electric potential](https://en.wikipedia.org/wiki/Electric_potential) $\phi$ and [magnetic potential](https://en.wikipedia.org/wiki/Magnetic_vector_potential) $\mathbf{A}$ - and the [Lorenz gauge](https://en.wikipedia.org/wiki/Lorenz_gauge_condition) - we can write:
 
 $$
@@ -207,13 +214,6 @@ This yields the known formular involving the [d'Alembert operator](https://en.wi
 
 $$
   \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2\right)\left(\phi - c\mathbf{A}\right) = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
-$$
-
-The Lorentz Force can then be expressed as:
-
-$$
-  (c\rho - \mathbf{j})(\mathbf{E}+c\mathbf{B}\bm{I})
-  = -\underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} + c\underbrace{(\rho\mathbf{E} + \mathbf{j}\times\mathbf{B})}_{\textrm{electric monopole force}} + c^2\underbrace{\left(\rho\mathbf{B} - \mathbf{j}\times\frac{\mathbf{E}}{c^2}\right)}_{\textrm{magnetic monopole force}} \bm{I} - c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{power}}\bm{I}
 $$
 
 ## Rotors
