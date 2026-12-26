@@ -235,7 +235,7 @@ $$
   =\cos\frac{\varphi}{2}-\mathbf{\hat u}\mathbf{\hat v}\sin\frac{\varphi}{2}
 $$
 
-Let us denote by $\tilde R=R^{-1}$ the invers rotation with the negative angle $\varphi\to -\varphi $.
+Let us denote by $\tilde R=R^{-1}$ the inverse rotation with the negative angle $\varphi\to -\varphi $.
 
 Any vector $ \mathbf{a} $ can then be rotated in the $\mathbf{\hat u}\mathbf{\hat v}$ plane by the operation $ R\mathbf{a}\tilde R $.
 
