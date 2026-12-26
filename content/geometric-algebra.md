@@ -209,7 +209,7 @@ $$
   \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2\right)\left(\phi - c\mathbf{A}\right) = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
 $$
 
-The Lorentz force law can then be expressed as:
+The Lorentz Force can then be expressed as:
 
 $$
   (c\rho - \mathbf{j})(\mathbf{E}+c\mathbf{B}\bm{I})
@@ -229,11 +229,7 @@ $$
 
 Let us denote by $\tilde R=R^{-1}$ the same rotation with the negative angle $ -\varphi $.
 
-Any vector $ \mathbf{a} $ can then be rotated in the $\mathbf{\hat u},\mathbf{\hat v}$ plane by the following operation:
-
-$$
-   R\mathbf{a}\tilde R
-$$
+Any vector $ \mathbf{a} $ can then be rotated in the $\mathbf{\hat u}\mathbf{\hat v}$ plane by the operation $ R\mathbf{a}\tilde R $.
 
 This can be seen by calculating that:
 
@@ -385,7 +381,7 @@ $$
   \mathbf{e}_i' = \begin{pmatrix}-\mathbf{e}_i & 0\\ 0 & \mathbf{e}_i\end{pmatrix} \qquad \mathbf{e}_{n+1}' = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \qquad \mathbf{e}_{n+2}' = \begin{pmatrix}0 & -i\cdot\mathbf{1}\\ i\cdot\mathbf{1} & 0\end{pmatrix}
 $$
 
-### Spinors
+## Spinors
 
 Let us see what happens when two rotations $\psi$ and $R$ are applied successively to a vector $\mathbf a$:
 
