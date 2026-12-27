@@ -214,12 +214,14 @@ $$
   \left(\frac{1}{c^2}\frac{\partial^2}{\partial t^2} - \nabla^2\right)\left(\phi - c\mathbf{A}\right) = \frac{\rho}{\epsilon_0} - \mu_0c\mathbf{j}
 $$
 
-The Lorentz Force can then be expressed as:
+The Lorentz force can then be expressed as:
 
 $$
   (\mathbf{E}+c\mathbf{B}\bm{I})(c\rho + \mathbf{j})
   = \underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} + c\underbrace{(\rho\mathbf{E} - \mathbf{B}\times\mathbf{j})}_{\textrm{force}} + c^2\underbrace{\left(\rho\mathbf{B} + \mathbf{E}\times\frac{\mathbf{j}}{c^2}\right)}_{\textrm{dual force}} \bm{I} + c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{dual power}}\bm{I}
 $$
+
+The dual force and power give the Lorentz force experienced by hypothetical magnetic monopoles.
 
 ## Rotors
 
@@ -306,6 +308,8 @@ $$
   =\mathbf{\nabla}^2\mathbf{A}
   =\mu_0\mathbf{j}
 $$
+
+The Lorentz four-force density is then simply given by $\mathbf{F}\cdot \mathbf{j}$.
 
 ### Lorentz transformations
 
