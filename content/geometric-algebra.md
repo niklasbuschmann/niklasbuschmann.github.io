@@ -20,8 +20,8 @@ We will then derive a set of rules that define something named [geometric algebr
 - [Rotors](#rotors)
 - [Four dimensions](#four-dimensions)
    - [Lorentz transformations](#lorentz-transformations)
-   - [Electromagnetism](#electromagnetism-1)
    - [Dirac equation](#dirac-equation)
+   - [Electromagnetism](#electromagnetism-1)
 - [Scalar and wedge product](#scalar-and-wedge-product)
 - [Matrix representations](#matrix-representations)
 - [Spinors](#spinors)
@@ -134,7 +134,7 @@ $$
 
 ## Three Dimensions
 
-In three dimensions there exist eight basis vectors:
+In three dimensions there exist eight basis elements:
 
 $$
   \{\mathbf{1}, \mathbf{e_x}, \mathbf{e_y}, \mathbf{e_z}, \mathbf{e_y}\mathbf{e_z}, \mathbf{e_z}\mathbf{e_x}, \mathbf{e_x}\mathbf{e_y}, \mathbf{e_x}\mathbf{e_y}\mathbf{e_z} \}
@@ -461,13 +461,13 @@ $$
 In **four dimensions** we can compose the 2x2 Pauli matrices $\bm{\sigma}_i$ to find:
 
 $$
-  \mathbf{e_t} = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \quad \mathbf{e_x} = \begin{pmatrix}-\bm{\sigma}_x & 0\\ 0 & \bm{\sigma}_x\end{pmatrix} \quad \mathbf{e_y} = \begin{pmatrix}-\bm{\sigma}_y & 0\\ 0 & \bm{\sigma}_y\end{pmatrix} \quad \mathbf{e_z} = \begin{pmatrix}-\bm{\sigma}_z & 0\\ 0 & \bm{\sigma}_z\end{pmatrix}
+  \mathbf{e_t} = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \quad \mathbf{e_x} = \begin{pmatrix}\bm{\sigma}_x & 0\\ 0 & -\bm{\sigma}_x\end{pmatrix} \quad \mathbf{e_y} = \begin{pmatrix}\bm{\sigma}_y & 0\\ 0 & -\bm{\sigma}_y\end{pmatrix} \quad \mathbf{e_z} = \begin{pmatrix}\bm{\sigma}_z & 0\\ 0 & -\bm{\sigma}_z\end{pmatrix}
 $$
 
 And the spacetime basis vectors $\bm{\gamma}_i$ correspond to the [gamma matrices](https://en.wikipedia.org/wiki/Gamma_matrices):
 
 $$
-  \bm{\gamma}_0 = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \quad \bm{\gamma}_1 = \begin{pmatrix}0 & \bm{\sigma}_x\\ -\bm{\sigma}_x & 0\end{pmatrix} \quad \bm{\gamma}_2 = \begin{pmatrix}0 & \bm{\sigma}_y\\ -\bm{\sigma}_y & 0\end{pmatrix} \quad \bm{\gamma}_3 = \begin{pmatrix}0 & \bm{\sigma}_z\\ -\bm{\sigma}_z & 0\end{pmatrix}
+  \bm{\gamma}_0 = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \quad \bm{\gamma}_1 = \begin{pmatrix}0 & -\bm{\sigma}_x\\ \bm{\sigma}_x & 0\end{pmatrix} \quad \bm{\gamma}_2 = \begin{pmatrix}0 & -\bm{\sigma}_y\\ \bm{\sigma}_y & 0\end{pmatrix} \quad \bm{\gamma}_3 = \begin{pmatrix}0 & -\bm{\sigma}_z\\ \bm{\sigma}_z & 0\end{pmatrix}
 $$
 
 ## Spinors
