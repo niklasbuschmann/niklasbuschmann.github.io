@@ -350,16 +350,13 @@ $$
 
 ### Electromagnetism
 
-
-### Electromagnetism
-
 In spacetime algebra Maxwell's equations take on an even simpler form. Using the usual definitions of the [four-gradient](https://en.wikipedia.org/wiki/Four-vector#Four-gradient) $\mathbf{\nabla}=\partial^\mu\bm{\gamma}_\mu$ and [four-current](https://en.wikipedia.org/wiki/Four-vector#Electromagnetism) $\mathbf{j}=j^\mu\bm{\gamma}_\mu$ we obtain:
 
 $$
   \mathbf{\nabla}\mathbf{F}=\mu_0\mathbf{j}
 $$
 
-In three dimensions we combined the electric and magnetic fields into a vector and a bivector. With $\mathbf{e}_i=\bm{\gamma}_i\bm{\gamma}_0$ and $\mathbf{e}_i\mathbf{e}_j=-\bm{\gamma}_i\bm{\gamma}_j$, both are now bivectors of spacetime algebra:
+In three dimensions we combined the electric and magnetic fields into a vector and a bivector. With $\mathbf{e}_i=\bm{\gamma}_i\bm{\gamma}_0$ and $\mathbf{e}_i\mathbf{e}_j=-\bm{\gamma}_i\bm{\gamma}_j$, both are now bivectors of the spacetime algebra:
 
 $$
   \mathbf{F}
