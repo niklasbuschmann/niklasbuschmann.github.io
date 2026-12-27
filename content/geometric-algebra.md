@@ -100,16 +100,16 @@ We can see that $\{\mathbf{1}, \bm{I}\}$ becomes [isomorphic](https://en.wikiped
 By definition we know that vectors are left unchanged when multiplied with the neutral element $1$. But how does $\bm{I}$ act on the ordinary basis vectors?
 
 $$
-  \bm{I} \mathbf{e_x} = \mathbf{e_x} \mathbf{e_y} \mathbf{e_x} = - \mathbf{1}\mathbf{e_y} \\[1ex]
-  \bm{I} \mathbf{e_y} = \mathbf{e_x} \mathbf{e_y} \mathbf{e_y} = + \mathbf{1}\mathbf{e_x}
+  \bm{I} \mathbf{e_x} = \mathbf{e_x} \mathbf{e_y} \mathbf{e_x} = - \mathbf{e_y} \qquad
+  \bm{I} \mathbf{e_y} = \mathbf{e_x} \mathbf{e_y} \mathbf{e_y} = + \mathbf{e_x}
 $$
 
-Because $\{\mathbf{1}, \bm{I}\}$ is now closed under multiplication and both give back a vector when multiplied with a vector, the complete geometric algebra $\{\mathbf{1}, \mathbf{e_x}, \mathbf{e_y}, \bm{I}\}$ is closed under multiplication, with the following multiplication table:
+Because $\{1, \bm{I}\}$ is now closed under multiplication and both give back a vector when multiplied with a vector, the complete geometric algebra $\{1, \mathbf{e_x}, \mathbf{e_y}, \bm{I}\}$ is closed under multiplication, with the following multiplication table:
 
 $$
 \begin{array}{c|cccc}
-  & \mathbf{1} & \mathbf{e_x} & \mathbf{e_y} & \bm{I} \\ \hline
-  \mathbf{1}   & 1            & \mathbf{e_x}  & \mathbf{e_y} & \bm{I} \\
+  & 1 & \mathbf{e_x} & \mathbf{e_y} & \bm{I} \\ \hline
+  1   & 1            & \mathbf{e_x}  & \mathbf{e_y} & \bm{I} \\
   \mathbf{e_x} & \mathbf{e_x} & 1             & \bm{I}       & \mathbf{e_y} \\
   \mathbf{e_y} & \mathbf{e_y} & -\bm{I}       & 1            & -\mathbf{e_x} \\
   \bm{I}       & \bm{I}       & -\mathbf{e_y} & \mathbf{e_x} & -1
@@ -119,7 +119,7 @@ $$
 In fact the geometric algebra can be generalized to any number of dimensions where for any $i \neq j$:
 
 $$
-  \mathbf{e}_i\mathbf{e}_i = \mathbf{1} \qquad \mathbf{e}_i\mathbf{e}_j = -\mathbf{e}_j\mathbf{e}_i
+  \mathbf{e}_i\mathbf{e}_i = 1 \qquad \mathbf{e}_i\mathbf{e}_j = -\mathbf{e}_j\mathbf{e}_i
 $$
 
 Using the [anti-commutator](https://en.wikipedia.org/wiki/Commutator#Ring_theory) and the [delta symbol](https://en.wikipedia.org/wiki/Kronecker_delta) this can be written more elegantly as:
