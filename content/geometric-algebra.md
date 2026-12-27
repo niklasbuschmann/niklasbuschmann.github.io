@@ -391,6 +391,21 @@ $$
 $$
 
 
+For a particle at rest this equation simplifies to:
+
+$$
+  \bm{\gamma}_0\psi_0=\psi_0\bm{\gamma}_0
+$$
+
+Besides the scalar, this condition is fulfilled by the three spatial bivectors. We thus recover the quaternions:
+
+$$
+  \psi_0=a+b\bm{\gamma}_1\bm{\gamma}_2
+  +c\bm{\gamma}_3\bm{\gamma}_1
+  +d\bm{\gamma}_2\bm{\gamma}_3
+$$
+
+
 ## Scalar and Wedge product
 
 In three dimensions the geometric product can be written as:
