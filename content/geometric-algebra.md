@@ -290,14 +290,14 @@ Now, since the [octonions](https://en.wikipedia.org/wiki/Octonion) are not assoc
 Recall that for two orthogonal unit vectors the product squared was equal to $-1$. In spacetime algebra we have for $i,j\in\{1,2,3\}$ :
 
 $$
-  (\bm{\gamma}_0\bm{\gamma}_i)^2=+1 \qquad (\bm{\gamma}_i\bm{\gamma}_j)^2=-1  
+  (\bm{\gamma}_i\bm{\gamma}_0)^2=+1 \qquad (\bm{\gamma}_i\bm{\gamma}_j)^2=-1  
 $$
 
 While rotations in purely spatial planes thus behave as before, rotations in planes involving the time dimension yield hyperbolic functions:
 
 $$
-  R=e^{\bm{\gamma}_0\bm{\gamma}_i\varphi/2}
-  =\cosh\frac{\varphi}{2}+\bm{\gamma}_0\bm{\gamma}_i\sinh\frac{\varphi}{2}
+  R=e^{\bm{\gamma}_i\bm{\gamma}_0\varphi/2}
+  =\cosh\frac{\varphi}{2}+\bm{\gamma}_i\bm{\gamma}_0\sinh\frac{\varphi}{2}
 $$
 
 Applying this rotor to the basis vectors yields:
@@ -308,8 +308,8 @@ $$
   R\bm{\gamma}_i\tilde R
 \end{pmatrix}=
 \begin{pmatrix}
-  \cosh\varphi & -\sinh\varphi\\
-  -\sinh\varphi & \cosh\varphi
+  \cosh\varphi & \sinh\varphi\\
+  \sinh\varphi & \cosh\varphi
 \end{pmatrix}
 \begin{pmatrix}
   \bm{\gamma}_0\\
@@ -323,8 +323,8 @@ $$
   \begin{pmatrix}ct'\\x'\end{pmatrix}
   =\frac{1}{\sqrt{1-v^2/c^2}}
   \begin{pmatrix}
-    1 & -\frac{v}{c}\\
-    -\frac{v}{c} & 1
+    1 & \frac{v}{c}\\
+    \frac{v}{c} & 1
   \end{pmatrix}
   \begin{pmatrix}ct\\x\end{pmatrix}
 $$
@@ -333,7 +333,7 @@ Both ordinary rotations and Lorentz boosts can thus be expressed using exactly t
 
 ### Dirac equation
 
-The square of the four-momentum $\mathbf{p}$ is the invariant mass $m$:
+Squaring the four-momentum $\mathbf{p}$ yields the invariant mass $m$ squared:
 
 $$
   \mathbf{p}^2=\frac{E^2}{c^2}-\vec{p}^2=m^2c^2
@@ -467,7 +467,7 @@ $$
 And the spacetime basis vectors $\bm{\gamma}_i$ correspond to the [gamma matrices](https://en.wikipedia.org/wiki/Gamma_matrices):
 
 $$
-  \bm{\gamma}_0 = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \quad \bm{\gamma}_1 = \begin{pmatrix}0 & -\bm{\sigma}_x\\ \bm{\sigma}_x & 0\end{pmatrix} \quad \bm{\gamma}_2 = \begin{pmatrix}0 & -\bm{\sigma}_y\\ \bm{\sigma}_y & 0\end{pmatrix} \quad \bm{\gamma}_3 = \begin{pmatrix}0 & -\bm{\sigma}_z\\ \bm{\sigma}_z & 0\end{pmatrix}
+  \bm{\gamma}_0 = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \quad \bm{\gamma}_1 = \begin{pmatrix}0 & \bm{\sigma}_x\\ -\bm{\sigma}_x & 0\end{pmatrix} \quad \bm{\gamma}_2 = \begin{pmatrix}0 & \bm{\sigma}_y\\ -\bm{\sigma}_y & 0\end{pmatrix} \quad \bm{\gamma}_3 = \begin{pmatrix}0 & \bm{\sigma}_z\\ -\bm{\sigma}_z & 0\end{pmatrix}
 $$
 
 ## Spinors
