@@ -349,13 +349,7 @@ $$
 Any spinor of the form $\Psi=(\mathbf{p}+mc)\Phi$ consequently satisfies the  [Dirac equation](https://en.wikipedia.org/wiki/Dirac_equation):
 
 $$
-  \mathbf{p}\Psi=mc\Psi
-$$
-
-Using the quantum mechanical correspondence $\mathbf{p}=i\hbar\mathbf{\nabla}$ and allowing complex coefficients yields:
-
-$$
-  i\hbar\mathbf{\nabla}\Psi=mc\Psi
+  \mathbf{p}\Psi=i\hbar\mathbf{\nabla}\Psi=mc\Psi
 $$
 
 ### Electromagnetism
