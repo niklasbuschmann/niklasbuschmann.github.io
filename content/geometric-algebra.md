@@ -331,7 +331,8 @@ Both ordinary rotations and Lorentz boosts can thus be expressed using exactly t
 
 Recall that the spacetime algebra consists of 16 basis elements of different grades. While ordinary four-vectors $\mathbf{v}=v^\mu\bm{\gamma}_\mu$ belong to the four dimensional vector subspace, a [Dirac spinor](https://en.wikipedia.org/wiki/Dirac_spinor) can be represented by an element of the even subalgebra:
 
-$$\psi=a+b\bm{\gamma}_0\bm{\gamma}_1+c\bm{\gamma}_0\bm{\gamma}_2+d\bm{\gamma}_0\bm{\gamma}_3+e\bm{\gamma}_1\bm{\gamma}_2+f\bm{\gamma}_1\bm{\gamma}_3+g\bm{\gamma}_2\bm{\gamma}_3+h\bm{I}
+$$
+  \psi=a+b\bm{\gamma}_0\bm{\gamma}_1+c\bm{\gamma}_0\bm{\gamma}_2+d\bm{\gamma}_0\bm{\gamma}_3+e\bm{\gamma}_1\bm{\gamma}_2+f\bm{\gamma}_1\bm{\gamma}_3+g\bm{\gamma}_2\bm{\gamma}_3+h\bm{I}
 $$
 
 Together the scalar, six bivector components and pseudoscalar yield eight real components, corresponding precisely to the four complex components of a Dirac spinor.
