@@ -395,7 +395,7 @@ $$
 Applying [Euler's formula](https://en.wikipedia.org/wiki/Euler%27s_formula) gives the fact that [rotation matrices](https://en.wikipedia.org/wiki/Rotation_matrix) can be expressed as matrix exponential:
 
 $$
-  e^{i\varphi} = \cos \varphi + i\sin \varphi \quad \leftrightarrow \quad \exp\begin{pmatrix}0 & \varphi\\ -\varphi & 0\end{pmatrix} = \begin{pmatrix}\cos \varphi & \sin \varphi\\ -\sin \varphi & \cos \varphi \end{pmatrix}
+  e^{i\varphi} = \cos \varphi + i\sin \varphi \quad \leftrightarrow \quad e^{\varphi\mathbf{e_x}\mathbf{e_y}} = \begin{pmatrix}\cos \varphi & \sin \varphi\\ -\sin \varphi & \cos \varphi \end{pmatrix}
 $$
 
 In **three dimensions** the ordinary basis vectors can be identified with the [Pauli matrices](https://en.wikipedia.org/wiki/Pauli_matrices):
@@ -413,7 +413,7 @@ $$
 A matrix representation of quaternions can be found using the products of the Pauli matrices:
 
 $$
-  a+bi+cj+dk = a\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix} + b\begin{pmatrix}i & 0\\ 0 & -i\end{pmatrix} + c\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix} + d\begin{pmatrix}0 & i\\ i & 0\end{pmatrix} = \begin{pmatrix}a+bi & c+di\\ -c+di & a-bi\end{pmatrix}
+  a+bi+cj+dk \leftrightarrow a\begin{pmatrix}1 & 0\\ 0 & 1\end{pmatrix} + b\begin{pmatrix}i & 0\\ 0 & -i\end{pmatrix} + c\begin{pmatrix}0 & 1\\ -1 & 0\end{pmatrix} + d\begin{pmatrix}0 & i\\ i & 0\end{pmatrix} = \begin{pmatrix}a+bi & c+di\\ -c+di & a-bi\end{pmatrix}
 $$
 
 In **four dimensions** we can compose the 2x2 Pauli matrices $\bm{\sigma}_i$ to find:
@@ -426,12 +426,6 @@ And the spacetime basis vectors $\bm{\gamma}_i$ correspond to the [gamma matrice
 
 $$
   \bm{\gamma}_0 = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \quad \bm{\gamma}_1 = \begin{pmatrix}0 & \bm{\sigma}_x\\ -\bm{\sigma}_x & 0\end{pmatrix} \quad \bm{\gamma}_2 = \begin{pmatrix}0 & \bm{\sigma}_y\\ -\bm{\sigma}_y & 0\end{pmatrix} \quad \bm{\gamma}_3 = \begin{pmatrix}0 & \bm{\sigma}_z\\ -\bm{\sigma}_z & 0\end{pmatrix}
-$$
-
-This construction can be continued for **higher dimensions**, starting with an even dimension $n$ then:
-
-$$
-  \mathbf{e}_i' = \begin{pmatrix}-\mathbf{e}_i & 0\\ 0 & \mathbf{e}_i\end{pmatrix} \qquad \mathbf{e}_{n+1}' = \begin{pmatrix}0 & \mathbf{1}\\ \mathbf{1} & 0\end{pmatrix} \qquad \mathbf{e}_{n+2}' = \begin{pmatrix}0 & -i\cdot\mathbf{1}\\ i\cdot\mathbf{1} & 0\end{pmatrix}
 $$
 
 ## Spinors
@@ -457,10 +451,10 @@ $$
 Since the second column is completely determined by the first, we can equally well represent $\psi$ by a two-component complex vector:
 
 $$
-  \psi\quad \leftrightarrow \quad\begin{pmatrix}a+bi\\-c+di\end{pmatrix}
+  \psi\ \leftrightarrow \ \begin{pmatrix}a+bi\\-c+di\end{pmatrix}
 $$
 
-This is precisely the usual representation of a Pauli spinor in quantum mechanics.
+This is the usual representation of a Pauli spinor in quantum mechanics.
 
 ## Summary
 
