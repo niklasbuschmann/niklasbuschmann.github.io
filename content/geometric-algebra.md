@@ -20,7 +20,8 @@ We will then derive a set of rules that define something named [geometric algebr
 - [Rotors](#rotors)
 - [Four dimensions](#four-dimensions)
    - [Lorentz transformations](#lorentz-transformations)
-   - [Electromagnetism](#electromagnetism)
+   - [Electromagnetism](#electromagnetism-1)
+   - [Dirac equation](#dirac-equation)
 - [Scalar and wedge product](#scalar-and-wedge-product)
 - [Matrix representations](#matrix-representations)
 - [Spinors](#spinors)
@@ -330,6 +331,33 @@ $$
 
 Both ordinary rotations and Lorentz boosts can thus be expressed using exactly the same geometric product $R\mathbf{a}\tilde R$.
 
+### Dirac equation
+
+The square of the four-momentum $\mathbf{p}$ is the invariant mass $m$:
+
+$$
+  \mathbf{p}^2=\frac{E^2}{c^2}-\vec{p}^2=m^2c^2
+$$
+
+Using the geometric product we can factorize this expression:
+
+$$
+  (\mathbf{p}-mc)(\mathbf{p}+mc)=0
+$$
+
+
+Any spinor of the form $\Psi=(\mathbf{p}+mc)\Phi$ consequently satisfies the  [Dirac equation](https://en.wikipedia.org/wiki/Dirac_equation):
+
+$$
+  \mathbf{p}\Psi=mc\Psi
+$$
+
+Using the quantum mechanical correspondence $\mathbf{p}=i\hbar\mathbf{\nabla}$ and allowing complex coefficients yields:
+
+$$
+  i\hbar\mathbf{\nabla}\Psi=mc\Psi
+$$
+
 ### Electromagnetism
 
 Replacing $\{\mathbf{1}, \mathbf{e_x}, \mathbf{e_y}, \mathbf{e_z} \}$ with $\{\bm{\gamma}_0, \bm{\gamma}_1, \bm{\gamma}_2, \bm{\gamma}_3 \}$ cleans up the equations considerably. Using the usual definitions of the [four-gradient](https://en.wikipedia.org/wiki/Four-vector#Four-gradient) $\mathbf{\nabla} = \partial^\mu \bm{\gamma}_\mu$ and [four-current](https://en.wikipedia.org/wiki/Four-vector#Electromagnetism) $\mathbf{j} = j^\mu \bm{\gamma}_\mu$ yields:
@@ -339,6 +367,7 @@ $$
 $$
 
 Here $\mathbf{F} = \frac{1}{2}F^{\mu\nu}\bm{\gamma}_\mu\bm{\gamma}_\nu$ is a bivector of the spacetime algebra, whose components $F^{\mu\nu}$ will be the $\mathbf{E}$ and $\mathbf{B}$ field.
+
 
 ## Scalar and Wedge product
 
