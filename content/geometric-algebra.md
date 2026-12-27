@@ -218,7 +218,7 @@ The Lorentz Force can then be expressed as:
 
 $$
   (\mathbf{E}+c\mathbf{B}\bm{I})(c\rho + \mathbf{j})
-  = \underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} + c\underbrace{(\rho\mathbf{E} - \mathbf{B}\times\mathbf{j})}_{\textrm{electric monopole force}} + c^2\underbrace{\left(\rho\mathbf{B} + \mathbf{E}\times\frac{\mathbf{j}}{c^2}\right)}_{\textrm{dual force}} \bm{I} + c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{dual power}}\bm{I}
+  = \underbrace{(\mathbf{E}\cdot\mathbf{j})}_{\textrm{power}} + c\underbrace{(\rho\mathbf{E} - \mathbf{B}\times\mathbf{j})}_{\textrm{force}} + c^2\underbrace{\left(\rho\mathbf{B} + \mathbf{E}\times\frac{\mathbf{j}}{c^2}\right)}_{\textrm{dual force}} \bm{I} + c\underbrace{(\mathbf{B}\cdot\mathbf{j})}_{\textrm{dual power}}\bm{I}
 $$
 
 ## Rotors
