@@ -414,8 +414,8 @@ $$
 The two products satisfy the following rules which can easily be inferred from our general rules:
 
 $$
-  \mathbf{e_i} \cdot \mathbf{e_i} = 1 \qquad \mathbf{e_i} \cdot \mathbf{e_j} = 0 \\[1ex]
-  \mathbf{e_i} \wedge \mathbf{e_i} = 0 \qquad \mathbf{e_i} \wedge \mathbf{e_j} = -\mathbf{e_j} \wedge \mathbf{e_i}
+  \mathbf{e}_i \cdot \mathbf{e}_i = 1 \qquad \mathbf{e}_i \cdot \mathbf{e}_j = 0 \\[1ex]
+  \mathbf{e}_i \wedge \mathbf{e}_i = 0 \qquad \mathbf{e}_i \wedge \mathbf{e}_j = -\mathbf{e}_j \wedge \mathbf{e}_i
 $$
 
 Since the wedge product can only increase the order of its input, this allows one to extract the higher part of vector products:
