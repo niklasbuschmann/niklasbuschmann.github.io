@@ -19,10 +19,10 @@ We will then derive a set of rules that define something named [geometric algebr
    - [Electromagnetism](#electromagnetism)
 - [Rotors](#rotors)
 - [Four dimensions](#four-dimensions)
+   - [Electromagnetism](#electromagnetism-1)
    - [Lorentz transformations](#lorentz-transformations)
    - [Spinors](#spinors)
    - [Dirac equation](#dirac-equation)
-   - [Electromagnetism](#electromagnetism-1)
 - [Scalar and wedge product](#scalar-and-wedge-product)
 - [Matrix representations](#matrix-representations)
 - [Summary](#summary)
@@ -281,6 +281,32 @@ $$
 
 Now, since the [octonions](https://en.wikipedia.org/wiki/Octonion) are not associative, there does not exist a subset of basis vectors isomorphic to them. But the complete three dimensional geometric algebra is isomorphic to the [biquaternions](https://en.wikipedia.org/wiki/Biquaternion) and in four dimensions the scalar, bivectors and pseudoscalar together are isomorphic to the [split-biquaternions](https://en.wikipedia.org/wiki/Split-biquaternion).
 
+### Electromagnetism
+
+In spacetime algebra Maxwell's equations take on an even simpler form. Using the usual definitions of the [four-gradient](https://en.wikipedia.org/wiki/Four-vector#Four-gradient) $\mathbf{\nabla}=\partial^\mu\bm{\gamma}_\mu$ and [four-current](https://en.wikipedia.org/wiki/Four-vector#Electromagnetism) $\mathbf{j}=j^\mu\bm{\gamma}_\mu$ we obtain:
+
+$$
+  \mathbf{\nabla}\mathbf{F}=\mu_0\mathbf{j}
+$$
+
+In three dimensions we combined the electric and magnetic fields into a vector and a bivector. With $\mathbf{e}_i=\bm{\gamma}_i\bm{\gamma}_0$ and $\mathbf{e}_i\mathbf{e}_j=-\bm{\gamma}_i\bm{\gamma}_j$, both are now bivectors of the spacetime algebra:
+
+$$
+  \mathbf{F}
+  =\frac{\mathbf{E}}{c}+\mathbf{B}\bm{I}
+  =\frac{1}{2}F^{\mu\nu}\bm{\gamma}_\mu\bm{\gamma}_\nu
+$$
+
+The six independent components of the [electromagnetic field tensor](https://en.wikipedia.org/wiki/Electromagnetic_tensor) thus correspond to the six independent planes of spacetime.
+
+Using the four-potential $\mathbf{A}$ and again assuming the Lorenz gauge $\mathbf{\nabla}\cdot\mathbf{A}=0$ we have $\mathbf{F}=\mathbf{\nabla}\mathbf{A}$ and thus:
+
+$$
+  \mathbf{\nabla}\mathbf{F}
+  =\mathbf{\nabla}^2\mathbf{A}
+  =\mu_0\mathbf{j}
+$$
+
 ### Lorentz transformations
 
 Recall that for two orthogonal unit vectors the product squared was equal to $-1$. In spacetime algebra we have for $i,j\in\{1,2,3\}$ :
@@ -362,32 +388,6 @@ Multiplying from the right by $\psi$ yields the [Dirac equation](https://en.wiki
 
 $$
   \mathbf{p}\psi=mc\psi\bm{\gamma}_0
-$$
-
-### Electromagnetism
-
-In spacetime algebra Maxwell's equations take on an even simpler form. Using the usual definitions of the [four-gradient](https://en.wikipedia.org/wiki/Four-vector#Four-gradient) $\mathbf{\nabla}=\partial^\mu\bm{\gamma}_\mu$ and [four-current](https://en.wikipedia.org/wiki/Four-vector#Electromagnetism) $\mathbf{j}=j^\mu\bm{\gamma}_\mu$ we obtain:
-
-$$
-  \mathbf{\nabla}\mathbf{F}=\mu_0\mathbf{j}
-$$
-
-In three dimensions we combined the electric and magnetic fields into a vector and a bivector. With $\mathbf{e}_i=\bm{\gamma}_i\bm{\gamma}_0$ and $\mathbf{e}_i\mathbf{e}_j=-\bm{\gamma}_i\bm{\gamma}_j$, both are now bivectors of the spacetime algebra:
-
-$$
-  \mathbf{F}
-  =\frac{\mathbf{E}}{c}+\mathbf{B}\bm{I}
-  =\frac{1}{2}F^{\mu\nu}\bm{\gamma}_\mu\bm{\gamma}_\nu
-$$
-
-The six independent components of the [electromagnetic field tensor](https://en.wikipedia.org/wiki/Electromagnetic_tensor) thus correspond to the six independent planes of spacetime.
-
-Using the four-potential $\mathbf{A}$ and again assuming the Lorenz gauge $\mathbf{\nabla}\cdot\mathbf{A}=0$ we have $\mathbf{F}=\mathbf{\nabla}\mathbf{A}$ and thus:
-
-$$
-  \mathbf{\nabla}\mathbf{F}
-  =\mathbf{\nabla}^2\mathbf{A}
-  =\mu_0\mathbf{j}
 $$
 
 
