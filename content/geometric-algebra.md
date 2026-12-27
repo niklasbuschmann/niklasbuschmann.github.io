@@ -266,7 +266,7 @@ Since there are now six bivector components, the product of two vectors does not
 Working with four dimensions usually involves space-time, so I decided to name the added dimension $\mathbf{e_t}$. And because spacetime is coupled to special relativity we will now switch to a different set of basis vectors:
 
 $$
-  \bm{\gamma}_0 := \mathbf{e_t} \qquad \bm{\gamma}_1 := \mathbf{e_t}\mathbf{e_x} \qquad \bm{\gamma}_2 := \mathbf{e_t}\mathbf{e_y} \qquad \bm{\gamma}_3 := \mathbf{e_t}\mathbf{e_z}
+  \bm{\gamma}_0 := \mathbf{e_t} \qquad \bm{\gamma}_1 := \mathbf{e_x}\mathbf{e_t} \qquad \bm{\gamma}_2 := \mathbf{e_y}\mathbf{e_t} \qquad \bm{\gamma}_3 := \mathbf{e_z}\mathbf{e_t}
 $$
 
 One can verify that this again defines a geometric algebra - called [spacetime algebra](https://en.wikipedia.org/wiki/Spacetime_algebra) - where now $\bm{\gamma}_1, \bm{\gamma}_2, \bm{\gamma}_3$ square to $-1$ instead of $1$, requiring modified multiplication rules. Using the Minkowski metric $\eta_{\mu\nu}$ with signature $(+, -, -, -)$ these new rules can be expressed as:
@@ -360,13 +360,32 @@ $$
 
 ### Electromagnetism
 
-Replacing $\{\mathbf{1}, \mathbf{e_x}, \mathbf{e_y}, \mathbf{e_z} \}$ with $\{\bm{\gamma}_0, \bm{\gamma}_1, \bm{\gamma}_2, \bm{\gamma}_3 \}$ cleans up the equations considerably. Using the usual definitions of the [four-gradient](https://en.wikipedia.org/wiki/Four-vector#Four-gradient) $\mathbf{\nabla} = \partial^\mu \bm{\gamma}_\mu$ and [four-current](https://en.wikipedia.org/wiki/Four-vector#Electromagnetism) $\mathbf{j} = j^\mu \bm{\gamma}_\mu$ yields:
+
+### Electromagnetism
+
+In spacetime algebra Maxwell's equations take on an even simpler form. Using the usual definitions of the [four-gradient](https://en.wikipedia.org/wiki/Four-vector#Four-gradient) $\mathbf{\nabla}=\partial^\mu\bm{\gamma}_\mu$ and [four-current](https://en.wikipedia.org/wiki/Four-vector#Electromagnetism) $\mathbf{j}=j^\mu\bm{\gamma}_\mu$ we obtain:
 
 $$
-   \mathbf{\nabla}\mathbf{F} = \mathbf{\nabla}\mathbf{\nabla}\mathbf{A} = \mu_0\mathbf{j}
+  \mathbf{\nabla}\mathbf{F}=\mu_0\mathbf{j}
 $$
 
-Here $\mathbf{F} = \frac{1}{2}F^{\mu\nu}\bm{\gamma}_\mu\bm{\gamma}_\nu$ is a bivector of the spacetime algebra, whose components $F^{\mu\nu}$ will be the $\mathbf{E}$ and $\mathbf{B}$ field.
+In three dimensions we combined the electric and magnetic fields into a vector and a bivector. With $\mathbf{e}_i=\bm{\gamma}_i\bm{\gamma}_0$ and $\mathbf{e}_i\mathbf{e}_j=-\bm{\gamma}_i\bm{\gamma}_j$, both are now bivectors of spacetime algebra:
+
+$$
+  \mathbf{F}
+  =\frac{\mathbf{E}}{c}+\mathbf{B}\bm{I}
+  =\frac{1}{2}F^{\mu\nu}\bm{\gamma}_\mu\bm{\gamma}_\nu
+$$
+
+The six independent components of the [electromagnetic field tensor](https://en.wikipedia.org/wiki/Electromagnetic_tensor) thus correspond to the six independent planes of spacetime.
+
+Using the four-potential $\mathbf{A}$ and again assuming the Lorenz gauge $\mathbf{\nabla}\cdot\mathbf{A}=0$ we have $\mathbf{F}=\mathbf{\nabla}\mathbf{A}$ and thus:
+
+$$
+  \mathbf{\nabla}\mathbf{F}
+  =\mathbf{\nabla}^2\mathbf{A}
+  =\mu_0\mathbf{j}
+$$
 
 
 ## Scalar and Wedge product
