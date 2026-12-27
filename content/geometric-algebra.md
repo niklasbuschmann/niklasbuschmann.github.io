@@ -35,13 +35,9 @@ $$
   \mathbf{a} = \begin{pmatrix}a_1\\a_2\end{pmatrix} = a_1\begin{pmatrix}1\\0\end{pmatrix} + a_2\begin{pmatrix}0\\1\end{pmatrix} =: a_1 \mathbf{e_x}+a_2 \mathbf{e_y}
 $$
 
-What is the product $\mathbf{ab}$ of two vectors $\mathbf{a}$ and $\mathbf{b}$? One fundamental property associated with multiplication is [distributivity](https://en.wikipedia.org/wiki/Distributive_property) over addition:
+What is the product $\mathbf{ab}$ of two vectors $\mathbf{a}$ and $\mathbf{b}$?
 
-$$
-  (\mathbf{a}+\mathbf{b})\mathbf{c} = \mathbf{a}\mathbf{c} + \mathbf{b}\mathbf{c} \qquad \mathbf{c}(\mathbf{a}+\mathbf{b})=\mathbf{c}\mathbf{a}+\mathbf{c}\mathbf{b}
-$$
-
-Assuming distributivity, the vector multiplication can be reduced to the multiplication of the basis vectors $\mathbf{e}_i$:
+Assuming linearity, the vector multiplication can be reduced to the multiplication of the basis vectors $\mathbf{e}_i$:
 
 $$
 \begin{aligned}
@@ -51,7 +47,7 @@ $$
 \end{aligned}
 $$
 
-Besides distributivity, the only assumption about the product is that for two vectors it should only depend on the relative angle between them, not on the absolute angles of the vectors themselves. In other words: **The product should stay invariant under rotations of the coordinate system.**
+Besides linearity, the only assumption we make about the geometric product is that for two vectors it should only depend on the relative angle between them, not on the absolute angles of the vectors themselves. In other words: **The product should stay invariant under rotations of the coordinate system.**
 
 Let us now consider for example the product of a unit vector $\mathbf{\hat{u}}$ with itself. We could choose $\mathbf{\hat{u}}$ to point:
  - along the x-axis
