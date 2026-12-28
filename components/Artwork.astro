@@ -23,7 +23,7 @@ const palette: Record<string, [string, string]> = {
 const key = id === 'statistic' ? 'statistics' : id;
 const artwork = Object.hasOwn(palette, key) ? key : 'so10';
 const [ink, background] = palette[artwork];
-const rounded = !['dark-mode', 'least-squares', 'sudoku'].includes(artwork);
+const rounded = !['dark-mode', 'least-squares', 'sudoku', 'options'].includes(artwork);
 const grid = ['options', 'distributions', 'leverage'].includes(artwork);
 const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
 ---
@@ -43,24 +43,26 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
     <g opacity=".32" stroke="#7c9ee1" stroke-width=".78">
       {Array.from({ length: 7 }, (_, i) => <path d={`M-25 ${30+i*13}C50 ${20+i*13} 113 ${-16+i*5.85} 140 -32 M432 ${30+i*13}C375 ${66+i*13} 328 ${76+i*11.05} 288 208`}/>)}
     </g>
-    <g transform="translate(60 13.25) scale(.875)">
-      <rect y="7" width="320" height="180" rx="6" filter="url(#contrast-shadow)" fill="light-dark(#314885, #070f24)" opacity=".21"/>
-      <rect width="320" height="180" rx="6" fill="light-dark(#fff, #262836)"/>
-      <path d="M0 28V6Q0 0 6 0H314Q320 0 320 6V28Z" fill="light-dark(#2e3042, #181a26)"/>
-      <g fill="#fff">
-        <text x="16" y="18.5" font-size="13" font-weight="bold">Contrast</text>
-        <text x="218" y="18" font-size="10">Posts</text>
-        <text x="256" y="18" font-size="10">About</text>
-        <circle cx="300" cy="14" r="4" fill="none" stroke="#fff" stroke-width="1.2"/>
-        <path d="M300 10a4 4 0 0 0 0 8Z"/>
+    <g class="preview-window" style="transform-origin:200px 92px">
+      <g transform="translate(60 13.25) scale(.875)">
+        <rect y="7" width="320" height="180" rx="6" filter="url(#contrast-shadow)" fill="light-dark(#314885, #070f24)" opacity=".21"/>
+        <rect width="320" height="180" rx="6" fill="light-dark(#fff, #262836)"/>
+        <path d="M0 28V6Q0 0 6 0H314Q320 0 320 6V28Z" fill="light-dark(#2e3042, #181a26)"/>
+        <g fill="#fff">
+          <text x="16" y="18.5" font-size="13" font-weight="bold">Contrast</text>
+          <text x="218" y="18" font-size="10">Posts</text>
+          <text x="256" y="18" font-size="10">About</text>
+          <circle cx="300" cy="14" r="4" fill="none" stroke="#fff" stroke-width="1.2"/>
+          <path d="M300 10a4 4 0 0 0 0 8Z"/>
+        </g>
+        <rect x="16" y="41" width="288" height="86" rx="2" fill="#ffc18c"/>
+        <circle cx="229" cy="64" r="18" fill="#fff1bc"/>
+        <path fill="#d66975" d="M16 98C49 93 72 59 103 62S164 101 202 98S260 63 304 79V125Q304 127 302 127H18Q16 127 16 125Z"/>
+        <path fill="#884d88" d="M16 88C66 82 100 118 146 110S204 80 244 92S287 106 304 99V125Q304 127 302 127H18Q16 127 16 125Z"/>
+        <path fill="#393364" d="M16 122C63 101 110 95 157 110S243 133 304 101V125Q304 127 302 127H18Q16 127 16 125Z"/>
+        <text x="16" y="149" font-size="15" font-weight="bold" fill="light-dark(#25283b, #f6f5ff)">A minimal blog theme</text>
+        <path d="M17 161H244M17 169H186" stroke="light-dark(#acb3c9, #858ba7)" stroke-width="2.5" stroke-linecap="round"/>
       </g>
-      <rect x="16" y="41" width="288" height="86" rx="2" fill="#ffc18c"/>
-      <circle cx="229" cy="64" r="18" fill="#fff1bc"/>
-      <path fill="#d66975" d="M16 98C49 93 72 59 103 62S164 101 202 98S260 63 304 79V125Q304 127 302 127H18Q16 127 16 125Z"/>
-      <path fill="#884d88" d="M16 88C66 82 100 118 146 110S204 80 244 92S287 106 304 99V125Q304 127 302 127H18Q16 127 16 125Z"/>
-      <path fill="#393364" d="M16 122C63 101 110 95 157 110S243 133 304 101V125Q304 127 302 127H18Q16 127 16 125Z"/>
-      <text x="16" y="149" font-size="15" font-weight="bold" fill="light-dark(#25283b, #f6f5ff)">A minimal blog theme</text>
-      <path d="M17 161H244M17 169H186" stroke="light-dark(#acb3c9, #858ba7)" stroke-width="2.5" stroke-linecap="round"/>
     </g>
   </svg>
 ) : id === 'zenreader' ? (
@@ -79,58 +81,60 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
     <g stroke="#cf9675" stroke-width=".65" opacity=".27">
       {Array.from({ length: 10 }, (_, i) => <path d={`M-30 ${20+i*15}C60 ${-10+i*15} 60 ${120+i*9} 150 210 M430 ${-20+i*15}C330 ${20+i*12} 350 ${100+i*9} 270 210`}/>)}
     </g>
-    <g transform="translate(60 13.25) scale(.875)">
-      <rect y="7" width="320" height="180" rx="6" filter="url(#zen-shadow)" fill="light-dark(#946345, #100d0d)" opacity=".19"/>
-      <rect width="320" height="180" rx="6" fill="light-dark(#fff, #262836)"/>
-      <g class="zenreader-full">
-        <path d="M6 0H72V180H6Q0 180 0 174V6Q0 0 6 0Z" fill="light-dark(#f7f6f4, #313340)"/>
-        <path d="M72 1V179M174 1V179M72 28H319" stroke="light-dark(#dadce5, #494e60)"/>
-        <g stroke="light-dark(#d46c34, #ffa970)" stroke-width="2">
-          <path d="M11 9a11 11 0 0 1 11 11M11 14a6 6 0 0 1 6 6"/>
-          <circle cx="11" cy="20" r=".7"/>
-        </g>
-        <g fill="currentColor" font-weight="bold">
-          <text x="29" y="19" font-size="14">Zen</text>
-          <text x="82" y="18" font-size="11">All articles</text>
-        </g>
-        <rect x="6" y="35" width="60" height="18" rx="4" fill="light-dark(#fbeadd, #594337)"/>
-        <text x="12" y="47.5" font-size="9" font-weight="bold" fill="light-dark(#a35425, #ffc095)">All articles</text>
-        <text x="11" y="70" fill="currentColor" opacity=".58" font-size="7.5" letter-spacing="1">FEEDS</text>
-        {['Science', 'Design', 'Journal', 'Tech', 'Finance'].map((name, i) => (
-          <g transform={`translate(11 ${79 + i * 18})`}>
-            <rect width="8" height="8" rx="2" fill={['#619784','#839bcb','#d78d58','#aa89ba','#94a466'][i]}/>
-            <text x="13" y="7.5" font-size="9" fill="currentColor">{name}</text>
+    <g class="preview-window" style="transform-origin:200px 92px">
+      <g transform="translate(60 13.25) scale(.875)">
+        <rect y="7" width="320" height="180" rx="6" filter="url(#zen-shadow)" fill="light-dark(#946345, #100d0d)" opacity=".19"/>
+        <rect width="320" height="180" rx="6" fill="light-dark(#fff, #262836)"/>
+        <g class="zenreader-full">
+          <path d="M6 0H72V180H6Q0 180 0 174V6Q0 0 6 0Z" fill="light-dark(#f7f6f4, #313340)"/>
+          <path d="M72 1V179M174 1V179M72 28H319" stroke="light-dark(#dadce5, #494e60)"/>
+          <g stroke="light-dark(#d46c34, #ffa970)" stroke-width="2">
+            <path d="M11 9a11 11 0 0 1 11 11M11 14a6 6 0 0 1 6 6"/>
+            <circle cx="11" cy="20" r=".7"/>
           </g>
-        ))}
-        <rect x="77" y="34" width="92" height="33" rx="4" fill="light-dark(#fdf0e6, #4b3d39)"/>
-        {['The quiet web', 'A note on entropy', 'Beyond the noise', 'Digital gardens'].map((title, i) => (
-          <g transform={`translate(82 ${47 + i * 36})`} fill="currentColor">
-            <text font-size="7" opacity=".62" letter-spacing=".5">{['JOURNAL', 'SCIENCE', 'TECH', 'DESIGN'][i]}</text>
-            <text y="13" font-size="9.5" font-weight="bold">{title}</text>
+          <g fill="currentColor" font-weight="bold">
+            <text x="29" y="19" font-size="14">Zen</text>
+            <text x="82" y="18" font-size="11">All articles</text>
           </g>
-        ))}
-        <g stroke="currentColor" opacity=".65" stroke-width="1.3">
-          <path d="M153 11h10m-7 3h7m-4 3h4M187 14l4 4 7-8M209 9h7v11l-3.5-3-3.5 3ZM296 19l9-9m-8 0h8v8"/>
+          <rect x="6" y="35" width="60" height="18" rx="4" fill="light-dark(#fbeadd, #594337)"/>
+          <text x="12" y="47.5" font-size="9" font-weight="bold" fill="light-dark(#a35425, #ffc095)">All articles</text>
+          <text x="11" y="70" fill="currentColor" opacity=".58" font-size="7.5" letter-spacing="1">FEEDS</text>
+          {['Science', 'Design', 'Journal', 'Tech', 'Finance'].map((name, i) => (
+            <g transform={`translate(11 ${79 + i * 18})`}>
+              <rect width="8" height="8" rx="2" fill={['#619784','#839bcb','#d78d58','#aa89ba','#94a466'][i]}/>
+              <text x="13" y="7.5" font-size="9" fill="currentColor">{name}</text>
+            </g>
+          ))}
+          <rect x="77" y="34" width="92" height="33" rx="4" fill="light-dark(#fdf0e6, #4b3d39)"/>
+          {['The quiet web', 'A note on entropy', 'Beyond the noise', 'Digital gardens'].map((title, i) => (
+            <g transform={`translate(82 ${47 + i * 36})`} fill="currentColor">
+              <text font-size="7" opacity=".62" letter-spacing=".5">{['JOURNAL', 'SCIENCE', 'TECH', 'DESIGN'][i]}</text>
+              <text y="13" font-size="9.5" font-weight="bold">{title}</text>
+            </g>
+          ))}
+          <g stroke="currentColor" opacity=".65" stroke-width="1.3">
+            <path d="M153 11h10m-7 3h7m-4 3h4M187 14l4 4 7-8M209 9h7v11l-3.5-3-3.5 3ZM296 19l9-9m-8 0h8v8"/>
+          </g>
+          <text x="187" y="49" fill="light-dark(#ac643a, #ffb884)" font-size="7.5" letter-spacing=".8">JOURNAL · 5 MIN READ</text>
+          <text x="187" y="71" fill="currentColor" font-family="Georgia, serif" font-size="16" font-weight="bold">The quiet web</text>
+          <text x="187" y="85" fill="currentColor" opacity=".6" font-size="8">December 12, 2026</text>
+          <g stroke="currentColor" stroke-width="1.9" opacity=".38">
+            <path d="M188 100h118M188 107h109M188 114h116M188 121h80M188 135h116M188 142h108M188 149h118M188 156h67"/>
+          </g>
+          <path d="M212 107h28" stroke="#db8a53" stroke-width="2"/>
         </g>
-        <text x="187" y="49" fill="light-dark(#ac643a, #ffb884)" font-size="7.5" letter-spacing=".8">JOURNAL · 5 MIN READ</text>
-        <text x="187" y="71" fill="currentColor" font-family="Georgia, serif" font-size="16" font-weight="bold">The quiet web</text>
-        <text x="187" y="85" fill="currentColor" opacity=".6" font-size="8">December 12, 2026</text>
-        <g stroke="currentColor" stroke-width="1.9" opacity=".38">
-          <path d="M188 100h118M188 107h109M188 114h116M188 121h80M188 135h116M188 142h108M188 149h118M188 156h67"/>
+        <g class="zenreader-small" display="none">
+          <path d="M6 0H88V180H6Q0 180 0 174V6Q0 0 6 0Z" fill="light-dark(#f7f6f4, #313340)"/>
+          <path d="M88 2V178" stroke="currentColor" stroke-width="3" opacity=".25"/>
+          <g stroke="#e48142" stroke-width="7">
+            <path d="M21 23a40 40 0 0 1 40 40M21 42a21 21 0 0 1 21 21"/>
+            <circle cx="22" cy="62" r="2"/>
+          </g>
+          <path d="M23 95H65M23 117H55M23 139H61" stroke="currentColor" opacity=".4" stroke-width="6"/>
+          <text x="110" y="41" font-size="26" font-weight="bold" fill="currentColor">Zen</text>
+          <path d="M110 60H214" stroke="#de8752" stroke-width="6"/>
+          <path d="M110 87H290M110 106H269M110 125H288M110 144H222" stroke="currentColor" opacity=".46" stroke-width="6"/>
         </g>
-        <path d="M212 107h28" stroke="#db8a53" stroke-width="2"/>
-      </g>
-      <g class="zenreader-small" display="none">
-        <path d="M6 0H88V180H6Q0 180 0 174V6Q0 0 6 0Z" fill="light-dark(#f7f6f4, #313340)"/>
-        <path d="M88 2V178" stroke="currentColor" stroke-width="3" opacity=".25"/>
-        <g stroke="#e48142" stroke-width="7">
-          <path d="M21 23a40 40 0 0 1 40 40M21 42a21 21 0 0 1 21 21"/>
-          <circle cx="22" cy="62" r="2"/>
-        </g>
-        <path d="M23 95H65M23 117H55M23 139H61" stroke="currentColor" opacity=".4" stroke-width="6"/>
-        <text x="110" y="41" font-size="26" font-weight="bold" fill="currentColor">Zen</text>
-        <path d="M110 60H214" stroke="#de8752" stroke-width="6"/>
-        <path d="M110 87H290M110 106H269M110 125H288M110 144H222" stroke="currentColor" opacity=".46" stroke-width="6"/>
       </g>
     </g>
   </svg>
@@ -144,14 +148,19 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
     {grid && <path d="M20 10V90M40 10V90M60 10V90M80 10V90M100 10V90M120 10V90M140 10V90M10 14H150M10 32H150M10 50H150M10 68H150M10 86H150" stroke-width=".75" opacity=".16"/>}
 
     {artwork === 'relativity' && <>
+      {/* The two cones share a vertex. Their sides meet the elliptical rims tangentially. */}
+      <path d="M46.08 81.6683L80 50L113.92 81.6683A35.1465 8.9038 0 1 1 46.08 81.6683Z"
+        fill="currentColor" fill-opacity=".12"/>
+      <path d="M46.08 81.6683A35.1465 8.9038 0 0 1 113.92 81.6683" stroke-width="1" stroke-dasharray="3 3" opacity=".65"/>
       <g stroke="light-dark(#4768a2, #a4bbdf)" stroke-width=".8">
-        <path d="M5 50L80 31L155 50L80 69Z" fill="light-dark(#dce6fa, #374969)"/>
+        <path d="M5 50L80 31L155 50L80 69Z" fill="light-dark(#dce6fa, #374969)" fill-opacity=".62"/>
         <path d="M20 46.2l75 19M35 42.4l75 19M50 38.6l75 19M65 34.8l75 19
                  M20 53.8l75 -19M35 57.6l75 -19M50 61.4l75 -19M65 65.2l75 -19" opacity=".55"/>
       </g>
-      <path d="M43 17 117 83M43 83 117 17" />
-      <ellipse cx="80" cy="17" rx="37" ry="8" fill="currentColor" fill-opacity=".09" />
-      <ellipse cx="80" cy="83" rx="37" ry="8" fill="currentColor" fill-opacity=".09" />
+      <path d="M46.08 18.3317L80 50L113.92 18.3317A35.1465 8.9038 0 0 1 46.08 18.3317Z"
+        fill="currentColor" fill-opacity=".15" stroke="none"/>
+      <path d="M46.08 18.3317L80 50L113.92 18.3317"/>
+      <ellipse cx="80" cy="16" rx="35.1465" ry="8.9038" fill="currentColor" fill-opacity=".1"/>
       <path d="M80 86V14M77 18.5L80 14L83 18.5" stroke="light-dark(#172c64, #eff4ff)" stroke-width="1.7"/>
       <path transform="rotate(26.565051 80 50)" d="M80 90V10M77 14.5L80 10L83 14.5" stroke="light-dark(#c34b16, #ffae72)" stroke-width="2.1"/>
       <circle cx="80" cy="50" r="3.2" fill="light-dark(#172c64, #fff)" stroke="light-dark(#fff, #2b3953)" stroke-width="1.1"/>
@@ -199,11 +208,10 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
     </>}
 
     {artwork === 'options' && <>
-      <path d="M16 80H80M80 16V80" opacity=".65" stroke-dasharray="4 4" />
-      <path d="M80 80 144 16" opacity=".65" stroke-dasharray="4 4" />
-      <path d="M32 78 133 30" stroke-width="1.5" />
-      <path d="M16 71Q80 71 144 16" stroke-width="2.6" />
-      <circle cx="80" cy="57.25" r="3.4" fill="currentColor" stroke="none" />
+      <path d="M12 80H80L148 12M80 80V12" stroke-dasharray="4 4" opacity=".65"/>
+      <path d="M12 79Q80 79 148 12" stroke-width="2.6"/>
+      <path d="M30 86.88 140 32.69"/>
+      <circle cx="80" cy="62.25" r="3" fill="currentColor"/>
     </>}
 
     {artwork === 'distributions' && [
