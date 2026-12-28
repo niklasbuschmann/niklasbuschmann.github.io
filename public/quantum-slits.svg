@@ -1,52 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="32 63 664 254" role="img" aria-labelledby="title desc">
-<title id="title">Double-slit interference</title>
-<desc id="desc">Two paths from a source through slits separated by d meet at b, a destructive interference minimum. The idealized probability density has a central maximum.</desc>
-<style>
-svg {
-  color-scheme: light dark;
-  --ink: light-dark(#252c35, #e7edf3);
-  --soft: light-dark(#667785, #bac6d0);
-  --blue: light-dark(#2266ad, #7eb9ff);
-  --red: light-dark(#bd4a25, #ff9875);
-  --teal: light-dark(#007e76, #62cfc2);
-}
-text{font:17px system-ui,sans-serif;fill:var(--ink,#252c35);text-anchor:middle}
-.math{font:italic 20px Georgia,serif}.small{font-size:13px;fill:var(--soft,#667785)}
-.line{fill:none;stroke:var(--ink,#252c35);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.guide{fill:none;stroke:var(--soft,#667785);stroke-width:1.2;stroke-dasharray:4 5;opacity:.65}
-.dim{fill:none;stroke:var(--soft,#667785);stroke-width:1.3}
-.ray{fill:none;stroke-width:2.4;stroke-dasharray:7 5;stroke-linecap:round}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 63 664 254" role="img" aria-labelledby="title desc">
+  <title id="title">Double-slit interference</title>
+  <desc id="desc">Two paths from a source through slits separated by d meet at b, a destructive interference minimum. The idealized probability density has a central maximum.</desc>
+  <style>
+:root { color-scheme: light dark; }
+[fill="white"] { fill: light-dark(white, #262836); }
+text { font: 17px system-ui,sans-serif; fill: light-dark(#252c35, #e7edf3); text-anchor: middle; }
+.math { font: italic 20px Georgia,serif; }
+.small { font-size: 13px; fill: light-dark(#667785, #bac6d0); }
+.line { fill: none; stroke: light-dark(#252c35, #e7edf3); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.guide { fill: none; stroke: light-dark(#667785, #bac6d0); stroke-width: 1.2; stroke-dasharray: 4 5; opacity: .65; }
+.dim { fill: none; stroke: light-dark(#667785, #bac6d0); stroke-width: 1.3; }
+.ray { fill: none; stroke-width: 2.4; stroke-dasharray: 7 5; stroke-linecap: round; }
+[fill="#007e76"] { fill: light-dark(#007e76, #62cfc2); }
+[fill="#252c35"] { fill: light-dark(#252c35, #e7edf3); }
+[stroke="#007e76"] { stroke: light-dark(#007e76, #62cfc2); }
+[stroke="#2266ad"] { stroke: light-dark(#2266ad, #7eb9ff); }
+[stroke="#667785"] { stroke: light-dark(#667785, #bac6d0); }
+[stroke="#bd4a25"] { stroke: light-dark(#bd4a25, #ff9875); }
 </style>
-<defs>
-<!-- One idealized fringe, from minimum to minimum. -->
-<path id="fringe" d="M0 0 C0 9 140 23 140 32 S0 55 0 64Z"/>
-<clipPath id="plot-clip"><rect x="532" y="66" width="162" height="210"/></clipPath>
-</defs>
-
-
-<path class="guide" d="M60 180H674"/>
-<path class="line" style="stroke-width:5" d="M205 66V123 M205 137V223 M205 237V262"/>
-
-<path class="ray" stroke="var(--blue,#2266ad)" d="M60 180L205 130 510 148"/>
-<path class="ray" stroke="var(--red,#bd4a25)" d="M60 180L205 230 510 148"/>
-<circle cx="60" cy="180" r="5" fill="var(--ink,#252c35)"/>
-
-<path class="dim" d="M224 130H236 M230 130V230 M224 230H236"/><text x="245" y="185" class="math">d</text>
-
-<path class="line" style="stroke-width:3" d="M510 66V262"/>
-<circle cx="510" cy="148" r="4.5" fill="var(--ink,#252c35)"/>
-<text x="495" y="137" class="math">b</text><text x="495" y="198" class="small">0</text>
-<path class="dim" d="M205 269V283 M205 276H342 M374 276H510 M510 269V283"/><text x="358" y="282" class="math">L</text>
-<path class="line" style="stroke:var(--soft,#667785);stroke-width:1.3" d="M534 276V66L529 75 M534 66L539 75 M534 276H694L685 271 M694 276L685 281"/>
-<text x="518" y="76" class="math">x</text>
-<g clip-path="url(#plot-clip)" fill="var(--teal,#007e76)" fill-opacity=".10" stroke="var(--teal,#007e76)" stroke-width="2.3" stroke-linejoin="round">
-<use xlink:href="#fringe" x="534" y="84"/><use xlink:href="#fringe" x="534" y="148"/><use xlink:href="#fringe" x="534" y="212"/>
-</g>
-
-<g class="small" style="font-size:15px">
-  <text x="60" y="310" class="small" style="font-size:15px">Source</text>
-  <text x="205" y="310" class="small" style="font-size:15px">Slits</text>
-  <text x="510" y="310" class="small" style="font-size:15px">Screen</text>
-  <text x="614" y="310" class="small" style="font-size:15px">Density</text>
-</g>
+  <defs>
+    <!-- One idealized fringe, from minimum to minimum. -->
+<path id="fringe" d="M0 0C0 9 140 23 140 32S0 55 0 64Z"/>
+    <clipPath id="plot-clip">
+      <rect x="532" y="66" width="162" height="210"/>
+    </clipPath>
+  </defs>
+  <rect width="664" height="254" fill="white" x="32" y="63"/>
+  <path class="guide" d="M60 180H674"/>
+  <path class="line" style="stroke-width:5" d="M205 66V123M205 137V223M205 237V262"/>
+  <path class="ray" stroke="#2266ad" d="M60 180L205 130 510 148"/>
+  <path class="ray" stroke="#bd4a25" d="M60 180L205 230 510 148"/>
+  <circle cx="60" cy="180" r="5" fill="#252c35"/>
+  <path class="dim" d="M224 130H236M230 130V230M224 230H236"/>
+  <text x="245" y="185" class="math">d</text>
+  <path class="line" style="stroke-width:3" d="M510 66V262"/>
+  <circle cx="510" cy="148" r="4.5" fill="#252c35"/>
+  <text x="495" y="137" class="math">b</text>
+  <text x="495" y="198" class="small">0</text>
+  <path class="dim" d="M205 269V283M205 276H342M374 276H510M510 269V283"/>
+  <text x="358" y="282" class="math">L</text>
+  <path class="line" style="stroke-width:1.3" d="M534 276V66L529 75M534 66L539 75M534 276H694L685 271M694 276L685 281" stroke="#667785"/>
+  <text x="518" y="76" class="math">x</text>
+  <g clip-path="url(#plot-clip)" fill="#007e76" fill-opacity=".10" stroke="#007e76" stroke-width="2.3" stroke-linejoin="round">
+    <use x="534" y="84" href="#fringe"/>
+    <use x="534" y="148" href="#fringe"/>
+    <use x="534" y="212" href="#fringe"/>
+  </g>
+  <g class="small" style="font-size:15px">
+    <text x="60" y="310" class="small" style="font-size:15px">Source</text>
+    <text x="205" y="310" class="small" style="font-size:15px">Slits</text>
+    <text x="510" y="310" class="small" style="font-size:15px">Screen</text>
+    <text x="614" y="310" class="small" style="font-size:15px">Density</text>
+  </g>
 </svg>
