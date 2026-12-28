@@ -125,9 +125,7 @@ $$
   \Lambda\eta\Lambda^\top=\eta
 $$
 
-Replacing $t \mapsto it$ replaces the Minkowski metric $\eta$ with the Euclidean metric and the condition is fulfilled by all rotation matrices.
-
-For rotations between space and time the angle $\theta$ becomes imaginary since:
+Replacing $t \mapsto it$ replaces the Minkowski metric $\eta$ with the Euclidean metric and the condition is fulfilled by all rotation matrices. For rotations between space and time the angle $\theta$ becomes imaginary since:
 
 $$
   \tan(\theta)=\frac{ix'}{ct'}=i\frac{v}{c}
