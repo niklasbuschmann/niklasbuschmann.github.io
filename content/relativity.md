@@ -18,11 +18,12 @@ $$
   m_1\ddot{\mathbf r}_1 = \mathbf F(\mathbf r_1-\mathbf r_2) = -m_2\ddot{\mathbf r}_2
 $$
 
-If we add constant motion of velocity $\mathbf v $ to $ \mathbf r_{1,2} \mapsto \mathbf r_{1,2} + \mathbf v t $, then Newton's second law **remains unchanged**:
+If we add constant motion of velocity $\mathbf v $ to $ \mathbf r_{1,2}' = \mathbf r_{1,2} + \mathbf v t $, then Newton's second law **remains unchanged**:
 
 $$
 \begin{gather*}
-  \partial_t^2 m_1(\mathbf r_1+\mathbf vt) = \mathbf F(\mathbf r_1+\mathbf vt-\mathbf r_2-\mathbf vt) = -\partial_t^2 m_2(\mathbf r_2+\mathbf vt) \\
+  m_1\ddot{\mathbf r}_1' = \mathbf F(\mathbf r_1'-\mathbf r_2') = -m_2\ddot{\mathbf r}_2' \\
+  \iff \partial_t^2 m_1(\mathbf r_1+\mathbf vt) = \mathbf F(\mathbf r_1+\mathbf vt-\mathbf r_2-\mathbf vt) = -\partial_t^2 m_2(\mathbf r_2+\mathbf vt) \\
   \iff m_1\ddot{\mathbf r}_1 = \mathbf F(\mathbf r_1-\mathbf r_2) = -m_2\ddot{\mathbf r}_2
 \end{gather*}
 $$
