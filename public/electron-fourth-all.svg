@@ -2,18 +2,17 @@
 <title>Electron propagator at order e⁴</title>
 <desc>The first four diagrams survive. Orange dots mark vertices, blue waves are photons.</desc>
 <style>
-  @media (prefers-color-scheme: dark) {
-    .canvas-fill { fill: #222532; }
-    .panel-fill { fill: #2c3040; }
-    .label-fill { fill: #f7f8ff; }
-    .electron-fill { fill: #edf2ff; }
-    .electron-stroke { stroke: #edf2ff; }
-    .photon-stroke { stroke: #80c6ff; }
-    .vertex-fill { fill: #ffb479; }
-    .point-fill { fill: #ffbe8c; }
-    .note-fill { fill: #c2cadf; }
-    .survives-fill { fill: #a4e7c7; }
-  }
+  svg { color-scheme: light dark; }
+  .canvas-fill { fill: light-dark(#ffffff, transparent); }
+  .panel-fill { fill: light-dark(#f2f5fa, transparent); }
+  .label-fill { fill: light-dark(#172039, #f7f8ff); }
+  .electron-fill { fill: light-dark(#25334b, #edf2ff); }
+  .electron-stroke { stroke: light-dark(#25334b, #edf2ff); }
+  .photon-stroke { stroke: light-dark(#0067ac, #80c6ff); }
+  .vertex-fill { fill: light-dark(#b84400, #ffb479); }
+  .point-fill { fill: light-dark(#933500, #ffbe8c); }
+  .note-fill { fill: light-dark(#46546a, #c2cadf); }
+  .survives-fill { fill: light-dark(#006446, #a4e7c7); }
 </style>
 <rect width="800" height="2777" class="canvas-fill" fill="#ffffff"/>
 <text x="400" y="36" text-anchor="middle" class="label-fill" fill="#172039" font-size="25" font-family="DejaVu Sans">Electron propagator at order e⁴</text>
