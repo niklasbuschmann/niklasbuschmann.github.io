@@ -98,46 +98,23 @@ where $ \gamma \equiv 1/\sqrt{1-v^2/c^2} $ is called the [Lorentz factor](https:
 
 ### Derivation
 
-Introducing the spacetime coordinates $x$ and the Minkowski metric $\eta$
+Writing $\partial \equiv (\partial_{ct},i\nabla)$ the condition on the wave operator reduces to:
 
 $$
-  x\equiv\begin{pmatrix}ct\\x\\y\\z\end{pmatrix}
-  \qquad
-  \eta\equiv\begin{pmatrix}1&0&0&0\\0&-1&0&0\\0&0&-1&0\\0&0&0&-1\end{pmatrix}
+  \partial^2=\frac{1}{c^2}\frac{\partial^2}{\partial t^2}-\nabla^2\overset{!}{=}\frac{1}{c^2}\frac{\partial^2}{\partial t'^2}-\nabla'^2=\partial'^2
 $$
 
-the wave operator can with $\partial \equiv (\partial_{ct},\partial_x,\partial_y,\partial_z)$ be written as:
+For linear transformations $x'=\Lambda x$, the derivatives transform by the chain rule as $\partial'=\Lambda^{-1}\partial$.
+
+For rotations in space the Lorentz transformations thus reduce to the Euclidean rotations.
+
+And for rotations between space and time we get:
 
 $$
-  \frac{1}{c^2}\frac{\partial^2}{\partial t^2}-\nabla^2=\partial^\top\eta\partial=\partial^\mu\partial_\mu
+  \begin{pmatrix}ct'\\ix'\end{pmatrix}=\begin{pmatrix}\cos\theta & \sin\theta\\ -\sin\theta & \cos\theta\end{pmatrix}\begin{pmatrix}ct\\ix\end{pmatrix}
 $$
 
-Assuming a linear transformation $x'=\Lambda x$, the chain rule gives $\partial=\Lambda^\top\partial'$:
-
-$$
-  \partial^\top\eta\partial=\partial'^\top\Lambda\eta\Lambda^\top\partial'
-  \overset{!}{=}\partial'^\top\eta\partial'
-$$
-
-Hence all transformations that leave the wave operator unchanged must satisfy:
-
-$$
-  \Lambda\eta\Lambda^\top=\eta
-$$
-
-Replacing $t \mapsto it$ replaces the Minkowski metric $\eta$ with the Euclidean metric and the condition is fulfilled by all rotation matrices. For rotations between space and time the angle $\theta$ becomes imaginary since:
-
-$$
-  \tan(\theta)=\frac{ix'}{ct'}=i\frac{v}{c}
-$$
-
-This yields the **Lorentz boost** for $\theta=\tan^{-1}(iv/c)$:
-
-$$
-  \begin{pmatrix}ict'\\x'\end{pmatrix}=\begin{pmatrix}\cos(\theta) & \sin(\theta)\\ -\sin(\theta) & \cos(\theta)\end{pmatrix}\begin{pmatrix}ict\\x\end{pmatrix}
-$$
-
-Simplifying the expressions and moving back to real time  $it \mapsto t$ yields:
+The angle $\theta$ can be determined from $\tan\theta=\frac{ix'}{ct'}=i\frac{v}{c}$, with which we can simplify the transformation to:
 
 $$
   \begin{pmatrix}ct'\\x'\end{pmatrix}=\frac{1}{\sqrt{1-(\frac{v}{c})^2}}\begin{pmatrix}1 & \frac{v}{c}\\ \frac{v}{c} & 1\end{pmatrix}\begin{pmatrix}ct\\x\end{pmatrix}
@@ -145,7 +122,6 @@ $$
 
 For a velocity $\mathbf v$ in any direction, we apply this to the component of $\mathbf r$ parallel to $\mathbf v$ and leave the perpendicular components unchanged. This yields the general formula above.
 
-Besides boosts, the condition is also satisfied by Euclidean rotations in space, by reflections and time reversal, and by combinations of all of these.
 
 ## General relativity
 
