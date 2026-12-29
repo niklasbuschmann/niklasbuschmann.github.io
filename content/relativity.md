@@ -104,14 +104,14 @@ $$
   \partial^2=\frac{1}{c^2}\frac{\partial^2}{\partial t^2}-\nabla^2\overset{!}{=}\frac{1}{c^2}\frac{\partial^2}{\partial t'^2}-\nabla'^2=\partial'^2
 $$
 
-For linear transformations $x'=\Lambda x$, the derivatives transform by the chain rule as $\partial'=\Lambda^{-1}\partial$.
+For linear transformations $x'=\Lambda x$, the derivatives transform by the chain rule as $\partial'=\partial\Lambda^{-1}$.
 
 For rotations in space the Lorentz transformations thus reduce to the Euclidean rotations.
 
 And for rotations between space and time we get:
 
 $$
-  \begin{pmatrix}ct'\\ix'\end{pmatrix}=\begin{pmatrix}\cos\theta & \sin\theta\\ -\sin\theta & \cos\theta\end{pmatrix}\begin{pmatrix}ct\\ix\end{pmatrix}
+  \begin{pmatrix}ct'\\ix'\end{pmatrix}=\begin{pmatrix}\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta\end{pmatrix}\begin{pmatrix}ct\\ix\end{pmatrix}
 $$
 
 The angle $\theta$ can be determined from $\tan\theta=\frac{ix'}{ct'}=i\frac{v}{c}$, with which we can simplify the transformation to:
