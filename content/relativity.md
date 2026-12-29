@@ -5,7 +5,7 @@ categories: [Physics]
 description: According to the principle of relativity it is impossible to determine whether one is at rest in an absolute sense. With Maxwell's equations this yields the Lorentz transformations.
 ---
 
-Suppose two persons, Alice and Bob, are floating in outer space. One could now ask: **Are they at rest or moving with constant velocity in an absolute sense?**
+Suppose two people, Alice and Bob, are floating in outer space. One could now ask: **Are they at rest or moving with constant velocity in an absolute sense?**
 
 ![Alice and Bob floating in outer space.](/space.svg)
 
@@ -157,7 +157,7 @@ $$
   R_{\mu\nu}-\frac{1}{2}Rg_{\mu\nu}-\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}
 $$
 
-Here $\Lambda$ is the [cosmological constant](https://en.wikipedia.org/wiki/Cosmological_constant), not the transformation matrix from before. Its term has a minus sign because we use the metric signature $(+,-,-,-)$. With the opposite signature $(-,+,+,+)$ the sign is positive.
+Here $\Lambda$ is the [cosmological constant](https://en.wikipedia.org/wiki/Cosmological_constant), not the transformation matrix from before.
 
 By [Lovelock's theorem](https://en.wikipedia.org/wiki/Lovelock%27s_theorem) the form of the left-hand side follows from assuming:
 
