@@ -15,7 +15,7 @@ const sections = {
 
 <Base>
   <main>
-    {Object.entries(sections).map(([label, entries]) => (
+    {Object.entries(sections).map(([label, entries]) => <>
       <h1 class="hero">{label}</h1>
       <hr/>
       <nav id={label} class="archive">
@@ -34,35 +34,36 @@ const sections = {
           </article>
         </>)}
       </nav>
-    ))}
+    </>)}
   </main>
 </Base>
 
 <style>
-nav { margin: 2.5em 0; }
+nav { margin: 2em 0; }
 header { display: block; }
+strong, time { font-size: .85em; text-transform: uppercase; letter-spacing: .5px; }
+strong { color: light-dark(#46f, #38f); }
+hr { margin: 1.25em 0; }
 .hero { margin: .5em 0 -.25em }
 .entry { display: flex; gap: .25em 1.5em; margin: -.2em 0; }
 .entry h2 { margin: 0; }
-hr { margin: 1.25em 0; }
 .entry time::before { content: "·"; margin: 0 .5em; font-weight: bold; }
 .entry :global(svg) { display: block; height: min(12vw, 11ch); }
 .artwork { margin-top: .25em; box-shadow: none; height: fit-content; overflow: hidden; border-radius: 5px; flex-shrink: 0; }
-strong, time { font-size: .85em; text-transform: uppercase; letter-spacing: .5px; }
-strong, #Projects a:hover { color: light-dark(#46f, #38f); }
+
+#Projects { display: flex; gap: 1.5em; flex-wrap: wrap; }
+#Projects hr { display: none; }
+#Projects article { flex-direction: column; flex: 10em 1 0; border-radius: 8px; overflow: hidden; gap: 0; }
+#Projects article:first-child, #Projects article:first-child header { box-shadow: 0 0 0 1px light-dark(#cdcdff, #505082); background: #0060ff0a;}
+#Projects article:last-child, #Projects article:last-child header { box-shadow: 0 0 0 1px light-dark(#ffd6bb, #82593e); background: #ff880010; }
+#Projects .artwork { margin: 0; border-radius: 0; }
+#Projects header { padding: .5em 1em 1em;}
+
+#Projects :global(svg) { width: 100%; height: auto; }
+#Posts .artwork :global(svg), #Projects .artwork :global(.preview-window) { transition: transform .32s cubic-bezier(.2, .7, .25, 1); }
+#Posts .artwork:hover :global(svg), #Projects .artwork:hover :global(.preview-window) { transform: scale(1.055); }
 
 @media (max-width: 20em) {
   #Posts .artwork { display: none; }
-}
-@media (min-width: 30em) {
-  #Projects { display: flex; gap: 0 2em; }
-  #Projects hr { display: none; }
-  #Projects h2 { margin: .4em 0; }
-  #Projects article { display: flex; flex-direction: column; width: 100%; }
-  #Projects :global(svg) { width: 100%; height: auto; }
-
-  #Posts .artwork :global(svg), #Projects .artwork :global(.preview-window) { transform-origin: center; transition: transform .32s cubic-bezier(.2, .7, .25, 1); }
-  #Posts .artwork:hover :global(svg) { transform: scale(1.055); }
-  #Projects .artwork:hover :global(.preview-window) { transform: translateY(-2px) scale(1.055); }
 }
 </style>

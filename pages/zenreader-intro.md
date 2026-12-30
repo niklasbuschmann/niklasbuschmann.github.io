@@ -2,7 +2,7 @@
 title: "Zen-Reader"
 id: zenreader
 layout: "contrast-astro/Page.astro"
-description: A simple self-hosted feed reader written in JavaScript.
+description: A self-hosted feed reader written in JavaScript.
 ---
 
 ![ZenReader screenshot](/zenreader.png)

@@ -3,7 +3,7 @@ title: "Contrast theme"
 id: contrast
 redirect: "contrast/"
 layout: "contrast-astro/Page.astro"
-description: Create a simple blog using Jekyll, Astro, Hugo or Zola.
+description: Create a blog using Jekyll, Astro, Hugo or Zola.
 ---
 
 ![The Contrast homepage ](/contrast.png)
