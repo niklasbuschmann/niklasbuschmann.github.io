@@ -50,18 +50,17 @@ hr { margin: 1.25em 0; }
 .entry time::before { content: "·"; margin: 0 .5em; font-weight: bold; }
 .entry :global(svg) { display: block; height: min(12vw, 11ch); }
 .artwork { margin-top: .25em; box-shadow: none; height: fit-content; overflow: hidden; border-radius: 5px; flex-shrink: 0; }
+#Posts .artwork { filter: saturate(1.25); box-shadow: 0 0 0 1px #57f4; }
+#Posts .artwork:hover { box-shadow: 0 0 0 1px #57f; }
 #Posts { margin-bottom: 2.5em; }
 #Projects { display: flex; gap: 1.5em; flex-wrap: wrap }
 #Projects hr { display: none; }
-#Projects article { flex-direction: column; flex: 14em 1 0; border-radius: 8px; overflow: hidden; gap: 0; }
+#Projects .entry { flex-direction: column; flex: 14em 1 0; border-radius: 8px; overflow: hidden; gap: 0; }
 #Projects article:first-child, #Projects article:first-child header { box-shadow: 0 0 0 1px light-dark(#cdcdff, #505082); background: #0060ff08;}
 #Projects article:last-child, #Projects article:last-child header { box-shadow: 0 0 0 1px light-dark(#ffd6bb, #82593e); background: #ff880008; }
 #Projects .artwork { margin: 0; border-radius: 0; }
 #Projects header { padding: .5em 1em 1em;}
-
 #Projects :global(svg) { width: 100%; height: auto; }
-#Posts .artwork :global(svg), #Projects .artwork :global(.preview-window) { transition: transform .32s cubic-bezier(.2, .7, .25, 1); }
-#Posts .artwork:hover :global(svg), #Projects .artwork:hover :global(.preview-window) { transform: scale(1.055); }
 
 @media (max-width: 20em) {
   #Posts .artwork { display: none; }
