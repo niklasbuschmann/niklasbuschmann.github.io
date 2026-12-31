@@ -1,28 +1,18 @@
 ---
 const { id } = Astro.props;
-const blue = 'light-dark(#2454c6, #90baff)';
-const physics = 'light-dark(#244bc3, #92bdff)';
-const finance = 'light-dark(#bf571e, #ffb37b)';
-const paper = 'light-dark(#edf1fa, #2b3953)';
+const copper = 'light-dark(#ad481e, #ffae79)';
+const strong = 'light-dark(#23345f, #e1eaff)';
+const muted = 'light-dark(#6177a3, #a4b7da)';
+const teal = 'light-dark(#007b79, #65d8cb)';
 
-const palette: Record<string, [string, string]> = {
-  'relativity': [physics, paper],
-  'dark-mode': ['light-dark(#244bc3, #24468a)', 'light-dark(#edf1fa, #a8bde0)'],
-  'qft': [physics, paper],
-  'cramer-rao': [blue, paper],
-  'options': [finance, 'light-dark(#faf2ed, #493631)'],
-  'distributions': [blue, 'light-dark(#f1f1fc, #303951)'],
-  'statistics': [blue, paper],
-  'geometric-algebra': ['light-dark(#5b52b4, #c6abff)', 'light-dark(#f0effc, #3a3455)'],
-  'leverage': [finance, 'light-dark(#fff2e8, #493631)'],
-  'valuations': [finance, 'light-dark(#fff2e6, #493631)'],
-  'least-squares': [blue, paper],
-  'sudoku': [blue, paper],
-  'so10': ['light-dark(#7152bd, #c6abff)', 'light-dark(#f4f1fa, #3a3455)'],
-};
+const articles = new Set([
+  'relativity', 'dark-mode', 'qft', 'cramer-rao', 'options', 'distributions',
+  'statistics', 'geometric-algebra', 'leverage', 'valuations', 'least-squares',
+  'sudoku', 'so10',
+]);
 const key = id === 'statistic' ? 'statistics' : id;
-const artwork = Object.hasOwn(palette, key) ? key : 'so10';
-const [ink, background] = palette[artwork];
+const artwork = articles.has(key) ? key : 'so10';
+const [ink, background] = ['light-dark(#2856be, #94bcff)', 'light-dark(#eff4fe, #272e42)'];
 const rounded = !['dark-mode', 'least-squares', 'sudoku', 'options'].includes(artwork);
 const grid = ['options', 'distributions', 'leverage'].includes(artwork);
 const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
@@ -140,7 +130,7 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
       <path d="M46.08 81.6683L80 50L113.92 81.6683A35.1465 8.9038 0 1 1 46.08 81.6683Z"
         fill="currentColor" fill-opacity=".12"/>
       <path d="M46.08 81.6683A35.1465 8.9038 0 0 1 113.92 81.6683" stroke-width="1" stroke-dasharray="3 3" opacity=".65"/>
-      <g stroke="light-dark(#4768a2, #a4bbdf)" stroke-width=".8">
+      <g stroke={muted} stroke-width=".8">
         <path d="M5 50L80 31L155 50L80 69Z" fill="light-dark(#dce6fa, #374969)" fill-opacity=".62"/>
         <path d="M20 46.2l75 19M35 42.4l75 19M50 38.6l75 19M65 34.8l75 19
                  M20 53.8l75 -19M35 57.6l75 -19M50 61.4l75 -19M65 65.2l75 -19" opacity=".55"/>
@@ -149,13 +139,14 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
         fill="currentColor" fill-opacity=".15" stroke="none"/>
       <path d="M46.08 18.3317L80 50L113.92 18.3317"/>
       <ellipse cx="80" cy="16" rx="35.1465" ry="8.9038" fill="currentColor" fill-opacity=".1"/>
-      <path d="M80 86V14M77 18.5L80 14L83 18.5" stroke="light-dark(#172c64, #eff4ff)" stroke-width="1.7"/>
-      <path transform="rotate(26.565051 80 50)" d="M80 90V10M77 14.5L80 10L83 14.5" stroke="light-dark(#c34b16, #ffae72)" stroke-width="2.1"/>
-      <circle cx="80" cy="50" r="3.2" fill="light-dark(#172c64, #fff)" stroke="light-dark(#fff, #2b3953)" stroke-width="1.1"/>
+      <path d="M80 86V14M77 18.5L80 14L83 18.5" stroke={strong} stroke-width="1.7"/>
+      <path transform="rotate(26.565051 80 50)" d="M80 90V10M77 14.5L80 10L83 14.5" stroke={copper} stroke-width="2.1"/>
+      <circle cx="80" cy="50" r="3.2" fill={strong} stroke={background} stroke-width="1.1"/>
     </>}
 
     {artwork === 'dark-mode' &&
       <g stroke="none">
+        <rect x="-1" y="-1" width="81" height="102" fill="light-dark(#edf2fc, #a8bde0)"/>
         <rect x="80" y="-1" width="81" height="102" fill="light-dark(#192d63, #253659)"/>
         <rect x="14" y="13" width="132" height="74" rx="5" fill="light-dark(white, #e1eaf9)"/>
         <path d="M80 13H141Q146 13 146 18V82Q146 87 141 87H80Z" fill="light-dark(#101d40, #131f39)"/>
@@ -170,7 +161,7 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
         {[0,66].map((dx,i) =>
           <g transform={`translate(${dx} 0)`}>
             <rect x="22" y="34" width="50" height="23" rx="2" fill={i?'light-dark(#293f70, #344e7d)':'light-dark(#dce7ff, #b5c9e8)'}/>
-            <path d="M22 64H61" stroke={i?'light-dark(#e1ebff, #c2dbff)':'currentColor'} stroke-width="3"/>
+            <path d="M22 64H61" stroke={i?'light-dark(#e1ebff, #c2dbff)':'#2856be'} stroke-width="3"/>
             <path d="M22 71H72M22 77H56" stroke={i?'#8095c3':'light-dark(#a1b3d8, #7994c0)'} stroke-width="2"/>
           </g>
         )}
@@ -235,13 +226,13 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
 
     {artwork === 'leverage' && <>
       <g transform="scale(.2)">
-        <path stroke="light-dark(#de883d, #f9ca7d)" stroke-width="6.25" d="m50 410 97-20 234-34 301-23 68-11"/>
-        <path stroke="light-dark(#158b91, #6edccf)" stroke-width="7" d="m50 410 10-14 4 3 7-16 10-4 4-9 8-6 4 10 9-17 6-5 4-4 6 5 4-8 4 2 9-5 2 0 10 8 4 9 4-6 6 6 2 10 5-8 4 3 2-4 4 6
+        <path stroke="currentColor" stroke-width="6.25" d="m50 410 97-20 234-34 301-23 68-11"/>
+        <path stroke={teal} stroke-width="7" d="m50 410 10-14 4 3 7-16 10-4 4-9 8-6 4 10 9-17 6-5 4-4 6 5 4-8 4 2 9-5 2 0 10 8 4 9 4-6 6 6 2 10 5-8 4 3 2-4 4 6
           4 14 2-1 4 5 2-5 4 1 2 5 9-14 8-5 6-8 4 1 8 3 7-8 8 1 8-4 4 2 6-6 8-1 3 1 14-12 2 2 6-6 4 3 4-5 9 12
           4-5 4 8 2-1 6 29 4 2 4 10 4-15 13-18 4 2 4-8 6 8 15-17 4-2 2 3 2-2 4 9 12-14 6 3 7-7 2 2 8-9 31-21 4-1
           2 2 4-5 13-3 4 6 4-6 4 7 8-7 31-17 8-10 6 4 9-8 6 9 6-7 8-6 2 3 11-11 2 17 8-16 23-26 10-6 8 5 4 9 4-5
           4 8 3-4 10-5 4-7 6 4 10-16 21-14 4 10 8-15 9-7 4 4 4-9 8-3"/>
-        <path stroke="light-dark(#a74721, #ffa778)" stroke-width="7.75" d="m50 410 10-26 4 8 7-30 10-5 6-22 4 1 2-7 4 21 5-23 8-18 4 2 2-7 4 9 2 2 4-14 4 5 4-8 2 5 5-6 10 19 4 20 2 0 2-10
+        <path stroke={copper} stroke-width="7.75" d="m50 410 10-26 4 8 7-30 10-5 6-22 4 1 2-7 4 21 5-23 8-18 4 2 2-7 4 9 2 2 4-14 4 5 4-8 2 5 5-6 10 19 4 20 2 0 2-10
           4 9 4 24 5-14 2 1 2 6 2-7 2 6 6 35 2-1 4 11 2-10 4 3 2 11 9-27 2 1 12-23 6 6 2-4 4 7 7-15 2 2 4-2 2 5
           8-8 2 0 2 4 4-9 8-4 4 6 15-22 2 4 4-11 4-1 2 8 4-9 9 26 4-10 4 18 2-3 6 66 4 3 4 22 4-28 9-27 6-8 2 5
           4-15 4 17 4-1 11-31 2 2 4-4 2 6 2-5 2 19 2 2 12-28 6 8 5-15 4 6 12-27 2 2 13-19 8-7 2-4 6-4 2 4 2-8
@@ -249,9 +240,9 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
           38 10-39 4-2 12-31 15-20 4 8 4 2 4 20 4-10 4 18 3-7 4-7 2 4 8-20 6 10 8-26 13-17 4-8 6-3 4 20 6-25
           9-13 4 0 2 6 6-18 4-5 2 1"/>
       </g>
-      <circle cx="150" cy="64.5" r="2" fill="light-dark(#de883d, #f9ca7d)" stroke="none" />
-      <circle cx="150" cy="34.33" r="2" fill="light-dark(#158b91, #6edccf)" stroke="none" />
-      <circle cx="150" cy="13.22" r="2" fill="light-dark(#a74721, #ffa778)" stroke="none" />
+      <circle cx="150" cy="64.5" r="2" fill="currentColor" stroke="none" />
+      <circle cx="150" cy="34.33" r="2" fill={teal} stroke="none" />
+      <circle cx="150" cy="13.22" r="2" fill={copper} stroke="none" />
 
     
 
@@ -267,12 +258,12 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
       <path d="M20 10V83M40 10V83M60 10V83M80 10V83M100 10V83M120 10V83M140 10V83M10 14H150M10 32H150M10 50H150M10 68H150" fill="none" stroke="currentColor" stroke-width=".75" opacity=".16"/>
       <path d="M10 7V83H154" stroke-width="1.35" opacity=".63"/>
       <g stroke="none">
-        <path d="M10 83C65 74 111 51 150 10V67C102 77 59 82 10 83Z" fill="light-dark(#f4cba3, #855b48)" fill-opacity=".64"/>
-        <path d="M10 83C65 75 110 58 150 21V56C106 72 61 80 10 83Z" fill="light-dark(#efa96c, #b7754c)" fill-opacity=".68"/>
-        <path d="M10 83C65 76 109 62 150 30V46C107 69 62 79 10 83Z" fill="light-dark(#dc814a, #d98b59)" fill-opacity=".64"/>
-        <path d="M10 83C65 77 109 66 150 38" stroke="light-dark(#a34424, #ffcb95)" stroke-width="2.35" fill="none"/>
-        <circle cx="10" cy="83" r="2.5" fill="light-dark(#a34424, #ffcb95)"/>
-        <circle cx="150" cy="38" r="2.5" fill="light-dark(#a34424, #ffcb95)"/>
+        <path d="M10 83C65 74 111 51 150 10V67C102 77 59 82 10 83Z" fill="currentColor" fill-opacity=".13"/>
+        <path d="M10 83C65 75 110 58 150 21V56C106 72 61 80 10 83Z" fill="currentColor" fill-opacity=".2"/>
+        <path d="M10 83C65 76 109 62 150 30V46C107 69 62 79 10 83Z" fill="currentColor" fill-opacity=".3"/>
+        <path d="M10 83C65 77 109 66 150 38" stroke="currentColor" stroke-width="2.35" fill="none"/>
+        <circle cx="10" cy="83" r="2.5" fill="currentColor"/>
+        <circle cx="150" cy="38" r="2.5" fill="currentColor"/>
       </g>
     </>}
 
@@ -280,28 +271,28 @@ const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
       <g transform="translate(4 2) scale(.23)" stroke-width="4">
         <path d="M155.6 28V395M271.2 28V395M386.8 28V395M502.4 28V395M618 28V395M40 95H625M40 175H625M40 255H625" stroke="currentColor" stroke-width="3.25" opacity=".16" fill="none"/>
         <path fill="currentColor" opacity=".14" stroke="none" d="M40 230Q245 212 329 179T618 40V200Q410 221 329 251T40 389Z"/>
-        <path d="M40 22V395M40 335H643" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" stroke="light-dark(#95a1a5, #899cb7)"/>
+        <path d="M40 22V395M40 335H643" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round" stroke={muted}/>
         <path d="M40 309.7L618 119.95" stroke="currentColor" stroke-width="9"/>
         {[291,253,240,246,246,227,190,57,183].map((y,i) =>
           <g transform={`translate(${97.8+57.8*i} ${y})`}>
-            <path d={`M0 0V${290.73-i*18.975-y}`} stroke="light-dark(#5976af, #aec2dd)" stroke-dasharray="6 6"/>
-            <path d="M-9-16H9M0-16V16M-9 16H9" stroke="light-dark(#213d78, #e0edff)" stroke-width="4"/>
-            <circle r="5" stroke="none" fill="light-dark(#213d78, #e0edff)"/>
+            <path d={`M0 0V${290.73-i*18.975-y}`} stroke={muted} stroke-dasharray="6 6"/>
+            <path d="M-9-16H9M0-16V16M-9 16H9" stroke={strong} stroke-width="4"/>
+            <circle r="5" stroke="none" fill={strong}/>
           </g>
         )}
       </g>}
 
     {artwork === 'sudoku' &&
-      <g transform="translate(10 0)" color="light-dark(#224eac, #9cc2ff)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="-10" width="160" height="100" fill="light-dark(#e7efff, #27354f)" stroke="none"/>
-        <rect width="140" height="100" fill="light-dark(white, #293650)" stroke="none"/>
+      <g transform="translate(10 0)" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="-10" width="160" height="100" fill={background} stroke="none"/>
+        <rect width="140" height="100" fill="light-dark(white, #293853)" stroke="none"/>
         <path d="M0 40H140V60H0Z M60 0H80V100H60Z" fill="light-dark(#c2dbff, #455e86)" stroke="none"/>
         <rect x="60" y="40" width="20" height="20" fill="currentColor"/>
         {Array.from({ length: 8 }, (_, i) => <path d={`M${20*i} 0v100`} stroke-width={i%3 === 2 ? 3 : 1} opacity={i%3 === 2 ? 1 : .5}/>)}
         <path d="M0 20H140M0 80H140"/>
         <path d="M0 40H140M0 60H140" stroke-width="1" opacity=".5"/>
         <g stroke="none" font-family="sans-serif" font-size="16" font-weight="bold" text-anchor="middle">
-          {sudoku.map((row, y) => [...row].map((digit, x) => digit !== '.' && <text x={10+x*20} y={16+y*20} fill={x === 3 && y === 2 ? 'light-dark(white, #142643)' : 'currentColor'}>{digit}</text>))}
+          {sudoku.map((row, y) => [...row].map((digit, x) => digit !== '.' && <text x={10+x*20} y={16+y*20} fill={x === 3 && y === 2 ? 'light-dark(white, #293853)' : 'currentColor'}>{digit}</text>))}
         </g>
       </g>}
 
