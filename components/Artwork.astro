@@ -12,11 +12,7 @@ const articles = new Set([
 ]);
 const key = id === 'statistic' ? 'statistics' : id;
 const artwork = articles.has(key) ? key : 'so10';
-const [ink, background] = artwork === 'qft'
-  ? ['light-dark(#244bc3, #92bdff)', 'light-dark(#edf1fa, #2b3953)']
-  : artwork === 'distributions'
-    ? ['light-dark(#2454c6, #90baff)', 'light-dark(#f1f1fc, #303951)']
-    : ['light-dark(#294fff, #8099ff)', 'light-dark(#eff2ff, #293253)'];
+const [ink, background] = ['light-dark(#2856be, #94bcff)', 'light-dark(#eff4fe, #272e42)'];
 const rounded = !['dark-mode', 'least-squares', 'sudoku', 'options'].includes(artwork);
 const grid = ['options', 'distributions', 'leverage'].includes(artwork);
 const sudoku = ['7..9.2.', '5...7..', '...457.', '..1...3', '.1....6'];
