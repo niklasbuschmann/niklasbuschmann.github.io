@@ -23,7 +23,7 @@ const sections = {
         {entries.map(({ id, href, title, description, date, categories }, i) => <>
           {i > 0 && <hr/>}
           <article class="entry">
-            <a class="artwork" {href} aria-label={title}><Artwork {id}/></a>
+            <a class="artwork" {href} aria-label={title} tabindex="-1"><Artwork {id}/></a>
             <header>
               {date && <>
                 <strong>{categories}</strong>
