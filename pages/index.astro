@@ -15,9 +15,10 @@ const sections = {
 
 <Base>
   <main>
+    <div class="hero">
+      {Object.keys(sections).map(label => <label><input type="radio" name="section" aria-controls={label} checked={label === "Posts"} />{label}</label>)}
+    </div>
     {Object.entries(sections).map(([label, entries]) => <>
-      <h1 class="hero">{label}</h1>
-      <hr/>
       <nav id={label} class="archive">
         {entries.map(({ id, href, title, description, date, categories }, i) => <>
           {i > 0 && <hr/>}
@@ -39,12 +40,15 @@ const sections = {
 </Base>
 
 <style>
-nav { margin: 2em 0; }
 header { display: block; }
 strong, time { font-size: .85em; text-transform: uppercase; letter-spacing: .5px; }
 strong { color: light-dark(#46f, #38f); }
 hr { margin: 1.25em 0; }
-.hero { margin: .5em 0 -.25em }
+.hero { display: flex; font-size: 1.6em; gap: 1em; margin: 0 0 1.25em; border-bottom: 1px solid #82879640; }
+.hero label { font-weight: bold; letter-spacing: -.25px; cursor: pointer; padding: 0 0 .1em; }
+.hero input { display: none; }
+.hero label:has(:checked) { box-shadow: 0 3px #57f; }
+.hero:has([aria-controls="Projects"]:checked) ~ #Posts, .hero:has([aria-controls="Posts"]:checked) ~ #Projects { display: none; }
 .entry { display: flex; gap: .25em 1.5em; margin: -.2em 0; }
 .entry h2 { margin: 0; }
 .entry time::before { content: "·"; margin: 0 .5em; font-weight: bold; }
@@ -52,10 +56,9 @@ hr { margin: 1.25em 0; }
 .artwork { margin-top: .25em; box-shadow: none; height: fit-content; overflow: hidden; border-radius: 5px; flex-shrink: 0; }
 #Posts .artwork { box-shadow: 0 0 0 1px #57f4; }
 #Posts .artwork:hover { box-shadow: 0 0 0 1px #57f; }
-#Posts { margin-bottom: 2.5em; }
 #Projects { display: flex; gap: 1.5em; flex-wrap: wrap }
 #Projects hr { display: none; }
-#Projects .entry { flex-direction: column; flex: 14em 1 0; border-radius: 8px; overflow: hidden; gap: 0; }
+#Projects .entry { flex-direction: column; flex: 14em 1 0; border-radius: 8px; overflow: hidden; gap: 0; transition: .2s; }
 #Projects article:first-child, #Projects article:first-child header { box-shadow: 0 0 0 1px light-dark(#cdcdff, #505082); background: #0060ff08;}
 #Projects article:last-child, #Projects article:last-child header { box-shadow: 0 0 0 1px light-dark(#ffd6bb, #82593e); background: #ff880008; }
 #Projects article:first-child:hover { box-shadow: 0 0 0 1px #57f; }
